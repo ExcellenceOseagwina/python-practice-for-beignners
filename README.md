@@ -1,8 +1,8 @@
-# Python Practice for Beginners
+# Python Practice for Beginners [Still in progress]
 
 A hands-on collection of beginner-friendly Python exercises and small console projects. This repository is designed to help you move from your first `print()` statement to solving practical problems with variables, user input, calculations, conditionals, and loops.
 
-The examples use **Python 3** and the **Python standard library**. You do not need to install third-party packages to run the exercises.
+The examples use **Python 3** and the **Python standard library**. You do not need to install third-party packages to run the exercises. Lessons are ordered from first steps through reusable functions, with small programs that combine earlier ideas. Explanations live beside the examples as Python comments.
 
 > **Learning principle:** Read a small example, predict what it will do, run it, change it, and then try to recreate the solution without looking.
 
@@ -46,9 +46,9 @@ By working through the current exercises, you will practise how to:
 - Combine conditions and loops to solve small problems.
 - Organize several basic concepts into console-based projects.
 
-The later stages introduce topics to study next; some do not have complete
-practice lessons in this repository yet. Explanations are written directly in
-Python comments so you can read the lesson beside the code it describes.
+The course moves from output and values to input, decisions, loops, and
+functions. Later topics are marked as future lessons where no practice file is
+available yet. Read the comments beside each Python example before running it.
 
 ## Prerequisites
 
@@ -100,7 +100,7 @@ Open the repository folder in your editor. Read the file, run it in a terminal, 
 
 ## Learning path
 
-Follow the stages in order if you are learning Python for the first time. Each stage builds on concepts introduced earlier. The first four stages use exercises that are already in this repository; later stages are study plans, and not every topic has a complete exercise yet.
+Follow the stages in order if you are learning Python for the first time. Each stage builds on concepts introduced earlier. Stages 1–5 use exercises and guided practice already in this repository. Later topics are identified as future study directions until their lesson files are added.
 
 ### Stage 1 — Python basics: output, variables, and values
 
@@ -155,48 +155,46 @@ Some loop exercises demonstrate `break` and `continue`. Run interactive examples
 
 **You are ready to move on when you can:** use a loop to process values and produce a count, total, or other result.
 
-### Stage 5 — Functions *(guided notes and practice)*
+### Stage 5 — Functions *(guided examples and challenges)*
 
 Learn to define and call functions, pass values with parameters, return
-results, and use default arguments. Read the commented examples and challenges
-in [`functions.py`](03_advanced/functions.py), then use the [advanced
-roadmap](03_advanced/README.md#1-functions) to guide further practice. Most
-examples are kept as comments so you can study one at a time; the live example
-at the end demonstrates default arguments and displays its returned results.
+results, use default arguments and keyword arguments, and accept flexible
+inputs with `*args` and `**kwargs`. Read the explanation comments and challenges
+in [`functions.py`](03_advanced/functions.py), then copy one example into a
+scratch file, uncomment it there, and run it. The final default-parameter
+example is active, so running this file prints three calculated prices.
 
 **Practice challenge:** Write a function that converts a temperature from
 Celsius to Fahrenheit, then call it with several values.
 
-### Stage 6 — Lists, tuples, and sequence processing *(study plan)*
+### Stage 6 — Lists *(next topic)*
 
-Learn to create ordered collections, access and update items, loop through
-collections and text, use `enumerate()`, and practise slicing and membership
-checks. Start with the commented [list lesson](03_advanced/list.py), then see
-[Collections and sequence processing](03_advanced/README.md#2-collections-and-sequence-processing)
-for tuples and further practice.
+Lists are the next lesson to be developed. The [list lesson file](03_advanced/list.py)
+is currently a placeholder, so continue with the advanced roadmap's future
+study directions after completing the available functions material.
 
-**Practice challenge:** Store several expenses in a list and report their
-total and average.
+**Practice challenge:** When the list lesson is available, store several
+expenses and report their total and average.
 
-### Stage 7 — Dictionaries, sets, and data projects *(study plan)*
+### Future topics — Collections and data projects *(study plan)*
 
 Use dictionaries to organize related values, sets to track unique values, and
 aggregation or comprehensions to summarize data. Build up to a contact book or
-student records manager. See [Dictionaries and applications](03_advanced/README.md#3-dictionaries-and-applications) and [sets, aggregation, and comprehensions](03_advanced/README.md#4-sets-aggregation-and-comprehensions).
+student records manager. See [Dictionaries and applications](03_advanced/README.md#dictionaries-and-applications) and [sets, aggregation, and comprehensions](03_advanced/README.md#sets-aggregation-and-comprehensions).
 
-### Stage 8 — Error handling, files, and testing *(study plan)*
+### Future topics — Error handling, files, and testing *(study plan)*
 
 Learn to handle invalid input, read tracebacks, save data to files, organize
-code into modules, and check program behavior with tests. See [Error handling](03_advanced/README.md#5-error-handling), [Files and modules](03_advanced/README.md#6-files-and-modules), and [Testing and debugging](03_advanced/README.md#7-testing-and-debugging).
+code into modules, and check program behavior with tests. See [Error handling](03_advanced/README.md#error-handling), [Files and modules](03_advanced/README.md#files-and-modules), and [Testing and debugging](03_advanced/README.md#testing-and-debugging).
 
 **Practice challenge:** Make a contact book that validates input and saves
 contacts between runs.
 
-### Stage 9 — Object-oriented programming *(study plan)*
+### Future topic — Object-oriented programming *(study plan)*
 
 After you are comfortable with functions and collections, learn classes,
 objects, attributes, and methods. Study inheritance and composition after
-building a few small classes. See [Object-oriented programming](03_advanced/README.md#8-object-oriented-programming).
+building a few small classes. See [Object-oriented programming](03_advanced/README.md#object-oriented-programming).
 
 **Practice challenge:** Model books and members in a small library program.
 
@@ -281,10 +279,10 @@ Real security systems require appropriate authentication, authorization, secure 
 
 ## What's next
 
-Continue with the [advanced learning roadmap](03_advanced/README.md) after
-Stage 5. Those topics are study plans, not a claim that every topic already
-has a completed exercise in this repository. Add practice files as you learn
-them and explain each important line with comments in the file.
+After Stage 5, use the [advanced learning roadmap](03_advanced/README.md) to
+see which topics are next and which are future study directions. Add practice
+files as those lessons are developed, and explain each important step with
+comments in the Python file.
 
 ## Contributing
 

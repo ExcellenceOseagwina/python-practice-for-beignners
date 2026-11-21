@@ -67,6 +67,8 @@ print(total)
 # 5 x 11 = 55
 # 5 x 12 = 60
 
+# Read the first value before the loop so its condition has something to test.
+# Each pass asks for the next value; entering 0 ends the repetition.
 number = int(input("Enter Number: "))
 count = 1
 # Ask for a number, then multiply it by count from 1 through 12.
@@ -92,6 +94,7 @@ while numbers <= 100:
 # Exercise 7 of 25 – Count Even Numbers
 
 # Write a Python program that counts how many even numbers exist between 1 and 100.
+# even checks every integer; count increases only when that integer is even.
 count = 0
 even = 1
 # Check each number. Add 1 to count when the number is even.
@@ -122,6 +125,7 @@ while positive_number <= 0:
 # Task: Write a Python program that calculates the sum of all odd numbers between 1 and 50, inclusive.
 
 odd = 1
+# total is an accumulator: add each odd value to it as the loop progresses.
 total = 0
 # Odd numbers have a remainder other than 0 when divided by 2. Add each one to
 # total, then check the next number.
@@ -275,6 +279,8 @@ print(f"Sum of positive numbers: {total}")
 # *****
 # *****
 
+# row controls the outer loop (how many lines to print); col controls stars
+# on the current line. Reset col for every new row.
 row = 1
 
 while row <= 5:
@@ -295,6 +301,7 @@ while row <= 5:
 # ****
 # *****
 
+# The inner condition uses row, so each successive line gets one more star.
 row = 1
 
 while row <= 5:
@@ -325,6 +332,8 @@ while row <= 5:
 # 2 x 5 = 10
 
 
+# number selects a table; multiplier runs through that table's factors. Reset
+# multiplier to 1 each time a new table begins.
 number = 1
 
 while number <= 5:
@@ -357,6 +366,8 @@ while number <= 5:
 # 5 5
 
 
+# For each x value, y runs through all five values. This nested loop creates
+# every ordered pair, including pairs such as (2, 1) and (1, 2).
 x = 1
 
 
@@ -379,6 +390,8 @@ while x <= 5:
 # 1 2 3 4
 # 1 2 3 4 5
 
+# The outer counter chooses the row length. The inner counter prints from 1 up
+# to that row number, creating a growing number pattern.
 outer_loop = 1
 
 while outer_loop <= 5:
@@ -394,7 +407,10 @@ while outer_loop <= 5:
 
 # Write a Python program that calculates the factorial of a number using a while loop.
 
+# A factorial multiplies the positive integers up to the chosen number. Start
+# at 1 because multiplying by 1 does not change the product.
 factorial = 1
+# count advances from 1 through number, multiplying each factor into factorial.
 number = int(input("Enter a number: "))
 count = 1
 
@@ -408,6 +424,8 @@ print(f"The factorial of {number} is {factorial}")
 # Exercise 22 of 25 — Prime Number Checker
 # While loops + Conditional statements
 number = int(input("Enter a number: "))
+# A prime is greater than 1 and has no divisor other than 1 and itself. Try
+# candidate divisors from 2 up to (but not including) the number.
 count = 2
 is_prime = True
 
@@ -433,6 +451,8 @@ else:
 # For this exercise, you'll write a program that accepts 10 numbers from the user and identifies the largest number.
 
 count = 1
+# largest starts as None because no number has been read yet. The first input
+# becomes the starting largest value; later inputs replace it only if greater.
 largest = None
 
 while count <= 10:
@@ -457,6 +477,8 @@ print(f"The largest number is {largest}.")
 
 # The number of digits is 5.
 
+# abs() makes a negative input positive so its digits can be counted. Integer
+# division by 10 removes the last digit on each pass (e.g. 583 -> 58 -> 5).
 number = abs(int(input("Enter a number: ")))
 count = 0
 
@@ -474,6 +496,8 @@ print(f"The number of digits is {count}.")
 # Objective
 # Write a Python program that uses nested while loops to identify and print every prime number between 1 and 100.
 
+# Test each candidate from 1 through 100. For each candidate, try divisors
+# until one divides evenly or all smaller candidates have been checked.
 count = 1
 
 while count <= 100:

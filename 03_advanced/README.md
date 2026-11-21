@@ -1,4 +1,4 @@
-# Advanced Python Learning Roadmap
+# Advanced Python Learning Roadmap [Still in progress]
 
 Use this roadmap after completing the beginner and intermediate exercises in
 the [main learning path](../README.md). Some topics below are study plans
@@ -11,39 +11,45 @@ section will do before running it.
 
 Learn to divide a program into reusable, understandable steps.
 
-The [`functions.py`](functions.py) file is a set of commented examples and
-challenges. To practise one, remove the leading `#` markers from a copy of the
-example in your editor, then run that copy. A function body is indented under
-`def`; calling its name is what makes its body run. Parameters are input names
-for a function, arguments are the values supplied when calling it, and
-`return` sends a result back to the caller.
+The [`functions.py`](functions.py) file contains commented examples and
+challenges, plus one active example at the end of the default-parameter lesson.
+Read the explanation comments first. To practise a commented example, copy it
+into a scratch file, remove the comment markers there, and run it. A
+function body is indented under `def`; defining it stores the instructions,
+while calling its name runs them. Parameters are the input names in the
+definition, and arguments are the values supplied in a call. `return` sends a
+result back to the caller; `print()` displays a value for a person to see.
 
 1. Define functions with `def` and call them by name.
 2. Pass information with parameters and arguments.
 3. Return results with `return` and use default argument values.
-4. Understand local variables and scope.
-5. After the basics, explore recursion and higher-order functions such as
-   `map()` and `filter()`.
+4. Use `*args` to accept a flexible number of positional values and `**kwargs`
+   to accept named values.
 
 **Practice project:** build an inventory manager that adds items, updates
 quantities, searches products, and reports stock. Store the data in a
 dictionary and put each operation in a function.
 
-## 2. Collections and sequence processing
+## 2. Next topic: lists
 
-Learn to store and process groups of values.
+Lists are the next lesson in this course. The `list.py` file is currently a
+placeholder. When that lesson is added, it can introduce how to store several
+values in order and work with them one at a time.
 
-1. **Lists** — create ordered collections, access items by index, update
-   values, and use methods such as `append()`, `remove()`, and `sort()`.
-2. **Tuples** — work with ordered collections that cannot be changed after
-   creation.
-3. **Iteration and strings** — loop through collections and text, use
-   `enumerate()`, check whether a value exists, and use indexing and slicing.
+## 3. Later topics
+
+The topics below are future study directions. They do not yet have lesson
+files in this repository. Add them to the course only when there are examples
+to read and practise.
+
+### Collections and sequence processing
+
+Study lists, tuples, and ways to loop through collections and text.
 
 **Practice project:** create an expense tracker that stores expenses in a
 list and calculates the total and average.
 
-## 3. Dictionaries and applications
+### Dictionaries and applications
 
 Learn to store related information as key/value pairs.
 
@@ -54,7 +60,7 @@ Learn to store related information as key/value pairs.
 **Practice projects:** recipe manager, contact book, and student records
 manager.
 
-## 4. Sets, aggregation, and comprehensions
+### Sets, aggregation, and comprehensions
 
 1. Use sets to keep unique values and compare groups with union,
    intersection, and difference.
@@ -65,7 +71,7 @@ manager.
 **Practice challenge:** take a list of names or scores, remove duplicates,
 sort the results, and report useful totals.
 
-## 5. Error handling
+### Error handling
 
 Learn to handle expected failures without abruptly stopping the program.
 
@@ -78,7 +84,7 @@ Learn to handle expected failures without abruptly stopping the program.
 **Practice challenge:** update a calculator to ask again when a user enters
 invalid numbers or chooses an unsupported operation.
 
-## 6. Files and modules
+### Files and modules
 
 Learn to preserve information and organize larger programs.
 
@@ -90,7 +96,7 @@ Learn to preserve information and organize larger programs.
 **Practice project:** build a contact book that saves contacts to a file and
 loads them when it starts.
 
-## 7. Testing and debugging
+### Testing and debugging
 
 Learn to check that your program behaves as expected.
 
@@ -102,7 +108,7 @@ Learn to check that your program behaves as expected.
 **Practice task:** write tests for the calculations and decisions in a student
 grade calculator.
 
-## 8. Object-oriented programming
+### Object-oriented programming
 
 Learn to model related data and behavior with classes and objects.
 

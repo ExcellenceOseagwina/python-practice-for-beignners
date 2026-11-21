@@ -224,9 +224,9 @@
 # additional_hours_data = int(input("Enter Number: "))
 
 # def track_volunteer_hours(initial_hours, additional_hours):
-#    
+#
 #     total = initial_hours + additional_hours
-#     return total   # print(total) 
+#     return total   # print(total)
 # track_volunteer_hours(initial_hours_data, additional_hours_data)
 
 # CHALLENGE 10:
@@ -244,10 +244,10 @@
 # get_day_of_week = str(input("Enter day of the week: "))
 
 # def generate_login_string(username, day_of_week):
-#     
+#
 #     login = username + " " + day_of_week
 #     return login # print(login)
-    
+
 # generate_login_string(get_username, get_day_of_week)
 
 # CHALLENGE 11:
@@ -257,13 +257,13 @@
 
 # What value should be stored in product after multiplying num1 by num2?
 
-# num1 = int(input()) 
-# num2 = int(input()) 
+# num1 = int(input())
+# num2 = int(input())
 # product = 0
 
 # def get_product(product_one, product_two):
 #     product = product_one * product_two
-#     print("product =", product) 
+#     print("product =", product)
 # get_product(num1, num2)
 
 # Challenge 12 — Greeting Function
@@ -300,7 +300,7 @@
 # def add_numbers(a, b):
 #     return a + b
 # total = add_numbers(15, 25)
-# print(total)    
+# print(total)
 
 # Challenge 14 — Product Information Calculator
 
@@ -392,15 +392,15 @@
 #    - calculate_price(5000)
 #    - calculate_price(5000, 3)
 #    - calculate_price(5000, 3, 2000)
-   
+
 # Output
 # 5000
 # 15000
 # 13000
 
-# This is the first live function in this file, so running the file demonstrates
-# default parameter values. `price` is required; if omitted, Python reports an
-# error. `quantity` and `discount` are optional because they have defaults.
+# This live example demonstrates default parameter values. `price` is required;
+# if omitted, Python reports an error. `quantity` and `discount` are optional
+# because they have defaults.
 def calculate_price(price, quantity=1, discount=0):
     # Multiply the price of one item by the number of items bought.
     total = price * quantity
@@ -414,7 +414,7 @@ print(calculate_price(5000))
 print(calculate_price(5000, 3))
 print(calculate_price(5000, 3, 2000))
 
-# -----------------FizzBuzz----------------------
+# -----------------FizzBuzz [Challenge 18]----------------------
 # FizzBuzz is a classic programming exercise used to practice loops, conditional statements, and divisibility in Python.
 
 # The task is to write a Python program that iterates through numbers from 1 up to a specified limit and follows these rules:
@@ -551,10 +551,10 @@ print(calculate_price(5000, 3, 2000))
 
 #     fizz_buzz = fizzbuzz(i)
 #     print(fizz_buzz)
-    
-    
+
+
 #     # or
-    
+
 # print('Welcome to FizzBuzz!')
 
 # def fizzbuzz(num):
@@ -576,3 +576,118 @@ print(calculate_price(5000, 3, 2000))
 #     print(fizz_buzz)
 
 # ---------------Arbitrary Arguments------------------
+# Python lets a function accept a flexible number of inputs. `*args` gathers
+# extra positional arguments into a tuple; `**kwargs` gathers named arguments
+# into a dictionary. These challenges practise each form and combine them.
+# Challenge 19: — Flexible Price Calculator
+
+# Objective
+# Create a Python function called calculate_total() that uses *args to accept multiple product prices and calculate their total.
+# Requirements
+# 1. Define a function named calculate_total.
+# 2. Use *args to accept any number of prices.
+# 3. Use sum() to calculate the total of all prices.
+# 4. Return the calculated total using return.
+# 5. Call the function three times with different numbers of prices.
+# 6. Print each returned result.
+
+# Output
+# Your program should produce:
+# 1500
+# 3500
+# 6000
+
+# def calculate_total(*args):
+#     total = sum(args)
+#     return total
+
+# print(calculate_total(100, 200, 300))
+# print(calculate_total(500, 200, 900))
+# print(calculate_total(100, 700, 800))
+
+
+# Challenge 20: — Student Information Manager
+
+# Objective
+# Create a function called student_info() that uses both *args and **kwargs to collect and display student information.
+# Requirements
+# 1. Define a function named student_info().
+# 2. Use *args to accept multiple subjects.
+# 3. Use **kwargs to accept additional student information.
+# 4. Print all the subjects using a for loop.
+# 5. Print the additional student information using a for loop with .items().
+# 6. Call the function with at least two subjects and three keyword arguments.
+# Expected output format
+# Your program should produce an output similar to:
+# Student Name: Excellence
+
+# Subjects:
+# Python
+# Cybersecurity
+# Software Engineering
+
+# Additional Information:
+# Age: 40
+# Country: Nigeria
+# University: Wellspring University
+
+# def student_info(name, *args, **kwargs):
+#     print(f"Student Name: {name}")
+#     print("Subjects:")
+#     for subject in args:
+#         print(subject)
+#     print("Additional Information:")
+#     for key, value in kwargs.items():
+#         print(f"{key.capitalize()}: {value}")
+
+# student_info(
+#     "Excellence",
+#     "Python",
+#     "Cyber Security",
+#     "Software Engineering",
+#     age=40,
+#     country="Nigeria",
+#     university="Wellspring University",
+# )
+
+
+# Challenge 21: — Student Performance Calculator
+
+# Combine *args, **kwargs, calculations, and returned values in one practical function.
+# Objective
+# Create a function named calculate_student_result() that calculates a student's average score and returns the result.
+# Requirements
+# 1. Define a function named calculate_student_result().
+# 2. Use a regular parameter called student_name.
+# 3. Use *scores to accept multiple subject scores.
+# 4. Use **details to accept additional student information.
+# 5. Calculate the total using sum() and the average using len().
+# 6. Return the calculated average.
+# 7. Call the function with a student's name, at least three scores, and at least two keyword arguments.
+# 8. Print the returned average.
+# Expected output
+# Using these example values:
+# - Student: Excellence
+# - Scores: 80, 90, 100
+# - Country: Nigeria
+# - Course: Cyber Security
+
+# Your program should produce:
+# Student: Excellence
+# Average Score: 90.0
+# Country: Nigeria
+# Course: Cyber Security
+
+# def calculate_student_result(student_name, *scores, **details):
+#     total = sum(scores)
+#     avg = total / len(scores)
+#     print(f'''
+# Student: {student_name}
+# Average Score: {avg}
+# ''')
+#     for key, value in details.items():
+#         print(f"{key.capitalize()}: {value}")
+#     return avg
+# calculate_student_result("Excellence", 80, 90, 100, country="Nigeria", course="Cyber Security")
+
+# ----------Variable Scope-------------------------
