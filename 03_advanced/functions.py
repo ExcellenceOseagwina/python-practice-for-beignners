@@ -1,4 +1,4 @@
-# FUNCTIONS
+﻿# FUNCTIONS
 # A function is a named group of instructions. It lets you write steps once
 # and run them whenever you need them.
 # The examples below are comments. Remove the # marks from one example to run it.
@@ -401,18 +401,18 @@
 # This live example demonstrates default parameter values. `price` is required;
 # if omitted, Python reports an error. `quantity` and `discount` are optional
 # because they have defaults.
-def calculate_price(price, quantity=1, discount=0):
-    # Multiply the price of one item by the number of items bought.
-    total = price * quantity
-    # Reduce the amount due by the discount, which is a fixed amount here.
-    total -= discount
-    # return sends the answer back to the caller; it does not display it.
-    return total
-# These calls use the default values, then override quantity, then override
-# both optional values. print() displays each answer returned by the function.
-print(calculate_price(5000))
-print(calculate_price(5000, 3))
-print(calculate_price(5000, 3, 2000))
+# def calculate_price(price, quantity=1, discount=0):
+#     # Multiply the price of one item by the number of items bought.
+#     total = price * quantity
+#     # Reduce the amount due by the discount, which is a fixed amount here.
+#     total -= discount
+#     # return sends the answer back to the caller; it does not display it.
+#     return total
+# # These calls use the default values, then override quantity, then override
+# # both optional values. print() displays each answer returned by the function.
+# print(calculate_price(5000))
+# print(calculate_price(5000, 3))
+# print(calculate_price(5000, 3, 2000))
 
 # -----------------FizzBuzz [Challenge 18]----------------------
 # FizzBuzz is a classic programming exercise used to practice loops, conditional statements, and divisibility in Python.
