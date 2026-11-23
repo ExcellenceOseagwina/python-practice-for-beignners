@@ -1,9 +1,11 @@
-﻿# FUNCTIONS
-# A function is a named group of instructions. It lets you write steps once
-# and run them whenever you need them.
-# The examples below are comments. Remove the # marks from one example to run it.
+# FUNCTIONS
+# LESSON GUIDE: Work through the sections in order. A function stores reusable
+# instructions; parameters receive input, and return sends a result back.
+# Most examples are commented so you can copy one into a scratch file, remove
+# its comment marks, and practise without changing this lesson. The final
+# default-parameter example is active and prints three prices.
 
-# ======== Defining and calling a function ========
+# ======== 1. Defining and calling a function ========
 # def starts a function definition. The indented print line is its body.
 # Defining a function saves the steps; calling greet() runs those steps.
 # def greet():
@@ -15,7 +17,7 @@
 # greet()
 # print("Another Session")
 
-# ======== A function with an input value ========
+# ======== 2. Parameters and arguments ========
 # The name inside the parentheses is a parameter. It receives a value each
 # time the function is called. Here, even is the number the function checks.
 # def is_even(even):
@@ -31,16 +33,6 @@
 #     is_even(i)
 # for i in range(100, 250):
 #     is_even(i)
-
-# ====== Returning a value ========
-# return sends a value back to the place that called the function. The caller
-# can save that value in a variable or use it in another calculation.
-# def function_name():
-#     return 100
-
-# This call gets 100 back, then stores it in number.
-# number = function_name()
-
 
 # CHALLENGE 1: Make a greeting function
 # Define a function that prints a greeting, then call it to see the result.
@@ -87,9 +79,9 @@
 # introduce()
 # introduce()
 
-# ======== Parameters and arguments ========
-# A parameter is the name in a function definition. An argument is the actual
-# value you give that parameter when calling the function.
+# ======== Practice: parameters and arguments ========
+# Parameters are the names in a function definition. Arguments are the actual
+# values supplied when calling that function.
 # CHALLENGE 4: Greet a person by name
 # Use a name parameter so the function can greet different people.
 
@@ -179,21 +171,21 @@
 #           ''')
 # student_info("Excellence", 100, "Cyber Security")
 
+# ======== 3. Returning a value ========
+# return sends a value back to the place that called the function. The caller
+# can save that value in a variable or use it in another calculation.
+# def function_name():
+#     return 100
 
-# CHALLENGE 8: Add a sequence of numbers
+# This call gets 100 back, then stores it in number.
+# number = function_name()
+
+# Challenge 8: Add a sequence of numbers
 # This function should add every whole number from 1 through n. The loop uses
 # n + 1 because range() stops before its ending value.
 # Write a function called sigma
-
-# What you need to do:
-
-# Create a function named sigma that takes one number (called n) as input.What the function should do:
-
-# Add up all the whole numbers from 1 all the way to n (including both 1 and n), and return that total.Example:
-
-# If someone calls sigma(5), your function should return 15
-
-# because: 1 + 2 + 3 + 4 + 5 = 15
+# Create sigma(n) to add the whole numbers from 1 through n and return the
+# total. For example, sigma(5) should return 15 (1 + 2 + 3 + 4 + 5).
 
 # int() changes the text from input() into a whole number for the function.
 # get_number = int(input("Enter number: "))
@@ -324,7 +316,7 @@
 # total_cost = calculate_total(2500, 4)
 # print(total_cost)
 
-# ----------------Default Parameters, Keyword Arguments and their rules-------------------
+# ======== 4. Default parameters and keyword arguments ========
 # Challenge 15 — Default Greeting Function
 
 # Objective
@@ -354,7 +346,7 @@
 # 1. Define a function named student_info.
 # 2. Give it three parameters:
 #    - name with default value "Excellence".
-#    - age with default value 22.
+#    - age with default value 28.
 #    - country with default value "Nigeria".
 # 3. The function must return a sentence containing the student's name, age, and country.
 # 4. Call the function three times:
@@ -408,13 +400,21 @@
 #     total -= discount
 #     # return sends the answer back to the caller; it does not display it.
 #     return total
-# # These calls use the default values, then override quantity, then override
-# # both optional values. print() displays each answer returned by the function.
-# print(calculate_price(5000))
-# print(calculate_price(5000, 3))
-# print(calculate_price(5000, 3, 2000))
+# These calls use the default values, then override quantity, then override
+# both optional values. print() displays each returned answer.
+def calculate_price(price, quantity=1, discount=0):
+    # Multiply the price of one item by the number of items bought.
+    total = price * quantity
+    # Subtract the fixed discount, then return the amount due.
+    total -= discount
+    return total
 
-# -----------------FizzBuzz [Challenge 18]----------------------
+
+print(calculate_price(5000))
+print(calculate_price(5000, 3))
+print(calculate_price(5000, 3, 2000))
+
+# ======== 5. Applying functions: FizzBuzz ========
 # FizzBuzz is a classic programming exercise used to practice loops, conditional statements, and divisibility in Python.
 
 # The task is to write a Python program that iterates through numbers from 1 up to a specified limit and follows these rules:
@@ -575,7 +575,7 @@
 #     fizz_buzz = fizzbuzz(i)
 #     print(fizz_buzz)
 
-# ---------------Arbitrary Arguments------------------
+# ======== 6. Flexible arguments: *args and **kwargs ========
 # Python lets a function accept a flexible number of inputs. `*args` gathers
 # extra positional arguments into a tuple; `**kwargs` gathers named arguments
 # into a dictionary. These challenges practise each form and combine them.
@@ -690,4 +690,219 @@
 #     return avg
 # calculate_student_result("Excellence", 80, 90, 100, country="Nigeria", course="Cyber Security")
 
-# ----------Variable Scope-------------------------
+# ======== 7. Variable scope ========
+# In Python, a variable created outside a function is called a global variable, and a variable created inside a function is called a local variable.
+# Challenge 22: Local and global variables with the same name
+
+# Write a program that shows what happens when both have the same name:
+
+# Create a global variable called student_name and give it the value "Excellence".
+# Create a function called display_student(). Inside it, create a local variable that is also called student_name, give it the value "David", and print it.
+# Call the function.
+# After the function, print the global student_name.
+# Output:
+# David
+# Excellence
+# student_name = "Excellence"
+
+# def student_display():
+#     student_name = "David"
+#     print(student_name)
+
+# student_display()
+# print(student_name)
+
+# Challenge 23: - Global Counter System
+
+# Create a Python function that modifies a global variable using the global keyword.
+# Requirements
+# 1. Create a global variable:
+# counter = 10
+
+# 2. Create a function named increase_counter().
+
+# Inside the function:
+# - Use the global keyword to access the global counter.
+# - Increase counter by 5.
+# - Print the updated counter.
+# 3. Call the function twice.
+
+# 4. Outside the function, print the final value of counter.
+# Output
+# 15
+# 20
+# 20
+# counter = 10
+
+# def increase_counter():
+#     global counter
+#     counter += 5
+#     print(counter)
+
+# increase_counter()
+# increase_counter()
+# print(counter)
+
+# Challenge 24: — Student Performance Calculator
+
+# Create a function that combines:
+# - Global variables.
+# - Local variables.
+# - The global keyword.
+# - Function parameters.
+# - Return values.
+# Requirements
+# 1. Create a global variable:
+# total_students = 0
+
+# 2. Create a function named calculate_student_average(student_name, *scores).
+
+# Inside the function:
+# - Use global to access total_students.
+# - Increase total_students by 1.
+# - Calculate the sum of all scores using sum(scores).
+# - Calculate the average score.
+# - Store the average in a local variable named average.
+# - Print the student's name and average.
+# - Return the average.
+
+# Output:
+
+# Student: Excellence
+# Average: 90.0
+
+# Student: David
+# Average: 83.33333333333333
+
+# Returned Average 1: 90.0
+# Returned Average 2: 83.33333333333333
+
+# Total Students: 2
+
+
+# total_students = 0
+
+
+# def calculate_student_average(student_name, *scores):
+#     global total_students
+
+#     total_students += 1
+
+#     total_score = sum(scores)
+#     average = total_score / len(scores)
+
+#     print(f"Student: {student_name}")
+#     print(f"Average: {average}")
+#     print()
+
+#     return average
+
+
+# result1 = calculate_student_average("Excellence", 80, 90, 100)
+
+# result2 = calculate_student_average("David", 70, 85, 95)
+
+# print(f"Returned Average 1: {result1}")
+# print(f"Returned Average 2: {result2}")
+
+# print(f"Total Students: {total_students}")
+
+
+# Challenge 25: — Personal Information Function
+# Create a function that accepts information through parameters and displays it using an f-string.
+# 1. Define a function named personal_info.
+# 2. It must accept three parameters:
+#    - name
+#    - age
+#    - country
+# 3. Inside the function, display all three details using an f-string.
+# 4. Call the function using these arguments:
+#    - Name: "Excellence"
+#    - Age: 14
+#    - Country: "Nigeria"
+# Expected output:
+# Name: Excellence
+# Age: 14
+# Country: Nigeria
+
+
+# def personal_info(name, age, country):
+#     print(f"""
+# Name: {name}
+# Age: {age}
+# Country: {country}
+# """)
+# personal_info("Excellence", 14, "Nigeria")
+
+
+# Challenge 26: Student Average Calculator
+# Practise multiple parameters, *args, sum(), len(), and return.
+
+# 1. Define a function named calculate_average.
+# 2. It must accept:
+#    - student_name as a normal parameter.
+#    - *scores to accept multiple scores.
+# 3. Calculate the total score using sum().
+# 4. Calculate the average using len().
+# 5. Return the average using return.
+# 6. Call the function with these values:
+# calculate_average("Excellence", 80, 90, 100)
+
+# 7. Store the returned value in a variable named average.
+# 8. Print the student's name and average.
+
+# Expected output:
+# Student: Excellence
+# Average: 90.0
+
+# def calculate_average(student_name, *scores):
+#     total = sum(scores)
+#     average_score = total / len(scores)
+#     return average_score
+
+# average = calculate_average("Excellence", 80, 90, 100)
+
+# print(f"Student: Excellence")
+# print(f"Average: {average}")
+
+
+
+# Challenge 27: Flexible Student Information Manager
+
+# Combine normal parameters, *args, and **kwargs.
+# Requirements
+# Create a function named student_manager that:
+# 1. Accepts student_name as a normal parameter.
+# 2. Accepts multiple subjects through *args.
+# 3. Accepts additional student information through **kwargs.
+# 4. Prints the student's name.
+# 5. Uses a for loop to display all subjects.
+# 6. Uses another for loop with .items() to display the additional information.
+# Call your function with:
+# student_manager(    "Excellence",    "Python",    "Cyber Security",    "Software Engineering",    age=56,    country="Nigeria",    university="Wellspring University")
+
+
+# Expected output:
+# Student: Excellence
+
+# Subjects:
+# Python
+# Cyber Security
+# Software Engineering
+
+# Additional Information:
+# Age: 56
+# Country: Nigeria
+# University: Wellspring University
+
+# def student_manager(student_name, *subjects, **kwargs):
+#     print(f"Student: {student_name}")
+#     print()
+#     print("Subjects:")
+#     for subject in subjects:
+#         print(subject)
+#     print()
+#     print("Additional Information:")
+#     for key, value in kwargs.items():
+#         print(f"{key.capitalize()}: {value}")
+# student_manager("Excellence", "Python", "Cyber Security", "Software Engineering", age=56, country="Nigeria", university="Wellspring University")
