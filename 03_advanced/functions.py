@@ -1,4 +1,4 @@
-# FUNCTIONS
+﻿# FUNCTIONS
 # LESSON GUIDE: Work through the sections in order. A function stores reusable
 # instructions; parameters receive input, and return sends a result back.
 # Most examples are commented so you can copy one into a scratch file, remove
@@ -402,17 +402,17 @@
 #     return total
 # These calls use the default values, then override quantity, then override
 # both optional values. print() displays each returned answer.
-def calculate_price(price, quantity=1, discount=0):
-    # Multiply the price of one item by the number of items bought.
-    total = price * quantity
-    # Subtract the fixed discount, then return the amount due.
-    total -= discount
-    return total
+# def calculate_price(price, quantity=1, discount=0):
+#     # Multiply the price of one item by the number of items bought.
+#     total = price * quantity
+#     # Subtract the fixed discount, then return the amount due.
+#     total -= discount
+#     return total
 
 
-print(calculate_price(5000))
-print(calculate_price(5000, 3))
-print(calculate_price(5000, 3, 2000))
+# print(calculate_price(5000))
+# print(calculate_price(5000, 3))
+# print(calculate_price(5000, 3, 2000))
 
 # ======== 5. Applying functions: FizzBuzz ========
 # FizzBuzz is a classic programming exercise used to practice loops, conditional statements, and divisibility in Python.
@@ -866,7 +866,6 @@ print(calculate_price(5000, 3, 2000))
 # print(f"Average: {average}")
 
 
-
 # Challenge 27: Flexible Student Information Manager
 
 # Combine normal parameters, *args, and **kwargs.
@@ -906,3 +905,573 @@ print(calculate_price(5000, 3, 2000))
 #     for key, value in kwargs.items():
 #         print(f"{key.capitalize()}: {value}")
 # student_manager("Excellence", "Python", "Cyber Security", "Software Engineering", age=56, country="Nigeria", university="Wellspring University")
+
+# Challenge 28 — Flexible Shopping Calculator
+
+# Create a shopping calculator that accepts multiple product prices and calculates the final amount after a discount.
+# Requirements
+# 1. Create a function that accepts a customer's name as a normal parameter.
+# 2. Include a default discount of 0.
+# 3. Accept multiple product prices using *args.
+# 4. Calculate the total using sum().
+# 5. Subtract the discount from the total.
+# 6. Return the final amount using return.
+# 7. Call your function three times:
+# # Customer 1"Excellence", 1000, 2000, 3000# Customer 2"David", 5000, 3000, discount=1000# Customer 3"Sarah", 10000, 5000, 2000, discount=2000
+
+
+# 8. Store each returned result in a separate variable.
+# 9. Display each customer's name and final amount.
+# Expected output
+# Customer: Excellence
+# Final Amount: 6000
+
+# Customer: David
+# Final Amount: 7000
+
+# Customer: Sarah
+# Final Amount: 15000
+
+# def shopping_calculator(customer_name, *prices, discount=0):
+#     total = sum(prices)
+#     final_amount = total - discount
+#     return final_amount
+
+# final_result_1 = shopping_calculator("Excellence", 1000, 2000, 3000)
+# final_result_2 = shopping_calculator("David", 5000, 3000, discount=1000)
+# final_result_3 = shopping_calculator("Sarah", 10000, 5000, 2000, discount=2000)
+
+# print(f'''
+# Customer: Excellence
+# Final Amount: {final_result_1}
+# ''')
+
+# print(f'''
+# Customer: David
+# Final Amount: {final_result_2}
+# ''')
+
+# print(f'''
+# Customer: Sarah
+# Final Amount: {final_result_3}
+# ''')
+
+# Challenge 29 — Flexible Employee Information Manager
+# Build a function that manages employee information using normal parameters, default parameters, and **kwargs.
+# Requirements
+# Create a function that:
+# 1. Accepts employee_name as a normal parameter.
+# 2. Accepts department with a default value of "IT".
+# 3. Accepts additional employee information using **kwargs.
+# 4. Displays the employee's name.
+# 5. Displays the department.
+# 6. Uses a for loop and .items() to display all additional information.
+# 7. Calls the function three times with different employee information.
+# Example function calls
+# employee_manager(    "Excellence",    department="Cyber Security",    age=29,    country="Nigeria",    experience="Penetration Testing")employee_manager(    "David",    age=30,    country="Ghana",    experience="Software Engineering")employee_manager(    "Sarah",    department="Human Resources",    age=27,    country="Canada")
+
+# Expected output
+# Employee: Excellence
+# Department: Cyber Security
+
+# Additional Information:
+# Age: 29
+# Country: Nigeria
+# Experience: Penetration Testing
+
+# Employee: David
+# Department: IT
+
+# Additional Information:
+# Age: 30
+# Country: Ghana
+# Experience: Software Engineering
+
+# Employee: Sarah
+# Department: Human Resources
+
+# Additional Information:
+# Age: 27
+# Country: Canada
+
+
+# def employee_manager(employee_name, department="IT", **additional_info):
+#     print(f"""
+# Employee: {employee_name}
+# Department: {department}
+# """)
+
+#     print(f"Additional Information")
+#     for key, value in additional_info.items():
+#         print(f"{key.capitalize()}: {value}")
+
+
+# employee_manager(
+#     "Excellence",
+#     department="Cyber Security",
+#     age=29,
+#     country="Nigeria",
+#     experience="Penetration Testing",
+# )
+# employee_manager("David", age=30, country="Ghana", experience="Software Engineering")
+# employee_manager("Sarah", department="Human Resources", age=27, country="Canada")
+
+
+# Challenge 30 — Student Performance Management System
+
+# Create a function that calculates a student's academic performance while maintaining a global student counter.
+# Requirements
+# 1. Create a global variable called total_students, initially set to 0.
+# 2. Define a function that accepts:
+#    - A student's name as a normal parameter.
+#    - Multiple scores using *args.
+#    - Additional student information using **kwargs.
+# 3. Use the global keyword to increase total_students by 1 whenever the function is called.
+# 4. Calculate the total score using sum().
+# 5. Calculate the average score using len().
+# 6. Return the average score.
+# 7. Display the student's name, total score, average score, and additional information.
+# 8. Call the function for two students.
+# 9. Store both returned averages in separate variables.
+# 10. Display both returned averages and the final number of students processed.
+# Example function calls
+# # Student 1"Excellence", 80, 90, 100,country="Nigeria", course="Cyber Security"# Student 2"David", 70, 85, 95,country="Ghana", course="Software Engineering"
+
+# Expected output
+# Student: Excellence
+# Total Score: 270
+# Average Score: 90.0
+# Country: Nigeria
+# Course: Cyber Security
+
+# Student: David
+# Total Score: 250
+# Average Score: 83.33333333333333
+# Country: Ghana
+# Course: Software Engineering
+
+# Returned Average 1: 90.0
+# Returned Average 2: 83.33333333333333
+
+# Total Students: 2
+
+# total_student = 0
+
+
+# def student_performance(student_name, *scores, **more_info):
+#     global total_student
+#     total_student += 1
+#     total_score = sum(scores)
+#     avg = total_score / len(scores)
+#     print(f"""
+# Student: {student_name}
+# Total Score: {total_score}
+# Average Score: {avg}
+# """)
+#     for key, value in more_info.items():
+#         print(f"{key.capitalize()}: {value}")
+#     return avg
+
+
+# result_1 = student_performance(
+#     "Excellence", 80, 90, 100, country="Nigeria", course="Cyber Security"
+# )
+# result_2 = student_performance(
+#     "David", 70, 85, 95, country="Ghana", course="Software Engineering"
+# )
+
+# print(f"Returned Average 1: {result_1}")
+# print(f"Returned Average 2: {result_2}")
+# print()
+# print(f"Total Students: {total_student}")
+
+
+# Challenge 31 — Function-Based Inventory Management
+
+# Build a simple inventory management system using Python functions.
+# Requirements
+# Create a global variable:
+# total_products = 0
+
+# Create a function that:
+# 1. Accepts a product name as a normal parameter.
+# 2. Accepts product prices using *args.
+# 3. Accepts additional product information using **kwargs.
+# 4. Uses global to increment total_products each time a product is registered.
+# 5. Calculates the total price using sum().
+# 6. Calculates the average price using len().
+# 7. Returns the average price.
+# 8. Displays the product name, total price, average price, and additional information.
+# Call the function three times using different products.
+
+# Finally:
+# - Store each returned average in a separate variable.
+# - Display all three returned averages.
+# - Display the total number of products registered.
+# Example function calls
+# # Product 1"HP Laptop", 500000, 550000, 600000,brand="HP", category="Electronics"# Product 2"Dell Monitor", 150000, 180000,brand="Dell", category="Computer Accessories"# Product 3"Samsung Phone", 300000, 350000, 400000,brand="Samsung", category="Mobile Devices"
+
+# Expected results:
+# Product	Total price	Average price
+# HP Laptop	1,650,000	550,000
+# Dell Monitor	330,000	165,000
+# Samsung Phone	1,050,000	350,000
+
+# total_products = 0
+
+
+# def inventory(product_name, *prices, **additional_info):
+#     global total_products
+#     total_products += 1
+#     total_price = sum(prices)
+#     avg_price = total_price / len(prices)
+
+#     print()
+#     print(f"Product Name: {product_name}")
+#     print(f"Total Price: {total_price}")
+#     print(f"Average Price: {avg_price}")
+
+#     for key, value in additional_info.items():
+#         print(f"{key.capitalize()}: {value}")
+#     print()
+#     return avg_price
+
+
+# inventory("HP Laptop", 500000, 550000, 600000, brand="HP", category="Electronics")
+
+# inventory("Dell Monitor", 150000, 180000, brand="Dell", category="Computer Accessories")
+
+# inventory(
+#     "Samsung Phone", 300000, 350000, 400000, brand="Samsung", category="Mobile Devices"
+# )
+
+# print(f"Total products registered: {total_products}")
+
+
+# Challenge 32: — Advanced Student Management System
+
+# you will combine:
+# - Global variables.
+# - Local variables.
+# - *args.
+# - **kwargs.
+# - Default parameters.
+# - return.
+# - Conditional statements.
+# - Loops.
+# - Calculations.
+# Scenario
+# You are developing a student management system.
+
+# The system should register students, calculate their academic performance, classify their results, and track the total number of registered students.
+# Requirements
+# Part 1 — Global variables
+
+# Create two global variables:
+# total_students = 0total_scores = 0
+
+# Part 2 — Function definition
+
+# Create a function that accepts:
+# 1. student_name as a normal parameter.
+# 2. *scores for multiple examination scores.
+# 3. country with a default value of "Nigeria".
+# 4. **additional_info for other student information.
+# Part 3 — Calculations
+
+# Inside the function:
+# 1. Increment total_students using global.
+# 2. Calculate the total score using sum().
+# 3. Calculate the average score using len().
+# 4. Add the student's total score to the global total_scores.
+# 5. Determine the student's grade using conditional statements:
+# Average	Grade
+# 70 and above	A
+# 60–69	B
+# 50–59	C
+# 45–49	D
+# Below 45	F
+
+# Part 4 — Display information
+
+# Display:
+# - Student name.
+# - Country.
+# - Total score.
+# - Average score.
+# - Grade.
+# - Additional information using a for loop.
+# Part 5 — Return
+
+# Return the student's average score.
+
+# Part 6 — Function calls
+
+# Register these three students:
+# Student	Scores	Country
+# Excellence	80, 90, 100	Nigeria
+# David	60, 70, 80	Ghana
+# Sarah	40, 50, 45	Canada
+
+# Include additional information for each student, such as age, course, or university.
+
+# Part 7 — Final report
+
+# Store each returned average in a separate variable, then display:
+# 1. All three returned averages.
+# 2. Total registered students.
+# 3. Combined total scores of all students.
+# Expected final results
+# Student	Total score	Average	Grade
+# Excellence	270	90.0	A
+# David	210	70.0	A
+# Sarah	135	45.0	D
+
+# total_students = 0
+# total_scores = 0
+
+
+# def student_management(student_name, *scores, country="Nigeria", **add_info):
+#     global total_students
+#     total_students += 1
+#     student_score = sum(scores)
+#     student_avg_score = student_score / len(scores)
+#     grade = None
+#     global total_scores
+#     total_scores += student_score
+#     if student_avg_score >= 70:
+#         grade = "A"
+#     elif student_avg_score >= 60:
+#         grade = "B"
+#     elif student_avg_score >= 50:
+#         grade = "C"
+#     elif student_avg_score >= 45:
+#         grade = "D"
+#     else:
+#         grade = "F"
+#     print(f"Student Name: {student_name}")
+#     print(f"Country: {country}")
+#     for key, value in add_info.items():
+#         print(f"{key.capitalize()}: {value}")
+
+#     print(f"Student Score: {student_score}")
+#     print(f"Student Average Score: {student_avg_score}")
+#     print(f"Grade: {grade}")
+#     print()
+#     return student_avg_score
+
+#     return student_avg_score
+
+
+# result_1 = student_management(
+#     "Excellence", 80, 90, 100,
+#     age=40, university="Wellspring University"
+# )
+
+# result_2 = student_management(
+#     "David", 60, 70, 80,
+#     country="Ghana", age=90, university="UNIBEN"
+# )
+
+# result_3 = student_management(
+#     "Sarah", 40, 50, 45,
+#     country="Italy", age=50, university="UNIBEN"
+# )
+
+
+# print(f"Returned Average 1: {result_1}")
+# print(f"Returned Average 2: {result_2}")
+# print(f"Returned Average 3: {result_3}")
+
+# print(f"Total Score: {total_scores}")
+# print(f"Total Students: {total_students}")
+
+# --------Breaking Programs into Multiple Functions----------------
+
+# Challenge 33 - Student Grading System
+# The task is to build a small student grading system using three separate functions.
+
+# Function 1: calculate_total(scores)
+# - Accept a collection of scores.
+# - Use sum() to calculate the total.
+# - Return the total.
+# Function 2: calculate_average(total, number_of_scores)
+# - Accept the total score and number of scores.
+# - Calculate the average.
+# - Return the average.
+# Function 3: determine_grade(average)
+
+# Return the appropriate grade:
+# Average	Grade
+# 70 and above	A
+# 60–69	B
+# 50–59	C
+# 45–49	D
+# Below 45	F
+
+# Test your functions
+# Use these scores:
+# scores = [80, 90, 100]
+
+
+# Your program should:
+# 1. Calculate the total score.
+# 2. Calculate the average score.
+# 3. Determine the grade.
+# 4. Display all three results.
+# Expected output:
+# Total Score: 270
+# Average Score: 90.0
+# Grade: A
+
+
+# Marking scheme
+# Requirement	Marks
+# calculate_total()	5
+# calculate_average()	5
+# determine_grade()	5
+# Correct function calls and output	5
+# Total	20
+
+# scores = [80, 90, 100]
+
+# def calculate_total(scores):
+#     total = sum(scores)
+#     return total
+
+
+# def calculate_avg(total, number_of_scores):
+#     avg = total / number_of_scores
+#     return avg
+
+
+# def determine_grade(avg):
+#     if avg >= 70:
+#         grade = "A"
+#     elif avg >= 60:
+#         grade = "B"
+#     elif avg >= 50:
+#         grade = "C"
+#     elif avg >= 45:
+#         grade = "D"
+#     else:
+#         grade = "F"
+
+#     return grade
+
+# total = calculate_total(scores)
+# avg = calculate_avg(total, len(scores))
+# grade = determine_grade(avg)
+
+# print(f"Total Score: {total}")
+# print(f"Average Score: {avg}")
+# print(f"Grade: {grade}")
+
+# Challenge 34: — Multiple Functions Working Together
+
+# Build an employee salary calculator using separate functions:
+# 1. calculate_bonus(salary, bonus_percentage) — calculates and returns the bonus.
+# 2. calculate_tax(amount, tax_percentage) — calculates and returns the tax.
+# 3. calculate_net_salary(salary, bonus, tax) — calculates and returns the final salary.
+
+# Use these values:
+# salary = 400000bonus_percentage = 15tax_percentage = 10
+
+
+# Your program should display:
+# Basic Salary: ₦400000
+# Bonus: ₦60000.0
+# Tax: ₦46000.0
+# Net Salary: ₦414000.0
+
+# salary = 400000
+# bonus_percentage = 15
+# tax_percentage = 10
+
+
+# def calculate_bonus(salary, bonus_percent):
+#     bonus = salary * (bonus_percent / 100)
+#     return bonus
+
+
+# def calculate_tax(amount, tax_percent):
+#     tax = amount * (tax_percent / 100)
+#     return tax
+
+
+# def calculate_net_salary(salary, bonus, tax):
+#     net_salary = salary + bonus - tax
+#     return net_salary
+
+
+# bonus = calculate_bonus(salary, bonus_percentage)
+# taxable_amount = salary + bonus
+# tax = calculate_tax(taxable_amount, tax_percentage)
+# net_salary = calculate_net_salary(salary, bonus, tax)
+
+# print(f"Basic Salary: {salary}")
+# print(f"Bonus: {bonus}")
+# print(f"Tax: {tax}")
+# print(f"Net Salary: {net_salary}")
+
+
+# Challenge 35: Create these four functions:
+# 1. calculate_allowances(housing, transport)
+# 2. calculate_gross_salary(basic_salary, allowances)
+# 3. calculate_tax(gross_salary, tax_percentage)
+# 4. calculate_net_salary(gross_salary, tax)
+# Use these values:
+# basic_salary = 400000housing_allowance = 40000transport_allowance = 20000tax_percentage = 5
+
+# Your expected output:
+# Basic Salary: ₦400000
+# Total Allowances: ₦60000
+# Gross Salary: ₦460000
+# Tax: ₦23000.0
+# Net Salary: ₦437000.0
+
+# basic_salary = 400000
+# housing_allowance = 40000
+# transport_allowance = 20000
+# tax_percentage = 5
+
+# def calculate_allowance(housing, transportation):
+#     total_allowance = housing + transportation
+#     return total_allowance
+
+# def calculate_gross_salary(basic_salary, allowances):
+#     gross_salary = basic_salary + allowances
+#     return gross_salary
+
+# def calculate_tax(gross_salary, tax_percentage):
+#     tax = gross_salary * (tax_percentage / 100)
+#     return tax
+
+# def calculate_net_salary(gross_salary ,tax):
+#     net_salary = gross_salary - tax
+#     return net_salary
+
+
+# allowance = calculate_allowance(housing_allowance, transport_allowance)
+# gross_salary = calculate_gross_salary(basic_salary, allowance)
+# tax = calculate_tax(gross_salary, tax_percentage)
+# net_salary = calculate_net_salary(gross_salary, tax)
+
+# print(f'''
+# Basic Salary: {basic_salary}
+# Total Allowances: {allowance}
+# Gross Salary: {gross_salary}
+# Tax: {tax}
+# Net Salary: {net_salary}
+# ''')
+
+# ----------------- Calling Functions Inside Other Functions ----------------------------------
+# def calculate_total(a, b):
+#     return a + b
+
+# def calculate_average(a, b):
+#     total = calculate_total(a, b)
+#     return total / 2
+
+# result = calculate_average(80, 100)
+# print(result)

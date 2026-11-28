@@ -1,293 +1,207 @@
-# Python Practice for Beginners [Still in progress]
+# Python Practice for Beginners
 
-A hands-on collection of beginner-friendly Python exercises and small console projects. This repository is designed to help you move from your first `print()` statement to solving practical problems with variables, user input, calculations, conditionals, and loops.
+This repository is a practical, step-by-step Python course for people starting
+from the beginning. It uses small programs to explain how Python stores
+information, accepts input, makes decisions, repeats work, and organizes
+reusable instructions. The explanations are written as comments inside the
+Python files, next to the code they describe.
 
-The examples use **Python 3** and the **Python standard library**. You do not need to install third-party packages to run the exercises. Lessons are ordered from first steps through reusable functions, with small programs that combine earlier ideas. Explanations live beside the examples as Python comments.
+The examples use Python 3 and its standard library. No extra packages are
+needed. Work through the learning path in order, even when a lesson is stored
+in a folder marked `02_intermediate` or `03_advanced`: those folder names group
+topics and do not mean you must skip earlier stages.
 
-> **Learning principle:** Read a small example, predict what it will do, run it, change it, and then try to recreate the solution without looking.
+## How to study each lesson
 
-## Contents
+For each file, read the comments from the top before running the program. Then:
 
-- [Who this repository is for](#who-this-repository-is-for)
-- [Learning objectives](#learning-objectives)
-- [Prerequisites](#prerequisites)
-- [Getting started](#getting-started)
-- [Learning path](#learning-path)
-- [How to practise](#how-to-practise)
-- [Repository structure](#repository-structure)
-- [Running the examples](#running-the-examples)
-- [Important notes about simulations](#important-notes-about-simulations)
-- [What's next](#whats-next)
-- [Contributing](#contributing)
-- [License](#license)
+1. Say what you think the program will display or ask you to enter.
+2. Run it from the repository root using the command shown below.
+3. Compare what happened with your prediction.
+4. Change one input or value and explain how the result changes.
+5. Try a similar problem without looking at the example.
 
-## Who this repository is for
+Some files contain several exercises in one script. Read their comments to
+find out whether the whole file is interactive; for focused practice, copy one
+exercise into a temporary file and run it there.
 
-This repository is for:
+## Before you begin
 
-- People who are new to Python or programming.
-- Learners who want short examples they can run and modify.
-- Students practising problem-solving with small console applications.
-- Beginners interested in seeing programming concepts applied to everyday and cybersecurity-themed scenarios.
+- Install Python 3 from [python.org](https://www.python.org/downloads/).
+- Use a text editor such as Visual Studio Code, or another editor you know.
+- Open a terminal in this repository's root folder.
+- Check the installation with `python --version`. Depending on your system,
+  `python3 --version` or `py --version` may be the correct command.
 
-You can work through the material in order or revisit individual files when practising a specific concept.
-
-## Learning objectives
-
-By working through the current exercises, you will practise how to:
-
-- Create variables and work with strings, integers, floats, and booleans.
-- Display output and collect input from a user.
-- Convert input into numeric values and perform calculations.
-- Use comparison and logical operators.
-- Make decisions with `if`, `elif`, and `else`.
-- Repeat instructions with `for` and `while` loops.
-- Use counters and accumulators to keep track of results.
-- Combine conditions and loops to solve small problems.
-- Organize several basic concepts into console-based projects.
-
-The course moves from output and values to input, decisions, loops, and
-functions. Later topics are marked as future lessons where no practice file is
-available yet. Read the comments beside each Python example before running it.
-
-## Prerequisites
-
-- A computer running Windows, macOS, or Linux.
-- Python 3 installed. Download it from [python.org](https://www.python.org/downloads/).
-- A code editor, such as [Visual Studio Code](https://code.visualstudio.com/), or another editor you prefer.
-- A terminal or command prompt.
-
-Check that Python is available:
-
-```bash
-python --version
-```
-
-On some systems, use `python3 --version` (macOS/Linux) or `py --version` (Windows).
-
-## Getting started
-
-### 1. Get the repository
-
-Clone it with Git:
-
-```bash
-git clone https://github.com/ExcellenceOseagwina/python-practice-for-beignners.git
-cd python-practice-for-beignners
-```
-
-Alternatively, use GitHub's **Code → Download ZIP** option and extract the downloaded archive.
-
-### 2. Choose a lesson
-
-Start with the first beginner example:
+Run a lesson from the repository root like this:
 
 ```bash
 python 01_beginner/basics/print_variables.py
 ```
 
-If your system uses `python3`, run:
+On systems that use `python3`, replace `python` with `python3`.
 
-```bash
-python3 01_beginner/basics/print_variables.py
-```
+## Course learning path
 
-### 3. Practise in your editor
+Each stage builds on ideas from the previous one. Read the linked files in the
+listed order. A readiness check describes what you should be able to explain
+before continuing.
 
-Open the repository folder in your editor. Read the file, run it in a terminal, and experiment with the values and input.
+### 1. Displaying information and storing values
 
-**No virtual environment or dependency installation is required** for these exercises because they use Python's built-in features.
+Start by seeing how Python runs instructions from top to bottom, displays
+results with `print()`, and remembers information using variables. Learn the
+difference between text (a string), whole numbers (integers), decimal numbers
+(floats), and true/false values (Booleans).
 
-## Learning path
+1. [`print_variables.py`](01_beginner/basics/print_variables.py) — variables,
+   strings, integers, and displaying values.
+2. [`bool.py`](01_beginner/basics/bool.py) — the `True` and `False` values.
+3. [`movie_rating.py`](01_beginner/basics/movie_rating.py) — several data
+   types and a simple profile.
+4. [`personal_profile_generator.py`](01_beginner/basics/personal_profile_generator.py)
+   — storing related details and joining text with converted numbers.
+5. [`worker_details.py`](01_beginner/basics/worker_details.py) — reusing
+   stored values in calculations and a formatted report.
 
-Follow the stages in order if you are learning Python for the first time. Each stage builds on concepts introduced earlier. Stages 1–5 use exercises and guided practice already in this repository. Later topics are identified as future study directions until their lesson files are added.
+**Ready to continue when:** You can point to a variable, tell what kind of
+value it stores, and describe what its `print()` statement will display.
 
-### Stage 1 — Python basics: output, variables, and values
+### 2. Reading input and calculating
 
-Learn how to run a Python file, display output, assign values to variables, and recognize common data types.
+Programs can ask a person for information with `input()`. Input arrives as
+text, so a program must convert it with `int()` for whole numbers or `float()`
+for numbers that may contain a decimal point before doing arithmetic. Learn
+addition, subtraction, multiplication, division, and percentage calculations.
 
-| Exercise | Concepts |
-| --- | --- |
-| [`print_variables.py`](01_beginner/basics/print_variables.py) | Variables, strings, integers, and `print()` |
-| [`bool.py`](01_beginner/basics/bool.py) | Boolean values: `True` and `False` |
-| [`movie_rating.py`](01_beginner/basics/movie_rating.py) | Strings, integers, floats, and output |
-| [`personal_profile_generator.py`](01_beginner/basics/personal_profile_generator.py) | Building a report and converting values to text |
-| [`worker_details.py`](01_beginner/basics/worker_details.py) | Reusing variables in calculations and output |
+1. [`simple_calculator.py`](01_beginner/calculators/simple_calculator.py) —
+   reading two numbers and an operation; converting input; calculating.
+2. [`bill_split_calc.py`](02_intermediate/calculators/bill_split_calc.py) —
+   percentage, total cost, and sharing a bill.
 
-**You are ready to move on when you can:** explain what a variable is, recognize strings, integers, floats, and Booleans, and display their values.
+The calculator and bill splitter expect valid numeric input. The bill splitter
+also expects a group size greater than zero. Invalid text or zero people can
+produce an error; handling errors is a later study topic.
 
-### Stage 2 — Operators, input, and type conversion
+**Ready to continue when:** You can explain why `input()` needs conversion
+before arithmetic and work through a simple calculation by hand.
 
-Learn arithmetic and comparison operators, collect text with `input()`, and convert it to numbers before calculating. Some exercises combine these skills with decisions.
+### 3. Making decisions with conditions
 
-| Exercise | Concepts |
-| --- | --- |
-| [`simple_calculator.py`](01_beginner/calculators/simple_calculator.py) | `input()`, type conversion, arithmetic, and conditionals |
-| [`bill_split_calc.py`](02_intermediate/calculators/bill_split_calc.py) | Percentages, arithmetic, and splitting a total |
+Comparisons such as `>`, `<`, and `==` produce Boolean values. An `if`/`elif`/
+`else` structure uses those values to choose which instructions run. Learn to
+check ranges, combine conditions with `and` and `or`, and order grade bands
+from the highest threshold down.
 
-**You are ready to move on when you can:** collect values, convert them to the right type, and calculate a result.
+1. [`simple_guessing_game.py`](01_beginner/games/simple_guessing_game.py) —
+   compare a guess with a target and check its range.
+2. [`student_grade_calculator.py`](02_intermediate/conditionals/student_grade_calculator.py)
+   — ordered grade bands and a report.
+3. [`simple_student_result_mang_system.py`](02_intermediate/conditionals/simple_student_result_mang_system.py)
+   — several inputs, score validation, averages, and nested decisions.
+4. [`cyber_access_checker.py`](02_intermediate/cybersecurity/cyber_access_checker.py)
+   — conditions combined in a fictional access-checking exercise.
+5. [`login_access_simulator.py`](02_intermediate/conditionals/login_access_simulator.py)
+   — nested choices and checking empty fields.
+6. [`cybersecurity_risk_classifier.py`](02_intermediate/cybersecurity/cybersecurity_risk_classifier.py)
+   — multiple answers combined into a simplified category.
 
-### Stage 3 — Decisions and Boolean logic
+The guessing game contains two decision sections that assign the same message
+variable. Read its comments carefully and trace which assignment happens last.
+This is useful practice for following the order of execution.
 
-Use comparisons and Boolean logic to make a program choose between outcomes.
+**Ready to continue when:** You can trace a sample value through the branches
+and explain why one branch runs while the others do not.
 
-| Exercise | Concepts |
-| --- | --- |
-| [`simple_guessing_game.py`](01_beginner/games/simple_guessing_game.py) | Comparisons and combined conditions |
-| [`student_grade_calculator.py`](02_intermediate/conditionals/student_grade_calculator.py) | Ordered `if`/`elif`/`else` branches |
-| [`simple_student_result_mang_system.py`](02_intermediate/conditionals/simple_student_result_mang_system.py) | Input validation and nested decisions |
-| [`cyber_access_checker.py`](02_intermediate/cybersecurity/cyber_access_checker.py) | Combining conditions in a themed simulation |
+### 4. Repeating instructions with loops
 
-**You are ready to move on when you can:** explain why each branch is selected and combine conditions with `and`, `or`, and `not`.
+A loop runs a block of indented instructions repeatedly. A `for` loop is useful
+when processing a known sequence, while a `while` loop continues as long as a
+condition remains true. Counters track how many times something happens;
+accumulators keep a running total. The remainder operator `%` helps classify
+numbers as even or odd.
 
-### Stage 4 — Loops and repetition
+1. [`number_ranges.py`](01_beginner/loops/for_loops/number_ranges.py) —
+   `range()`, counting, countdowns, patterns, and number categories.
+2. [`totals_and_counts.py`](02_intermediate/loops/for_loops/totals_and_counts.py)
+   — counting matches and accumulating values.
+3. [`conditions.py`](02_intermediate/loops/for_loops/conditions.py) —
+   applying conditions while a loop processes numbers.
+4. [`counting.py`](02_intermediate/loops/while_loops/counting.py) —
+   condition-controlled repetition, input, nested loops, `break`, and
+   `continue`. See its [practice guide](02_intermediate/loops/while_loops/README.md)
+   before running the full file; some exercises request input.
 
-Repeat work with `for` and `while`, process sequences of numbers, and keep running counts and totals.
+**Ready to continue when:** You can explain how a loop stops, identify its
+repeated block, and use a counter or running total to summarize values.
 
-| Exercise | Concepts |
-| --- | --- |
-| [`number_ranges.py`](01_beginner/loops/for_loops/number_ranges.py) | `for` loops, `range()`, and number sequences |
-| [`totals_and_counts.py`](02_intermediate/loops/for_loops/totals_and_counts.py) | Counters, accumulators, and conditions inside loops |
-| [`conditions.py`](02_intermediate/loops/for_loops/conditions.py) | Nested and combined conditions inside loops |
-| [`counting.py`](02_intermediate/loops/while_loops/counting.py) | `while` loops, input checks, and loop controls such as `break` and `continue` ([practice guide](02_intermediate/loops/while_loops/README.md)) |
+### 5. Combining ideas in small programs
 
-Some loop exercises demonstrate `break` and `continue`. Run interactive examples in a terminal so you can provide input when prompted.
+Once you know variables, input, calculations, and conditions, look at small
+programs that combine them. These are practice projects: read the comments to
+trace each step and remember that the themed simulations are for learning,
+not real-world services.
 
-**You are ready to move on when you can:** use a loop to process values and produce a count, total, or other result.
+- [`game_profile.py`](02_intermediate/games/game_profile.py) — collect and
+  display related details.
+- [`cyber_profile_gen.py`](02_intermediate/cybersecurity/cyber_profile_gen.py)
+  — assemble a profile from user input.
+- [`electricity_bill_calculator.py`](02_intermediate/calculators/electricity_bill_calculator.py)
+  — choose a usage band, calculate a charge, and display a report.
+- [`simple_atm_simulator.py`](02_intermediate/simulations/simple_atm_simulator.py)
+  — practise menu choices, balances, and arithmetic in a console simulation.
 
-### Stage 5 — Functions *(guided examples and challenges)*
+The ATM and login/access examples do not connect to real accounts or provide
+secure authentication. Do not enter real passwords, financial information, or
+other private details.
 
-Learn to define and call functions, pass values with parameters, return
-results, use default arguments and keyword arguments, and accept flexible
-inputs with `*args` and `**kwargs`. Read the explanation comments and challenges
-in [`functions.py`](03_advanced/functions.py), then copy one example into a
-scratch file, uncomment it there, and run it. The final default-parameter
-example is active, so running this file prints three calculated prices.
+### 6. Reusable instructions with functions
 
-**Practice challenge:** Write a function that converts a temperature from
-Celsius to Fahrenheit, then call it with several values.
+Functions let you give a named group of instructions and reuse it. Learn how a
+definition differs from a call, how parameters receive arguments, and how
+`return` sends a result back to the caller. Then study default parameters,
+`*args` for extra positional values, and `**kwargs` for extra named values.
 
-### Stage 6 — Lists *(next topic)*
+Read [`functions.py`](03_advanced/functions.py) section by section. Most of
+its examples and challenges are comments, so copy one small example into a
+scratch file and uncomment it there to practise. The runnable example near the
+end demonstrates a function calling another function.
 
-Lists are the next lesson to be developed. The [list lesson file](03_advanced/list.py)
-is currently a placeholder, so continue with the advanced roadmap's future
-study directions after completing the available functions material.
+**Ready to continue when:** You can write a small function, call it with
+different values, and explain the difference between printing and returning a
+result.
 
-**Practice challenge:** When the list lesson is available, store several
-expenses and report their total and average.
+### 7. Lists — next lesson
 
-### Future topics — Collections and data projects *(study plan)*
+Lists are the next topic after functions. The [`list.py`](03_advanced/list.py)
+file is a placeholder for that lesson. Leave it as a placeholder until the
+list lesson is ready; the advanced roadmap describes later study topics.
 
-Use dictionaries to organize related values, sets to track unique values, and
-aggregation or comprehensions to summarize data. Build up to a contact book or
-student records manager. See [Dictionaries and applications](03_advanced/README.md#dictionaries-and-applications) and [sets, aggregation, and comprehensions](03_advanced/README.md#sets-aggregation-and-comprehensions).
+### Later topics
 
-### Future topics — Error handling, files, and testing *(study plan)*
+These are future directions, not lessons with completed practice files yet:
 
-Learn to handle invalid input, read tracebacks, save data to files, organize
-code into modules, and check program behavior with tests. See [Error handling](03_advanced/README.md#error-handling), [Files and modules](03_advanced/README.md#files-and-modules), and [Testing and debugging](03_advanced/README.md#testing-and-debugging).
+- Collections and data projects: lists, tuples, dictionaries, sets, and
+  comprehensions.
+- Reliable programs: error handling, files, modules, testing, and debugging.
+- Object-oriented programming: classes, objects, attributes, and methods.
 
-**Practice challenge:** Make a contact book that validates input and saves
-contacts between runs.
+See the [advanced roadmap](03_advanced/README.md) for plain-language topic
+sequences and project ideas. Treat each topic as a new stage after you have
+practised the available lessons.
 
-### Future topic — Object-oriented programming *(study plan)*
-
-After you are comfortable with functions and collections, learn classes,
-objects, attributes, and methods. Study inheritance and composition after
-building a few small classes. See [Object-oriented programming](03_advanced/README.md#object-oriented-programming).
-
-**Practice challenge:** Model books and members in a small library program.
-
-### Practice projects
-
-After Stage 4, choose a project and extend it by combining the concepts you have learned:
-
-- [`electricity_bill_calculator.py`](02_intermediate/calculators/electricity_bill_calculator.py) — calculations and rate selection
-- [`game_profile.py`](02_intermediate/games/game_profile.py) and [`cyber_profile_gen.py`](02_intermediate/cybersecurity/cyber_profile_gen.py) — collecting and presenting related information
-- [`login_access_simulator.py`](02_intermediate/conditionals/login_access_simulator.py) and [`cybersecurity_risk_classifier.py`](02_intermediate/cybersecurity/cybersecurity_risk_classifier.py) — decisions and validation
-- [`simple_atm_simulator.py`](02_intermediate/simulations/simple_atm_simulator.py) — menus, decisions, and calculations
-
-## How to practise
-
-For each exercise, use this workflow:
-
-1. **Read:** Identify the problem the program is trying to solve.
-2. **Predict:** Before running it, write down what you expect the output to be.
-3. **Run:** Execute the file from the repository root.
-4. **Experiment:** Change values and try different inputs.
-5. **Explain:** Describe what each important line does in your own words.
-6. **Rebuild:** Close the example and try to write a similar program from memory.
-7. **Extend:** Add one small feature without copying a complete solution.
-
-When an exercise asks for input, enter the kind of value it expects. Some early examples assume valid input; input validation is introduced later. If a program behaves unexpectedly, read the error message and check the line number before changing the code.
-
-## Repository structure
+## Repository map
 
 ```text
-python-practice-for-beignners/
-├── 01_beginner/
-│   ├── basics/
-│   ├── calculators/
-│   ├── games/
-│   └── loops/
-├── 02_intermediate/
-│   ├── calculators/
-│   ├── conditionals/
-│   ├── cybersecurity/
-│   ├── games/
-│   ├── loops/
-│   └── simulations/
-├── 03_advanced/
-│   ├── README.md
-│   └── functions.py
-└── README.md
+01_beginner/       First values, input, calculations, decisions, and loops
+02_intermediate/   More conditions, loop practice, and combined projects
+03_advanced/       Functions and the next-topic placeholder
+README.md          This course path and study guide
 ```
 
-The folders are grouped by learning stage and topic. Individual filenames describe the exercise or program they contain.
-
-## Running the examples
-
-Run commands from the **repository root** so the relative file paths in the examples work.
-
-General form:
-
-```bash
-python path/to/file.py
-```
-
-Examples:
-
-```bash
-python 01_beginner/basics/bool.py
-python 01_beginner/calculators/simple_calculator.py
-python 02_intermediate/loops/for_loops/totals_and_counts.py
-```
-
-If `python` is not recognized, try `python3` or `py`, depending on your operating system and Python installation.
-
-## Important notes about simulations
-
-The login, access-checking, ATM, and cybersecurity-themed programs are **educational console simulations**. They demonstrate programming logic; they are not production security tools.
-
-- Do not use sample credentials as real credentials.
-- Do not enter real passwords, personal information, banking details, or other secrets.
-- The access-checking examples do not implement secure authentication or authorization.
-- The risk classifier is a simplified learning exercise, not a formal risk assessment framework.
-- The ATM simulator does not connect to a bank or handle real money.
-
-Real security systems require appropriate authentication, authorization, secure secret storage, input validation, logging, testing, and other controls that are outside the scope of these beginner exercises.
-
-## What's next
-
-After Stage 5, use the [advanced learning roadmap](03_advanced/README.md) to
-see which topics are next and which are future study directions. Add practice
-files as those lessons are developed, and explain each important step with
-comments in the Python file.
-
-## Contributing
-
-Suggestions, corrections, and beginner-friendly exercises are welcome. Before submitting a change, read the [contribution guidelines](CONTRIBUTING.md).
+Folders group related exercises. The course path above is the recommended
+order, even when a lesson's folder label suggests a different level.
 
 ## License
 
-This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
+This project is licensed under the MIT License. See [LICENSE](LICENSE).

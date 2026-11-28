@@ -1,130 +1,142 @@
-# Advanced Python Learning Roadmap [Still in progress]
+# Next Course Topics
 
-Use this roadmap after completing the beginner and intermediate exercises in
-the [main learning path](../README.md). Some topics below are study plans
-rather than completed lessons. Read one idea at a time, write small examples,
-and build the suggested projects as practice. The Python files in this course
-explain concepts beside the code with comments; pause to predict what each
-section will do before running it.
+Use this guide after the earlier lessons in the [main course](../README.md).
+The functions lesson is available now. Lists are the next lesson to create;
+the remaining sections are a suggested order for future study, not completed
+lessons. Learn one idea at a time and explain it in your own words before
+combining it with other ideas.
 
-## 1. Functions
+## Functions — available lesson
 
-Learn to divide a program into reusable, understandable steps.
+Open [`functions.py`](functions.py) and read its comments from the beginning.
+It contains a sequence of small examples and challenges. Most are commented
+out so that opening or running the file does not execute every exercise. To
+practise one, copy its example into a scratch file, remove the comment marks,
+and run that scratch file.
 
-The [`functions.py`](functions.py) file contains commented examples and
-challenges, plus one active example at the end of the default-parameter lesson.
-Read the explanation comments first. To practise a commented example, copy it
-into a scratch file, remove the comment markers there, and run it. A
-function body is indented under `def`; defining it stores the instructions,
-while calling its name runs them. Parameters are the input names in the
-definition, and arguments are the values supplied in a call. `return` sends a
-result back to the caller; `print()` displays a value for a person to see.
+Study in this order:
 
-1. Define functions with `def` and call them by name.
-2. Pass information with parameters and arguments.
-3. Return results with `return` and use default argument values.
-4. Use `*args` to accept a flexible number of positional values and `**kwargs`
-   to accept named values.
+1. **Define and call:** `def` gives a reusable group of instructions a name.
+   Defining it stores the instructions; calling the function runs them.
+2. **Parameters and arguments:** parameters are the input names in a
+   definition; arguments are the values supplied by a call.
+3. **Return values:** `return` gives a result back to the calling code.
+   `print()` displays information to a person. They serve different purposes.
+4. **Defaults and named arguments:** a default is used when a caller leaves
+   that argument out; a keyword argument names which parameter receives a
+   value.
+5. **Flexible arguments:** `*args` gathers extra positional arguments, while
+   `**kwargs` gathers extra keyword arguments.
+6. **Functions working together:** one function can call another to divide a
+   larger task into smaller steps.
 
-**Practice project:** build an inventory manager that adds items, updates
-quantities, searches products, and reports stock. Store the data in a
-dictionary and put each operation in a function.
+The active example near the end of the file calculates an average by calling a
+total function. Other examples are provided as commented practice material.
 
-## 2. Next topic: lists
+**Practice:** Create a function that converts Celsius to Fahrenheit. Return
+the answer, then print the returned values for a few temperatures.
 
-Lists are the next lesson in this course. The `list.py` file is currently a
-placeholder. When that lesson is added, it can introduce how to store several
-values in order and work with them one at a time.
+## Lists — next lesson
 
-## 3. Later topics
+Lists are the next topic in the course: they store multiple values in order so
+the program can work with the values together or one at a time. The
+[`list.py`](list.py) file is intentionally only a `# Next Topic` placeholder.
+Keep it that way until the list lesson is planned.
 
-The topics below are future study directions. They do not yet have lesson
-files in this repository. Add them to the course only when there are examples
-to read and practise.
+**Future practice idea:** Store several expenses, then calculate their total
+and average once list lessons have been added.
+
+## Suggested future sequence
+
+These topics do not have lesson files yet. The order below assumes the learner
+has already practised the earlier course stages.
 
 ### Collections and sequence processing
 
-Study lists, tuples, and ways to loop through collections and text.
+After lists, study tuples and how to process a collection with a loop. A list
+can change as a program runs; a tuple is commonly used for a fixed group of
+values. Practise indexing, adding or removing list items, and checking how
+many items are stored.
 
-**Practice project:** create an expense tracker that stores expenses in a
-list and calculates the total and average.
+**Project idea:** Build an expense tracker that stores expenses, displays
+them, and calculates a total and average.
 
-### Dictionaries and applications
+### Dictionaries and sets
 
-Learn to store related information as key/value pairs.
+Dictionaries connect keys to values, such as a person's name to their phone
+number. Sets hold unique values, which is useful when duplicates should count
+only once.
 
-1. Create dictionaries and look up values by key.
-2. Add, change, and remove entries; check whether a key exists.
-3. Loop through keys and values, including nested dictionaries.
+1. Create a dictionary and read a value using its key.
+2. Add, update, and remove entries; check whether a key exists.
+3. Loop through dictionary keys and values using `.items()`.
+4. Create sets and practise union, intersection, and difference.
 
-**Practice projects:** recipe manager, contact book, and student records
-manager.
+**Project ideas:** Contact book, recipe organizer, or student records manager.
 
-### Sets, aggregation, and comprehensions
+### Useful summaries and comprehensions
 
-1. Use sets to keep unique values and compare groups with union,
-   intersection, and difference.
-2. Summarize data with `sum()`, `min()`, `max()`, and `sorted()`.
-3. Use list comprehensions to build a new list from existing values, with or
-   without a condition.
+Use `sum()`, `min()`, `max()`, and `sorted()` to summarize or order data.
+Comprehensions provide a compact way to build a new list from an existing
+sequence; learn ordinary loops first so the compact form is easy to read.
 
-**Practice challenge:** take a list of names or scores, remove duplicates,
-sort the results, and report useful totals.
+**Practice:** Remove duplicate names, sort them, and report useful totals.
 
 ### Error handling
 
-Learn to handle expected failures without abruptly stopping the program.
+Programs often receive unexpected input. Learn to recognize an error message
+and handle expected problems so a program can respond clearly.
 
-1. Read a traceback to identify where and why an error occurred.
-2. Use `try` and `except` for errors such as invalid numeric input.
-3. Handle different expected errors separately; use `else` and `finally` when
-   they make the flow clearer.
-4. Keep the `try` block focused on the operation that may fail.
+1. Read a traceback to find the line and operation that failed.
+2. Use `try` and `except` for expected errors such as non-numeric input.
+3. Handle different expected errors separately.
+4. Keep the `try` section focused on the operation that may fail.
 
-**Practice challenge:** update a calculator to ask again when a user enters
-invalid numbers or chooses an unsupported operation.
+**Project idea:** Improve a calculator so it can respond to invalid numeric
+input and unsupported operations.
 
 ### Files and modules
 
-Learn to preserve information and organize larger programs.
+Variables disappear when a program ends. Files can preserve information, and
+modules let related Python code live in separate files.
 
-1. Read and write text files; use `with open(...)` to manage them safely.
-2. Understand file paths and common file modes.
-3. Split related code into modules and import functions where needed.
-4. Explore JSON for storing structured data.
+1. Read and write text files using `with open(...)`.
+2. Learn file paths and common file modes.
+3. Import functions from another Python file.
+4. Explore JSON for saving structured information.
 
-**Practice project:** build a contact book that saves contacts to a file and
-loads them when it starts.
+**Project idea:** Save a contact book to a file and load it when the program
+starts.
 
 ### Testing and debugging
 
-Learn to check that your program behaves as expected.
+Debugging means finding and correcting the cause of a problem. Testing means
+checking that code behaves as expected for chosen inputs.
 
 1. Reproduce a problem with a small example.
-2. Test functions with normal, boundary, and invalid inputs.
+2. Try ordinary, boundary, and invalid inputs.
 3. Start with Python's built-in `unittest` module.
-4. Separate program logic from input and output where practical.
+4. Keep calculations separate from input and output when it makes them easier
+   to check.
 
-**Practice task:** write tests for the calculations and decisions in a student
-grade calculator.
+**Practice:** Test the grade boundaries in a student result program.
 
 ### Object-oriented programming
 
-Learn to model related data and behavior with classes and objects.
+Classes describe a kind of thing; objects are individual examples of that
+thing. An object can keep related data and behavior together.
 
-1. Create classes and instantiate objects.
-2. Understand `self`, attributes, methods, and `__init__`.
-3. Distinguish instance attributes from class attributes; use properties when
-   controlled attribute access is useful.
-4. Learn inheritance and method overriding after you can design simple
-   classes. Understand composition and when it is preferable to inheritance.
+1. Create a class and make objects from it.
+2. Learn `self`, attributes, methods, and `__init__`.
+3. Understand instance data and class data.
+4. Study inheritance after practising simple classes; also learn composition,
+   where one object uses or contains another.
 
-**Practice project:** create a library manager with `Book` and `Member`
-classes, including borrow and return operations.
+**Project idea:** Model books and members in a small library program.
 
-## Adding lessons to this repository
+## Adding a future lesson
 
-When adding a lesson, use a descriptive filename, keep it focused on one main
-learning objective, explain unfamiliar ideas with short comments, and include
-a small challenge. Update the [main learning path](../README.md) so learners
-can find it in the right order.
+Keep each lesson focused on one main idea. Explain unfamiliar syntax and
+important steps with comments beside the Python code, include a small
+practice task, and update the [main course path](../README.md) so learners
+know where the lesson belongs.
