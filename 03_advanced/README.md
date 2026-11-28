@@ -9,10 +9,10 @@ combining it with other ideas.
 ## Functions — available lesson
 
 Open [`functions.py`](functions.py) and read its comments from the beginning.
-It contains a sequence of small examples and challenges. Most are commented
-out so that opening or running the file does not execute every exercise. To
-practise one, copy its example into a scratch file, remove the comment marks,
-and run that scratch file.
+It contains a sequence of small examples and challenges, all written as
+comments. Running the file by itself does not execute the exercises. To
+practise one, copy its complete example into a scratch file, remove the comment
+marks in that copy, and run it.
 
 Study in this order:
 
@@ -30,8 +30,9 @@ Study in this order:
 6. **Functions working together:** one function can call another to divide a
    larger task into smaller steps.
 
-The active example near the end of the file calculates an average by calling a
-total function. Other examples are provided as commented practice material.
+The final example shows an average function calling a total function. Copy the
+complete example into a scratch file to run it; the course reference itself
+keeps examples commented so learners can study without triggering every task.
 
 **Practice:** Create a function that converts Celsius to Fahrenheit. Return
 the answer, then print the returned values for a few temperatures.

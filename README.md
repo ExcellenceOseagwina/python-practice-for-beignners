@@ -162,10 +162,11 @@ definition differs from a call, how parameters receive arguments, and how
 `return` sends a result back to the caller. Then study default parameters,
 `*args` for extra positional values, and `**kwargs` for extra named values.
 
-Read [`functions.py`](03_advanced/functions.py) section by section. Most of
-its examples and challenges are comments, so copy one small example into a
-scratch file and uncomment it there to practise. The runnable example near the
-end demonstrates a function calling another function.
+Read [`functions.py`](03_advanced/functions.py) section by section. Its
+examples and challenges are written as comments, so running the file by itself
+does not execute them. To practise, copy one complete example into a scratch
+file, remove the leading comment marks there, and run that copy. The final
+lesson shows how one function can call another.
 
 **Ready to continue when:** You can write a small function, call it with
 different values, and explain the difference between printing and returning a

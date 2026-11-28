@@ -67,8 +67,9 @@ print(total)
 # 5 x 11 = 55
 # 5 x 12 = 60
 
-# Read the first value before the loop so its condition has something to test.
-# Each pass asks for the next value; entering 0 ends the repetition.
+# Read one value before the loop so its condition has something to test.
+# count, not input, controls the twelve table rows; the same number is reused
+# as the multiplier changes from 1 to 12.
 number = int(input("Enter Number: "))
 count = 1
 # Ask for a number, then multiply it by count from 1 through 12.
@@ -219,6 +220,9 @@ while count <= 30:
 
 # Program terminated.
 
+# This is a sentinel-controlled loop: 0 is the special value that means stop.
+# The first input is checked by the while condition. Each pass reads another
+# value, and break exits immediately when that new value is 0.
 number = int(input("Enter Number: "))
 
 while number != 0:
@@ -237,6 +241,9 @@ while number != 0:
 
 count = 0
 
+# Increase count before testing it so the first candidate is 1, not 0. Check
+# for the stopping value before the even-number test; therefore 35 is never
+# printed, even though it is odd.
 while count <= 50:
     count += 1
 
@@ -259,6 +266,9 @@ while count <= 50:
 
 total = 0
 
+# while True deliberately has no condition that becomes false. The negative
+# input is the sentinel; break leaves this loop, and only non-negative inputs
+# reach the accumulator update below.
 while True:
     number = int(input("Enter a number: "))
     if number < 0:
@@ -283,6 +293,8 @@ print(f"Sum of positive numbers: {total}")
 # on the current line. Reset col for every new row.
 row = 1
 
+# The outer loop runs once per row. Reset col to 1 at the start of every row,
+# otherwise later rows would inherit the previous row's finished counter.
 while row <= 5:
     col = 1
     while col <= 5:
@@ -304,6 +316,8 @@ while row <= 5:
 # The inner condition uses row, so each successive line gets one more star.
 row = 1
 
+# The row number is also the number of stars to print. The inner loop starts
+# over for each row and stops as soon as col is greater than row.
 while row <= 5:
     col = 1
     while col <= row:
@@ -336,6 +350,8 @@ while row <= 5:
 # multiplier to 1 each time a new table begins.
 number = 1
 
+# For each table number, restart multiplier at 1. The inner loop prints that
+# table's five products; only after it finishes does number advance.
 while number <= 5:
     multiplier = 1
 
@@ -371,6 +387,8 @@ while number <= 5:
 x = 1
 
 
+# For each x, start y over at 1. This is an ordered-pair exercise, so (1, 2)
+# and (2, 1) are distinct outputs.
 while x <= 5:
     y = 1
     while y <= 5:
@@ -394,6 +412,8 @@ while x <= 5:
 # to that row number, creating a growing number pattern.
 outer_loop = 1
 
+# Each outer pass represents one row. The inner counter prints from 1 through
+# the row number, then print() with no text moves the cursor to the next line.
 while outer_loop <= 5:
     inner_loop = 1
     while inner_loop <= outer_loop:
@@ -411,6 +431,9 @@ while outer_loop <= 5:
 # at 1 because multiplying by 1 does not change the product.
 factorial = 1
 # count advances from 1 through number, multiplying each factor into factorial.
+# This version assumes a non-negative integer. For 0 the loop runs zero times,
+# leaving 1, which matches 0!; negative values also leave 1 but are not valid
+# factorial inputs and are not validated in this introductory example.
 number = int(input("Enter a number: "))
 count = 1
 
@@ -427,6 +450,8 @@ number = int(input("Enter a number: "))
 # A prime is greater than 1 and has no divisor other than 1 and itself. Try
 # candidate divisors from 2 up to (but not including) the number.
 count = 2
+# Assume the value is prime until a divisor proves otherwise. Values at or
+# below 1 are handled separately because primes must be greater than 1.
 is_prime = True
 
 if number <= 1:
@@ -500,6 +525,8 @@ print(f"The number of digits is {count}.")
 # until one divides evenly or all smaller candidates have been checked.
 count = 1
 
+# Reset is_prime and divisor for every candidate number. A divisor found in one
+# candidate must not affect the next candidate's check.
 while count <= 100:
     is_prime = True
     divisor = 2

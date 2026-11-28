@@ -1,11 +1,38 @@
 ﻿# FUNCTIONS
-# LESSON GUIDE: Work through the sections in order. A function stores reusable
-# instructions; parameters receive input, and return sends a result back.
-# Most examples are commented so you can copy one into a scratch file, remove
-# its comment marks, and practise without changing this lesson. The final
-# default-parameter example is active and prints three prices.
+# COURSE GUIDE: This file is a written course made from comments and example
+# code. Read the explanations from top to bottom. All Python examples are
+# commented out, so running this file by itself does not run the exercises.
+# To practise, copy one complete example into a temporary Python file, remove
+# the leading comment marks from that example, save it, and run the copy.
+# Keep this lesson as your reference so you can compare your work with it.
+#
+# LEARNING PATH
+# 1. Define a function and call it: understand reusable instructions.
+# 2. Use parameters and arguments: give a function information to work with.
+# 3. Return results: send an answer back so other code can use it.
+# 4. Use defaults and keyword arguments: make some inputs optional and clear.
+# 5. Apply functions in FizzBuzz: combine functions with conditions and loops.
+# 6. Use *args and **kwargs: accept a flexible number of inputs.
+# 7. Understand scope: see where local and global variables can be used.
+# 8. Break a larger task into functions: keep each step focused.
+# 9. Call one function from another: build a solution from smaller steps.
+#
+# HOW TO STUDY EACH EXAMPLE
+# First read the task and predict what the example should do. Next, trace the
+# example line by line, paying attention to indentation. Then run your copied
+# version and compare its result with the expected output. Change one argument
+# or input and explain the difference. Finally, try a similar challenge alone.
+#
+# KEY WORDS TO REMEMBER
+# A definition (the code starting with def) describes a function. A call runs
+# it. Parameters are names in the definition; arguments are values in a call.
+# print() shows information to a person. return gives a value back to Python
+# code so it can be stored, displayed, or used in another calculation.
 
-# ======== 1. Defining and calling a function ========
+# ======== LESSON 1: Defining and calling a function ========
+# GOAL: Recognize that defining a function does not run its body. The function
+# runs only when its name is called. Indentation marks the instructions that
+# belong to the function. Use a colon after the definition line.
 # def starts a function definition. The indented print line is its body.
 # Defining a function saves the steps; calling greet() runs those steps.
 # def greet():
@@ -17,7 +44,10 @@
 # greet()
 # print("Another Session")
 
-# ======== 2. Parameters and arguments ========
+# ======== LESSON 2: Parameters and arguments ========
+# GOAL: Make one function useful for different values. A parameter is a local
+# name that receives the argument given in a call. Positional arguments match
+# parameters from left to right, so their order matters.
 # The name inside the parentheses is a parameter. It receives a value each
 # time the function is called. Here, even is the number the function checks.
 # def is_even(even):
@@ -79,7 +109,10 @@
 # introduce()
 # introduce()
 
-# ======== Practice: parameters and arguments ========
+# GUIDED PRACTICE: parameters and arguments
+# Do these challenges in order: begin with one parameter, call the function
+# with different arguments, then add more parameters. Keep the meaning of each
+# argument clear by matching it to the corresponding parameter.
 # Parameters are the names in a function definition. Arguments are the actual
 # values supplied when calling that function.
 # CHALLENGE 4: Greet a person by name
@@ -171,7 +204,10 @@
 #           ''')
 # student_info("Excellence", 100, "Cyber Security")
 
-# ======== 3. Returning a value ========
+# ======== LESSON 3: Returning a value ========
+# GOAL: Separate calculation from display. A returned value can be saved in a
+# variable or passed to another function. A printed value is only displayed;
+# it does not automatically become an answer the rest of the program can use.
 # return sends a value back to the place that called the function. The caller
 # can save that value in a variable or use it in another calculation.
 # def function_name():
@@ -316,7 +352,10 @@
 # total_cost = calculate_total(2500, 4)
 # print(total_cost)
 
-# ======== 4. Default parameters and keyword arguments ========
+# ======== LESSON 4: Default parameters and keyword arguments ========
+# GOAL: Let a caller leave out an optional value or name a value explicitly.
+# Required parameters must come before parameters with defaults. A default is
+# used only when the caller does not supply that argument.
 # Challenge 15 — Default Greeting Function
 
 # Objective
@@ -390,9 +429,10 @@
 # 15000
 # 13000
 
-# This live example demonstrates default parameter values. `price` is required;
+# This example demonstrates default parameter values. `price` is required;
 # if omitted, Python reports an error. `quantity` and `discount` are optional
-# because they have defaults.
+# because they have defaults. The example is commented like the others, so
+# copy and uncomment it in a scratch file before running it.
 # def calculate_price(price, quantity=1, discount=0):
 #     # Multiply the price of one item by the number of items bought.
 #     total = price * quantity
@@ -414,14 +454,25 @@
 # print(calculate_price(5000, 3))
 # print(calculate_price(5000, 3, 2000))
 
-# ======== 5. Applying functions: FizzBuzz ========
-# FizzBuzz is a classic programming exercise used to practice loops, conditional statements, and divisibility in Python.
+# ======== LESSON 5: Applying functions — FizzBuzz ========
+# GOAL: Put a small rule in a function, return its answer, and then reuse that
+# function for one number or for every number in a loop. This brings together
+# function calls, return values, if statements, for loops, and the remainder
+# operator (%). Read each task in sequence: welcome message, one-number rule,
+# repeated rule, then the extra digit check.
+#
+# IMPORTANT: Check the combined condition (divisible by both numbers) before
+# checking either individual condition. Otherwise, a number such as 21 would
+# match the divisible-by-3 condition first and never reach the FizzBuzz case.
+# The examples are commented practice code, not a program run automatically.
 
 # The task is to write a Python program that iterates through numbers from 1 up to a specified limit and follows these rules:
 # 1. If a number is divisible by 3, output "Fizz".
 # 2. If a number is divisible by 7, output "Buzz".
 # 3. If a number is divisible by both 3 and 7, output "FizzBuzz".
 # 4. Otherwise, output the number itself.
+# A number is divisible by another number when the remainder is zero. For
+# example, 21 % 3 == 0 and 21 % 7 == 0, so 21 matches the combined case.
 
 # Your First Task:
 
@@ -524,6 +575,9 @@
 # "3" in str(num)
 
 # This expression returns True if the digit 3 appears anywhere in the number.
+# For example, "3" in str(13) is True, while "3" in str(14) is False. Check
+# this extra rule after divisibility rules so a number such as 33 still gets
+# the required Fizz result rather than Almost Fizz.
 
 # Additional Note:
 
@@ -575,7 +629,20 @@
 #     fizz_buzz = fizzbuzz(i)
 #     print(fizz_buzz)
 
-# ======== 6. Flexible arguments: *args and **kwargs ========
+# ======== LESSON 6: Flexible arguments — *args and **kwargs ========
+# GOAL: Accept a varying number of values. In a definition, *args collects
+# extra positional arguments into a tuple. **kwargs collects extra named
+# arguments into a dictionary. The names args and kwargs are conventions; the
+# asterisks give these parameters their special behavior.
+#
+# Read challenge 19 first to practise *args by itself. Then use *args and
+# **kwargs together in challenges 20 and 21. In a call, positional arguments
+# go before keyword arguments. In a function, a loop can process each value.
+# Example: def show_items(*items) receives show_items("pen", "book") as the
+# tuple ("pen", "book"). A parameter written as **details receives named
+# values in a dictionary, so details.items() can provide each key and value.
+# When calculating an average, make sure at least one score was supplied:
+# dividing by len(scores) fails when scores is empty.
 # Python lets a function accept a flexible number of inputs. `*args` gathers
 # extra positional arguments into a tuple; `**kwargs` gathers named arguments
 # into a dictionary. These challenges practise each form and combine them.
@@ -690,8 +757,19 @@
 #     return avg
 # calculate_student_result("Excellence", 80, 90, 100, country="Nigeria", course="Cyber Security")
 
-# ======== 7. Variable scope ========
-# In Python, a variable created outside a function is called a global variable, and a variable created inside a function is called a local variable.
+# ======== LESSON 7: Variable scope ========
+# GOAL: Understand where a name can be read or changed. A local variable is
+# created inside a function and is normally available only there. A global
+# variable is created outside functions. Prefer passing values in and
+# returning results; use global only when you specifically need shared state.
+#
+# The first scope challenge compares a local and global variable that share a
+# name. The counter challenges then show how `global` changes a name outside a
+# function. Later challenges combine scope with scores, counts, and reports.
+# A local name can temporarily have the same spelling as a global name; inside
+# the function, Python uses the local one. The `global` keyword is needed only
+# when a function assigns a new value to the global name. Reading a global
+# value alone does not require that keyword.
 # Challenge 22: Local and global variables with the same name
 
 # Write a program that shows what happens when both have the same name:
@@ -1286,7 +1364,16 @@
 # print(f"Total Score: {total_scores}")
 # print(f"Total Students: {total_students}")
 
-# --------Breaking Programs into Multiple Functions----------------
+# ======== LESSON 8: Breaking a program into multiple functions ========
+# GOAL: Give each function one clear job. One function can calculate a total,
+# another can calculate an average, and another can choose a grade. Returning
+# each result makes the steps easier to follow, reuse, and check separately.
+# Start with the student grading challenge, then study the salary and
+# allowance examples as longer chains of calculations.
+# Follow the data in order: function arguments go in, each function calculates
+# and returns one result, the caller saves or passes that result onward, and
+# print() presents the finished values. Keeping each calculation in its own
+# function makes it easier to check which step produced a wrong answer.
 
 # Challenge 33 - Student Grading System
 # The task is to build a small student grading system using three separate functions.
@@ -1465,7 +1552,11 @@
 # Net Salary: {net_salary}
 # ''')
 
-# ----------------- Calling Functions Inside Other Functions ----------------------------------
+# ======== LESSON 9: Calling functions inside other functions ========
+# GOAL: Reuse a smaller function as one step inside a larger function. In this
+# example, calculate_average() asks calculate_total() for a sum, then divides
+# that sum by two. Trace the returned total into the next calculation. Copy
+# and uncomment the complete example in a scratch file to run it.
 # def calculate_total(a, b):
 #     return a + b
 
