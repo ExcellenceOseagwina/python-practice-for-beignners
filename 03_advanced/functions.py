@@ -7,15 +7,18 @@
 # Keep this lesson as your reference so you can compare your work with it.
 #
 # LEARNING PATH
-# 1. Define a function and call it: understand reusable instructions.
-# 2. Use parameters and arguments: give a function information to work with.
-# 3. Return results: send an answer back so other code can use it.
-# 4. Use defaults and keyword arguments: make some inputs optional and clear.
-# 5. Apply functions in FizzBuzz: combine functions with conditions and loops.
-# 6. Use *args and **kwargs: accept a flexible number of inputs.
-# 7. Understand scope: see where local and global variables can be used.
-# 8. Break a larger task into functions: keep each step focused.
-# 9. Call one function from another: build a solution from smaller steps.
+# Work through the lessons and challenges in order. Each stage uses ideas from
+# the previous one and gradually combines them in larger programs.
+# 1. Define and call functions (Lesson 1; Challenges 1-3).
+# 2. Pass information with parameters and arguments (Lesson 2; Challenges 4-7).
+# 3. Return values for other code to use (Lesson 3; Challenges 8-14).
+# 4. Use defaults and keyword arguments (Lesson 4; Challenges 15-17).
+# 5. Combine functions with conditions and loops in FizzBuzz (Lesson 5).
+# 6. Accept flexible inputs with *args and **kwargs (Lesson 6).
+# 7. Understand local and global scope (Lesson 7).
+# 8. Split a larger task into focused functions (Lesson 8).
+# 9. Combine functions by calling one function from another.
+# 10. Practise the ideas together in the larger challenges that follow.
 #
 # HOW TO STUDY EACH EXAMPLE
 # First read the task and predict what the example should do. Next, trace the
@@ -1412,14 +1415,6 @@
 # Grade: A
 
 
-# Marking scheme
-# Requirement	Marks
-# calculate_total()	5
-# calculate_average()	5
-# determine_grade()	5
-# Correct function calls and output	5
-# Total	20
-
 # scores = [80, 90, 100]
 
 # def calculate_total(scores):
@@ -1552,17 +1547,629 @@
 # Net Salary: {net_salary}
 # ''')
 
-# ======== LESSON 9: Calling functions inside other functions ========
-# GOAL: Reuse a smaller function as one step inside a larger function. In this
-# example, calculate_average() asks calculate_total() for a sum, then divides
-# that sum by two. Trace the returned total into the next calculation. Copy
-# and uncomment the complete example in a scratch file to run it.
-# def calculate_total(a, b):
-#     return a + b
 
-# def calculate_average(a, b):
-#     total = calculate_total(a, b)
-#     return total / 2
+# ======== Calling functions inside other functions ==========
 
-# result = calculate_average(80, 100)
-# print(result)
+#  Challenge 36 - Student Total and Average Calculator
+
+# Create a Python program containing two functions.
+
+# Function 1: calculate_total()
+# - Accept two scores as parameters.
+# - Add the two scores together.
+# - Return the total.
+# Function 2: calculate_average()
+# - Accept two scores as parameters.
+# - Call calculate_total() from inside itself.
+# - Use the returned total to calculate the average.
+# - Return the average.
+# Expected behaviour
+# When you call:
+# result = calculate_average(80, 100)print(result)
+
+# Output:
+# 90.0
+
+# def calculate_total(s, t):
+#   return s + t
+
+# def calculate_average(u, v):
+#   total =  calculate_total(u, v)
+#   avg = total / 2
+#   return avg
+
+# print(calculate_average(80, 100))
+
+
+#  Challenge 37 - — Employee Salary Calculator
+
+# Create a program containing three functions:
+
+# 1. calculate_bonus(salary, bonus_percentage)
+# - Calculate the employee's bonus.
+# - Return the bonus.
+# 2. calculate_gross_salary(salary, bonus_percentage)
+# - Call calculate_bonus() internally.
+# - Add the returned bonus to the salary.
+# - Return the gross salary.
+# 3. calculate_net_salary(salary, bonus_percentage, tax_percentage)
+# - Call calculate_gross_salary() internally.
+# - Calculate tax on the gross salary.
+# - Subtract the tax from the gross salary.
+# - Return the net salary.
+
+# Test values
+# salary = 500000
+# bonus_percentage = 10
+# tax_percentage = 5
+
+# Calculations
+# Calculation	Result
+# Bonus (10%)	50,000
+# Gross salary	550,000
+# Tax (5% of gross)	27,500
+# Net salary	522,500
+
+# Expected output:
+# 522500.0
+
+# salary = 500000
+# bonus_percentage = 10
+# tax_percentage = 5
+
+
+# def calculate_bonus(salary, bonus_percent):
+#     return salary * (bonus_percent / 100)
+
+
+# def calculate_gross_salary(salary, bonus_percentage):
+#     bonus = calculate_bonus(salary, bonus_percentage)
+#     gross_salary = bonus + salary
+#     return gross_salary
+
+
+# def calculate_net_salary(salary, bonus_percentage, tax_percent):
+#     gross_salary = calculate_gross_salary(salary, bonus_percentage)
+#     tax = gross_salary * tax_percent / 100
+#     net = gross_salary - tax
+#     return net
+
+# print(calculate_net_salary(salary, bonus_percentage, tax_percentage))
+
+
+#  Challenge 38 — Student Performance Management System
+# Build a student performance system using four functions.
+
+# 1. calculate_total(scores)
+# - Accept three student scores.
+# - Add them together.
+# - Return the total.
+# 2. calculate_average(scores)
+# - Accept the three scores.
+# - Call calculate_total() inside the function.
+# - Calculate and return the average.
+# 3. determine_grade(average)
+
+# Return a grade using these rules:
+# Average	Grade
+# 70–100	A
+# 60–69	B
+# 50–59	C
+# 45–49	D
+# Below 45	F
+
+# 4. display_result(name, score1, score2, score3)
+# - Call calculate_average() inside this function.
+# - Call determine_grade() using the returned average.
+# - Display the student's name, total score, average score, and grade.
+# Test data
+# student_name = "Excellence"score1 = 85score2 = 90score3 = 95
+
+# Expected output
+# Student Name: Excellence
+# Total Score: 270
+# Average Score: 90.0
+# Grade: A
+
+
+# student_name = "Excellence"
+# score_1 = 85
+# score_2 = 90
+# score_3 = 95
+
+
+# def calculate_total(score1, score2, score3):
+#     return score1 + score2 + score3
+
+
+# def calculate_average(score1, score2, score3):
+#     total = calculate_total(score1, score2, score3)
+#     return total / 3
+
+
+# def determine_grade(average):
+#     if average >= 70:
+#         return "A"
+#     elif average >= 60:
+#         return "B"
+#     elif average >= 50:
+#         return "C"
+#     elif average >= 45:
+#         return "D"
+#     else:
+#         return "F"
+
+
+# def display_result(name, score1, score2, score3):
+#     total = calculate_total(score1, score2, score3)
+#     avg = calculate_average(score1, score2, score3)
+#     grade = determine_grade(avg)
+#     message = f"""
+# Student Name: {name}
+# Total Score: {total}
+# Average Score: {avg}
+# Grade: {grade}
+# """
+#     print(message)
+
+
+# display_result(student_name, score_1, score_2, score_3)
+
+
+# or using *args
+
+
+# student_name = "Excellence"
+# score_1 = 85
+# score_2 = 90
+# score_3 = 95
+
+
+# def calculate_total(*scores):
+#     return sum(scores)
+
+
+# def calculate_average(*scores):
+#     total = calculate_total(*scores)
+#     return total / len(scores)
+
+
+# def determine_grade(average):
+#     if average >= 70:
+#         return "A"
+#     elif average >= 60:
+#         return "B"
+#     elif average >= 50:
+#         return "C"
+#     elif average >= 45:
+#         return "D"
+#     else:
+#         return "F"
+
+
+# def display_result(name, *scores):
+#     total = calculate_total(*scores)
+#     avg = calculate_average(*scores)
+#     grade = determine_grade(avg)
+#     message = f"""
+# Student Name: {name}
+# Total Score: {total}
+# Average Score: {avg}
+# Grade: {grade}
+# """
+#     print(message)
+
+
+# display_result(student_name, score_1, score_2, score_3)
+
+
+#  Challenge 39 - — Student Score Calculator
+
+# Build a program that calculates a student's total score, average score, and grade using separate functions.
+# Requirements
+# Create these four functions:
+
+# 1. calculate_total(score1, score2, score3)
+# - Add the three scores.
+# - Return the total.
+# 2. calculate_average(total, number_of_scores)
+# - Accept the returned total from calculate_total().
+# - Calculate and return the average.
+# 3. determine_grade(average)
+# - Accept the returned average.
+# - Return the appropriate grade using these rules:
+# Average	Grade
+# 70–100	A
+# 60–69	B
+# 50–59	C
+# 45–49	D
+# Below 45	F
+# 4. display_result(name, score1, score2, score3)
+# - Call calculate_total().
+# - Pass its returned value into calculate_average().
+# - Pass the returned average into determine_grade().
+# - Display all the results.
+# Test data
+# student_name = "Excellence"score1 = 85score2 = 90score3 = 95
+
+
+# Expected output
+# Student Name: Excellence
+# Total Score: 270
+# Average Score: 90.0
+# Grade: A
+
+
+# student_name = "Excellence"
+
+# score1 = 85
+# score2 = 90
+# score3 = 95
+
+
+# def calculate_score(*scores):
+#     return sum(scores)
+
+
+# def calculate_average(total, number_of_scores):
+#     return total / number_of_scores
+
+
+# def determine_grade(average):
+#     if average >= 70:
+#         return "A"
+#     elif average >= 60:
+#         return "B"
+#     elif average >= 50:
+#         return "C"
+#     elif average >= 45:
+#         return "D"
+#     else:
+#         return "F"
+
+
+# def display_result(student_name, number_of_scores, *scores):
+#     total = calculate_score(*scores)
+#     average = calculate_average(total, number_of_scores)
+#     grade = determine_grade(average)
+#     print(f"""
+# Student Name: {student_name}
+# Total Score: {total}
+# Average Score: {average}
+# Grade: {grade}
+# """)
+
+
+# display_result(student_name, 3, score1, score2, score3)
+
+
+# ==============Combining Multiple Functions=======================
+
+#  Challenge 40 - Student Result Management System
+
+# Build a student result management system using multiple functions that work together.
+# Requirements
+# Create these five functions:
+
+# 1. calculate_total(scores)
+# - Accept a list of scores.
+# - Calculate and return the total.
+# 2. calculate_average(total, number_of_subjects)
+# - Accept the total and number of subjects.
+# - Calculate and return the average.
+# 3. determine_grade(average)
+
+# Use these grading conditions:
+# Average	Grade
+# 70 and above	A
+# 60–69	B
+# 50–59	C
+# 45–49	D
+# Below 45	F
+# 4. determine_status(grade)
+# - If grade is A, B, or C, return "Passed".
+# - Otherwise, return "Failed".
+# 5. process_student(name, scores)
+# This is the main function. It must:
+# 1. Call calculate_total().
+# 2. Pass the returned total into calculate_average().
+# 3. Pass the returned average into determine_grade().
+# 4. Pass the returned grade into determine_status().
+# 5. Display the student's name, total, average, grade, and status.
+# Test data
+# Use these values:
+# student_name = "Excellence"student_scores = [85, 90, 75, 80, 70]
+
+# Expected output
+# Student Name: Excellence
+# Total Score: 400
+# Average Score: 80.0
+# Grade: A
+# Status: Passed
+
+# student_name = "Excellence"
+# student_scores = [85, 90, 75, 80, 70]
+
+
+# def calculate_scores_total(scores):
+#     return sum(scores)
+
+
+# def calculate_average(total, number_of_scores):
+#     return total / number_of_scores
+
+
+# def determine_grade(average):
+#     if average >= 70:
+#         return "A"
+#     elif average >= 60:
+#         return "B"
+#     elif average >= 50:
+#         return "C"
+#     elif average >= 45:
+#         return "D"
+#     else:
+#         return "F"
+
+
+# def grade_status(grade):
+#     if grade == "A" or grade == "B" or grade == "C":
+#         return "PASSED"
+#     else:
+#         return "FAILED"
+
+# def display_student_results(student_name, scores):
+#     total = calculate_scores_total(scores)
+#     average = calculate_average(total, len(scores))
+#     grade = determine_grade(average)
+#     status = grade_status(grade)
+#     return student_name, total, average, grade, status
+
+# name, total, average, grade, status = display_student_results(student_name, student_scores)
+# print(f"""
+# Student Name: {name}
+# Total Score: {total}
+# Average Score: {average}
+# Grade: {grade}
+# Status: {status}
+# """)
+
+# #  Challenge 41 — Employee Payroll Management System
+
+# Build an employee payroll system that calculates:
+# 1. Housing allowance.
+# 2. Transport allowance.
+# 3. Gross salary.
+# 4. Tax.
+# 5. Net salary.
+# Required functions
+# 1. calculate_allowances(housing, transport)
+# - Add housing and transport allowances.
+# - Return the total allowances.
+# 2. calculate_gross_salary(basic_salary, allowances)
+# - Add basic salary and total allowances.
+# - Return gross salary.
+# 3. calculate_tax(gross_salary, tax_percentage)
+# - Calculate tax based on gross salary.
+# - Return the tax amount.
+# 4. calculate_net_salary(gross_salary, tax)
+# - Subtract tax from gross salary.
+# - Return net salary.
+# 5. process_employee(name, basic_salary, housing, transport, tax_percentage)
+
+# This is your main function. It must:
+# - Call the other four functions.
+# - Pass returned values between functions.
+# - Calculate the employee's final net salary.
+# - Display all payroll information.
+# Test data
+# employee_name = "Excellence"basic_salary = 500000housing_allowance = 50000transport_allowance = 30000tax_percentage = 10
+
+
+# Expected output
+# Employee Name: Excellence
+# Basic Salary: ₦500000
+# Housing Allowance: ₦50000
+# Transport Allowance: ₦30000
+# Total Allowances: ₦80000
+# Gross Salary: ₦580000
+# Tax: ₦58000.0
+# Net Salary: ₦522000.0
+
+
+# employee_name = "Excellence"
+# basic_salary = 500000
+# housing_allowance = 50000
+# transport_allowance = 30000
+# tax_percentage = 10
+
+
+# def calculate_allowance(housing, transport):
+#     return housing + transport
+
+
+# def gross_salary(basic_salary, allowance):
+#     return basic_salary + allowance
+
+
+# def calculate_tax(gross_salary, tax_percent):
+#     return gross_salary * (tax_percent / 100)
+
+
+# def calculate_net_salary(gross_salary, tax):
+#     return gross_salary - tax
+
+
+# def process_employee(name, basic_salary, housing, transportation, tax_percentage):
+#     allowance = calculate_allowance(housing, transportation)
+#     gross = gross_salary(basic_salary, allowance)
+#     tax = calculate_tax(gross, tax_percentage)
+#     net_salary = calculate_net_salary(gross, tax)
+#     return (
+#         name,
+#         basic_salary,
+#         housing,
+#         transportation,
+#         allowance,
+#         gross,
+#         tax,
+#         net_salary,
+#     )
+
+
+# name, basic_salary, housing, transportation, allowance, gross, tax, net_salary = (
+#     process_employee(
+#         employee_name,
+#         basic_salary,
+#         housing_allowance,
+#         transport_allowance,
+#         tax_percentage,
+#     )
+# )
+
+# print(f"""
+# Employee Name: {name}
+# Basic Salary: ₦{basic_salary}
+# Housing Allowance: ₦{housing}
+# Transport Allowance: ₦{transportation}
+# Total Allowances: ₦{allowance}
+# Gross Salary: ₦{gross}
+# Tax: ₦{tax}
+# Net Salary: ₦{net_salary}
+# """)
+
+
+# Challenge 42 — Product Order and Inventory Management System
+
+# Build a product order management system that:
+# 1. Calculates the subtotal.
+# 2. Calculates a discount.
+# 3. Calculates delivery fees.
+# 4. Calculates the final payment.
+# 5. Checks product availability.
+# 6. Updates the remaining inventory after a successful order.
+# Required functions
+# 1. calculate_subtotal(price, quantity)
+# - Multiply price by quantity.
+# - Return the subtotal.
+# 2. calculate_discount(subtotal, discount_percentage)
+# - Calculate the discount.
+# - Return the discount amount.
+# 3. calculate_delivery_fee(subtotal)
+# - If subtotal is below ₦50,000, delivery costs ₦3,000.
+# - Otherwise, delivery is free.
+# - Return the delivery fee.
+# 4. calculate_final_payment(subtotal, discount, delivery_fee)
+
+# - Calculate:
+# \[
+# \text{Final Payment} = \text{Subtotal} - \text{Discount} + \text{Delivery}
+# \]
+
+# - Return the final payment.
+
+# 5. update_inventory(stock, quantity)
+# - Subtract the ordered quantity from available stock.
+# - Return the remaining stock.
+# 6. process_order(product_name, price, quantity, stock, discount_percentage)
+
+# This is your main function.
+
+# It must:
+# - Check whether the requested quantity is available.
+# - If stock is insufficient, display "Insufficient stock" and stop processing the order.
+# - If stock is sufficient, call the other functions.
+# - Calculate the final payment.
+# - Update the inventory.
+# - Display the complete order summary.
+# Test data
+# product_name = "Laptop"price = 450000quantity = 2stock = 10discount_percentage = 10
+
+
+# Expected output
+# Product: Laptop
+# Quantity Ordered: 2
+# Original Stock: 10
+# Subtotal: ₦900000
+# Discount: ₦90000.0
+# Delivery Fee: ₦0
+# Final Payment: ₦810000.0
+# Remaining Stock: 8
+# Order Status: Successful
+
+# product_name = "Laptop"
+# price = 450000
+# quantity = 2
+# stock = 10
+# discount_percentage = 10
+
+# def calculate_subtotal(price, quantity):
+#     return price * quantity
+
+# def calculate_discount(subtotal, discount_percentage):
+#     return subtotal * discount_percentage / 100
+
+# def calculate_delivery_fee(subtotal):
+#     if subtotal < 50000:
+#         return 3000
+#     return 0
+
+# def calculate_final_payment(subtotal, discount, delivery_fee):
+#     return subtotal - discount + delivery_fee
+
+# def update_inventory(stock, quantity):
+#     return stock - quantity
+
+# def process_order(product_name, price, quantity, stock, discount_percentage):
+#     if quantity > stock:
+#         print("Insufficient stock")
+#         return
+#     subtotal = calculate_subtotal(price, quantity)
+#     discount = calculate_discount(subtotal, discount_percentage)
+#     delivery_fee = calculate_delivery_fee(subtotal)
+#     final_payment = calculate_final_payment(subtotal, discount, delivery_fee)
+#     remaining_stock = update_inventory(stock, quantity)
+#     return (product_name, quantity, stock, subtotal, discount, delivery_fee, final_payment, remaining_stock, "Order Status: Successful")
+
+# name, quantity, stock, subtotal, discount, delivery_fee, final_payment, remaining_stock, message = process_order(product_name, price, quantity, stock, discount_percentage)
+
+# print(f"""
+# Product: {name}
+# Quantity Ordered: {quantity}
+# Original Stock: {stock}
+# Subtotal: ₦{subtotal}
+# Discount: ₦{discount}
+# Delivery Fee: ₦{delivery_fee}
+# Final Payment: ₦{final_payment}
+# Remaining Stock: {remaining_stock}
+# {message}
+# """)
+
+
+# Challenge 43: - — Practical Function Challenges
+
+# Objective: Build a program that processes a student's academic results using multiple functions.
+# Requirements
+# Create the following functions:
+# 1. calculate_total(scores) — calculates and returns the total marks.
+# 2. calculate_average(total, number_of_subjects) — calculates and returns the average.
+# 3. determine_grade(average) — determines the student's grade:
+#    - 70 and above: A
+#    - 60–69: B
+#    - 50–59: C
+#    - 45–49: D
+#    - Below 45: F
+# 4. determine_status(average) — returns "Passed" if the average is at least 50; otherwise, returns "Failed".
+# 5. process_student(name, scores) — calls the other functions, collects their returned values, and returns the student's complete result.
+# 6. display_result(result) — receives the returned result and displays it.
+# Test data
+# student_name = "Excellence"scores = [85, 90, 75, 80, 70]
+
+
+# Expected output
+# Student Name: Excellence
+# Total Score: 400
+# Average Score: 80.0
+# Grade: A
+# Status: Passed
+
