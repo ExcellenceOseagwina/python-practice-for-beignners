@@ -1,10 +1,9 @@
 ﻿# FUNCTIONS
-# COURSE GUIDE: This file is a written course made from comments and example
-# code. Read the explanations from top to bottom. All Python examples are
-# commented out, so running this file by itself does not run the exercises.
-# To practise, copy one complete example into a temporary Python file, remove
-# the leading comment marks from that example, save it, and run the copy.
-# Keep this lesson as your reference so you can compare your work with it.
+# COURSE GUIDE: The runnable examples below demonstrate the main ideas.
+# Comments explain what each part does. Later challenge prompts and sample
+# solutions are kept as comments so they do not all run at once. Read a
+# challenge, copy just its solution into a separate file, and run that copy.
+# Keep this lesson as your reference while you try the challenges yourself.
 #
 # LEARNING PATH
 # Work through the lessons and challenges in order. Each stage uses ideas from
@@ -31,6 +30,131 @@
 # it. Parameters are names in the definition; arguments are values in a call.
 # print() shows information to a person. return gives a value back to Python
 # code so it can be stored, displayed, or used in another calculation.
+
+# ======== RUNNABLE EXAMPLES ========
+
+# A function definition stores instructions under a name. The indented line
+# belongs to the function body, and the function runs when it is called.
+def greet():
+    print("Hello, Python learner!")
+
+
+greet()
+
+# A parameter is a name in a function definition. An argument is the value
+# passed to that parameter when the function is called.
+def introduce(name):
+    print(f"My name is {name}.")
+
+
+introduce("Amina")
+introduce("David")
+
+# return sends a result back to the caller. Saving that result lets us use it
+# later; print() by itself only displays a value.
+def add_numbers(first_number, second_number):
+    return first_number + second_number
+
+
+sum_of_numbers = add_numbers(12, 8)
+print(f"The sum is {sum_of_numbers}.")
+
+# The remainder operator (%) tells us what is left after division. A number
+# with a remainder of 0 when divided by 2 is even; all other whole numbers are
+# odd. The returned words can be printed by the caller.
+def describe_evenness(number):
+    if number % 2 == 0:
+        return "even"
+    return "odd"
+
+
+print(f"7 is {describe_evenness(7)}.")
+
+# A function can make a decision using its parameter. The combined condition
+# comes first because a number divisible by both 3 and 7 also passes each
+# individual divisibility check.
+def fizzbuzz(number):
+    if number % 3 == 0 and number % 7 == 0:
+        return "FizzBuzz"
+    # Check the combined case first; otherwise a multiple of both would match
+    # the 3-only branch and never reach the 7-only branch.
+    if number % 3 == 0:
+        return "Fizz"
+    if number % 7 == 0:
+        return "Buzz"
+    return str(number)
+
+
+# Call the same function for several values. range(1, 16) includes 1 through
+# 15 because range() stops before its second argument.
+for number in range(1, 16):
+    print(fizzbuzz(number))
+
+# A default argument is used when the caller leaves that parameter out.
+# Keyword arguments name the parameter, so their order in the call can vary.
+def welcome(name="learner", course="Python"):
+    return f"Welcome, {name}! You are learning {course}."
+
+
+print(welcome())
+print(welcome(course="functions", name="Amina"))
+
+# *args gathers extra positional arguments into a tuple. This lets one
+# function add different numbers of values without changing its definition.
+def calculate_total(*prices):
+    return sum(prices)
+
+
+print(f"Total price: {calculate_total(10, 15, 5)}")
+
+# **kwargs gathers extra named arguments into a dictionary. .items() gives
+# each key and value so the function can display every detail.
+def show_details(**details):
+    for label, value in details.items():
+        print(f"{label}: {value}")
+
+
+show_details(name="Amina", country="Nigeria")
+
+# Variables created inside a function are local to that function. The outer
+# score keeps its value after report_score() finishes.
+score = 72
+
+
+def report_score():
+    score = 95
+    print(f"Score inside the function: {score}")
+
+
+report_score()
+print(f"Score outside the function: {score}")
+
+# A function can also update a global name with the global keyword. This is
+# included to demonstrate scope; for most programs, returning a new value is
+# easier to follow than changing shared state.
+lesson_count = 0
+
+
+def complete_lesson():
+    global lesson_count
+    lesson_count += 1
+
+
+complete_lesson()
+complete_lesson()
+print(f"Completed lessons: {lesson_count}")
+
+# Functions can be combined: calculate_average() reuses calculate_total()
+# and returns the result so the caller can decide how to display it. The *
+# in the call unpacks the scores tuple into separate arguments; provide at
+# least one score so the average does not divide by zero.
+def calculate_average(*scores):
+    total = calculate_total(*scores)
+    return total / len(scores)
+
+
+average_score = calculate_average(80, 90, 100)
+print(f"Average score: {average_score}")
 
 # ======== LESSON 1: Defining and calling a function ========
 # GOAL: Recognize that defining a function does not run its body. The function
@@ -2146,7 +2270,7 @@
 # """)
 
 
-# Challenge 43: - — Practical Function Challenges
+# Challenge 43: — Practical Function Challenges
 
 # Objective: Build a program that processes a student's academic results using multiple functions.
 # Requirements
@@ -2165,7 +2289,6 @@
 # Test data
 # student_name = "Excellence"scores = [85, 90, 75, 80, 70]
 
-
 # Expected output
 # Student Name: Excellence
 # Total Score: 400
@@ -2173,3 +2296,605 @@
 # Grade: A
 # Status: Passed
 
+# student_name = "Excellence"
+# scores = [85, 90, 75, 80, 70]
+
+
+# def calculate_total(scores):
+#   return sum(scores)
+
+
+# def calculate_average(total, number_of_scores):
+#     return total / number_of_scores
+
+
+# def determine_grade(average):
+#     if average >= 70:
+#         return "A"
+#     elif average >= 60:
+#         return "B"
+#     elif average >= 50:
+#         return "C"
+#     elif average >= 45:
+#         return "D"
+#     else:
+#         return "F"
+
+
+# def determine_grade_status(grade):
+#     if grade in ("A", "B", "C"):
+#         return "PASSED"
+#     return "FAILED"
+
+
+# def process_student_data(name, scores):
+#     total = calculate_total(scores)
+#     average = calculate_average(total, len(scores))
+#     grade = determine_grade(average)
+#     status = determine_grade_status(grade)
+#     return {
+#         "name": name,
+#         "total": total,
+#         "average": average,
+#         "grade": grade,
+#         "status": status,
+#     }
+
+
+# def display_student_data(result):
+#     message = f"""
+# Student Name: {result['name']}
+# Total Score: {result['total']}
+# Average Score: {result['average']}
+# Grade: {result['grade']}
+# Status: {result['status']}
+# """
+#     print(message)
+
+# result = process_student_data(student_name, scores)
+# display_student_data(result)
+
+
+# or using for loops and returning a tuple
+
+# student_name = "Excellence"
+# scores = [85, 90, 75, 80, 70]
+
+
+# def calculate_total(scores):
+#     """ Using for loops."""
+#     total = 0
+#     for score in scores:
+#         total += score
+#     return total
+
+
+# def calculate_average(total, number_of_scores):
+#     return total / number_of_scores
+
+
+# def determine_grade(average):
+#     if average >= 70:
+#         return "A"
+#     elif average >= 60:
+#         return "B"
+#     elif average >= 50:
+#         return "C"
+#     elif average >= 45:
+#         return "D"
+#     else:
+#         return "F"
+
+
+# def determine_grade_status(grade):
+#     if grade in ("A", "B", "C"):
+#         return "PASSED"
+#     return "FAILED"
+
+
+# def process_student_data(name, scores):
+#     total = calculate_total(scores)
+#     average = calculate_average(total, len(scores))
+#     grade = determine_grade(average)
+#     status = determine_grade_status(grade)
+#     return name, total, average, grade, status
+
+
+# def display_student_data(result):
+#     name, total, average, grade, status = result
+#     print(f"""
+# =====================STUDENT RESULT================
+# Student Name: {name}
+# Total Score: {total}
+# Average Score: {average}
+# Grade: {grade}
+# Status: {status}
+# ===================================================
+# """)
+
+
+# result = process_student_data(student_name, scores)
+# display_student_data(result)
+
+
+# Challenge 44 — Challenge 2: Employee Payroll Management System
+
+# Build a payroll management program that calculates an employee's gross salary, tax deduction, and final net salary using multiple functions.
+# 1. Requirements
+# Create the following functions:
+
+# 1. calculate_allowances(housing, transport)
+# - Adds housing and transport allowances.
+# - Returns the total allowances.
+# 2. calculate_gross_salary(basic_salary, allowances)
+# - Adds basic salary and total allowances.
+# - Returns gross salary.
+# 3. calculate_tax(gross_salary, tax_percentage)
+# - Calculates tax based on gross salary.
+# - Returns the tax amount.
+
+# 4. calculate_net_salary(gross_salary, tax)
+# - Subtracts tax from gross salary.
+# - Returns net salary.
+# 5. process_employee(name, basic_salary, housing, transport, tax_percentage)
+# - Calls the other calculation functions.
+# - Collects the returned values.
+# - Returns the employee's payroll information.
+# 6. display_payroll(result)
+# - Receives the returned payroll information.
+# - Displays the employee's payroll summary.
+# 2. Test data
+# Use these values:
+# employee_name = "Excellence"basic_salary = 500000housing_allowance = 50000transport_allowance = 30000tax_percentage = 10
+
+
+# 3. Expected output
+# Employee Name: Excellence
+# Basic Salary: ₦500000
+# Housing Allowance: ₦50000
+# Transport Allowance: ₦30000
+# Total Allowances: ₦80000
+# Gross Salary: ₦580000
+# Tax Deduction: ₦58000
+# Net Salary: ₦522000
+
+
+# employee_name = "Excellence"
+# basic_salary = 500000
+# housing_allowance = 50000
+# transport_allowance = 30000
+# tax_percentage = 10
+
+
+# def calculate_allowance(housing, transportation):
+#     return housing + transportation
+
+
+# def calculate_gross_salary(basic_salary, allowance):
+#     return basic_salary + allowance
+
+
+# def calculate_tax(gross, tax_percent):
+#     return gross * (tax_percent / 100)
+
+
+# def calculate_net_salary(gross, tax):
+#     return gross - tax
+
+
+# def process_employee_data(name, basic_salary, housing, transportation, tax_percentage):
+#     allowance = calculate_allowance(housing, transportation)
+#     gross = calculate_gross_salary(basic_salary, allowance)
+#     tax = calculate_tax(gross, tax_percentage)
+#     net_salary = calculate_net_salary(gross, tax)
+#     """ "==========Using Tuple method==========="""
+#     return (
+#         name,
+#         basic_salary,
+#         housing,
+#         transportation,
+#         allowance,
+#         gross,
+#         tax,
+#         net_salary,
+#     )
+
+
+# def display_data(result):
+#     name, basic_salary, housing, transportation, allowance, gross, tax, net_salary = (
+#         result
+#     )
+#     print(f"""
+# =========EMPLOYEE PAYROLL====================
+# Employee Name: {name}
+# Basic Salary: ₦{basic_salary}
+# Housing Allowance: ₦{housing}
+# Transport Allowance: ₦{transportation}
+# Total Allowances: ₦{allowance}
+# Gross Salary: ₦{gross}
+# Tax Deduction: ₦{tax}
+# Net Salary: ₦{net_salary}
+# =====================================================
+# """)
+
+
+# result = process_employee_data(
+#     employee_name, basic_salary, housing_allowance, transport_allowance, tax_percentage
+# )
+# display_data(result)
+
+
+# Challenge 45 — Challenge 3: Product Order Management System
+
+# Build a product-ordering system that calculates payments, checks inventory, processes orders, and updates available stock.
+
+# This challenge combines function composition, conditional statements, loops (optional), tuple/dictionary returns, and guard clauses.
+# 2. Requirements
+# Create the following functions:
+
+# 1. calculate_subtotal(price, quantity)
+# - Multiplies product price by quantity.
+# - Returns the subtotal.
+# 2. calculate_discount(subtotal, discount_percentage)
+# - Calculates the discount amount.
+# - Returns the discount.
+
+# 3. calculate_delivery_fee(subtotal)
+# - If subtotal is below ₦50,000, delivery costs ₦3,000.
+# - Otherwise, delivery is free.
+# - Returns the delivery fee.
+# 4. calculate_final_payment(subtotal, discount, delivery_fee)
+# - Calculates the final amount payable.
+# - Returns the final payment.
+
+# 5. update_inventory(stock, quantity)
+# - Subtracts the ordered quantity from available stock.
+# - Returns the remaining stock.
+# 6. process_order(product_name, price, quantity, stock, discount_percentage)
+
+# This is the main processing function. It must:
+# 1. Check whether the requested quantity exceeds available stock.
+# 2. If stock is insufficient, reject the order.
+# 3. Otherwise, call the calculation functions.
+# 4. Update the inventory.
+# 5. Return the order information.
+# 7. display_order(result)
+# - Receives the returned order information.
+# - Displays the complete order summary.
+# 3. Test data
+# Use these values:
+# product_name = "Laptop"price = 450000quantity = 2stock = 10discount_percentage = 10
+
+
+# 4. Expected output
+# Product: Laptop
+# Price Per Unit: ₦450000
+# Quantity Ordered: 2
+# Original Stock: 10
+# Subtotal: ₦900000
+# Discount: ₦90000
+# Delivery Fee: ₦0
+# Final Payment: ₦810000
+# Remaining Stock: 8
+# Order Status: Successful
+
+
+# 5. Additional test
+# Your program must also handle insufficient stock.
+
+# Try these values separately:
+# quantity = 15stock = 10
+
+# Expected result:
+# Insufficient stock
+
+
+# product_name = "Laptop"
+# price = 450000
+# quantity = 2
+# stock = 10
+# discount_percentage = 10
+
+
+# def calculate_subtotal(price, quantity):
+#     return price * quantity
+
+
+# def calculate_discount(subtotal, discount_percentage):
+#     return subtotal * (discount_percentage / 100)
+
+
+# def calculate_delivery_fee(subtotal):
+#     if subtotal < 50000:
+#         return 3000
+#     return 0
+
+
+# def calculate_final_payment(subtotal, discount, delivery_fee):
+#     return subtotal - discount + delivery_fee
+
+
+# def update_inventory(stock, quantity):
+#     return stock - quantity
+
+
+# def processing_order(name, price, quantity, stock, discount_percentage):
+#     if quantity > stock:
+#         return {
+
+#             "status": "FAILED",
+#             "payment_message": "Insufficient Stock",
+#         }
+
+#     subtotal = calculate_subtotal(price, quantity)
+#     discount = calculate_discount(subtotal, discount_percentage)
+#     delivery_fee = calculate_delivery_fee(subtotal)
+#     updated_inventory = update_inventory(stock, quantity)
+#     final_payment = calculate_final_payment(subtotal, discount, delivery_fee)
+
+#     return {
+#         "prod_name": name,
+#         "price": price,
+#         "quantity": quantity,
+#         "stock": stock,
+#         "subtotal": subtotal,
+#         "discount": discount,
+#         "delivery_fee": delivery_fee,
+#         "final_payment": final_payment,
+#         "updated_inventory": updated_inventory,
+#         "payment_message": "Successful",
+#         "status":"Done"
+#     }
+
+
+# def display_data(result):
+#     if result["status"] == "FAILED":
+#         return f"""
+# Order: {result["status"]}
+# Message: {result["payment_message"]}
+# """
+#     message = f"""
+# Product: {result["prod_name"]}
+# Price Per Unit: ₦{result["price"]}
+# Quantity Ordered: {result["quantity"]}
+# Original Stock: {result["stock"]}
+# Subtotal: ₦{result["subtotal"]}
+# Discount: ₦{result["discount"]}
+# Delivery Fee: ₦{result["delivery_fee"]}
+# Final Payment: ₦{result["final_payment"]}
+# Remaining Stock: {result["updated_inventory"]}
+# Order Status: {result["payment_message"]}
+# Transaction: {result["status"]}
+# """
+#     return message
+
+
+# result = processing_order(product_name, price, quantity, stock, discount_percentage)
+# print(display_data(result))
+
+
+# Challenge 46 — Advanced Integrated Management System
+
+# Build an integrated Employee Performance and Bonus Management System.
+
+# This program will combine:
+# - Multiple function definitions.
+# - Function orchestration.
+# - Passing returned values between functions.
+# - Lists and loops.
+# - Conditional statements.
+# - Tuple or dictionary returns.
+# - Guard clauses.
+# - Data processing and formatted output.
+# You'll be building a complete workflow rather than isolated calculations.
+# 2. Scenario
+# A company wants a program that evaluates employees based on their performance scores and calculates their bonuses.
+
+# Each employee has:
+# - A name.
+# - A basic salary.
+# - A list of performance scores.
+# - A bonus percentage determined by their average score.
+# Bonus policy
+# Average score	Grade	Bonus
+# 90–100	A	20%
+# 80–89	B	15%
+# 70–79	C	10%
+# 60–69	D	5%
+# Below 60	F	0%
+# An employee must have an average score of at least 60 to pass.
+# 3. Required functions
+# Create these functions:
+
+# 1. calculate_total(scores)
+# - Accepts a list of performance scores.
+# - Calculates and returns their total.
+# 2. calculate_average(total, number_of_scores)
+
+# - Calculates and returns the average score.
+
+# 3. determine_grade(average)
+
+# - Determines the employee's grade using the grading table.
+
+# 4. determine_bonus_percentage(grade)
+
+# - Returns the appropriate bonus percentage based on the grade.
+
+# 5. calculate_bonus(basic_salary, bonus_percentage)
+
+# - Calculates and returns the employee's bonus.
+
+# \[
+# Bonus = \frac{Basic\ Salary \times Bonus\ Percentage}{100}
+# \]
+
+# 6. calculate_final_salary(basic_salary, bonus)
+# - Adds the bonus to the basic salary.
+# - Returns the final salary.
+# 7. process_employee(name, basic_salary, scores)
+
+# This is the main orchestration function.
+
+# It must:
+# 1. Check whether the employee has performance scores.
+# 2. If the score list is empty, reject the processing.
+# 3. Calculate the total score.
+# 4. Calculate the average.
+# 5. Determine the grade.
+# 6. Determine the bonus percentage.
+# 7. Calculate the bonus.
+# 8. Calculate the final salary.
+# 9. Determine whether the employee passed or failed.
+# 10. Return all employee information.
+# 8. display_employee_result(result)
+# - Receives the returned employee information.
+# - Displays the complete report.
+# - Handles rejected processing appropriately.
+# 4. Test data
+# Use these values:
+# employee_name = "Excellence"basic_salary = 500000performance_scores = [90, 85, 95, 80, 90]
+
+
+# 5. Expected output
+# Employee Performance Report
+
+# Employee Name: Excellence
+# Basic Salary: ₦500000
+# Performance Scores: [90, 85, 95, 80, 90]
+# Total Score: 440
+# Average Score: 88.0
+# Grade: B
+# Bonus Percentage: 15%
+# Bonus Amount: ₦75000
+# Final Salary: ₦575000
+# Performance Status: PASSED
+
+
+# 6. Additional test cases
+# Your program should also handle these situations:
+
+# Test A — Empty performance scores
+# performance_scores = []
+
+
+# Expected: Reject processing with an appropriate message.
+
+# Test B — Failing performance
+# employee_name = "David"basic_salary = 300000performance_scores = [40, 50, 45, 55, 50]
+
+
+# Expected calculations:
+# - Average: 48.0
+# - Grade: F
+# - Bonus: ₦0
+# - Final salary: ₦300,000
+# - Performance status: FAILED
+
+# employee_name = "Excellence"
+# basic_salary = 500000
+# performance_scores = [60, 70, 80, 90]
+
+
+# def calculate_total(scores):
+#     """using the in-built sun()"""
+#     return sum(scores)
+
+#     """or using for loops"""
+#     """total = 0
+#     for score in scores:
+#         total+=score
+#     return total"""
+
+# def calculate_average(total, number_of_scores):
+#     return total / number_of_scores
+
+
+# def determine_grade(average):
+#     if average >= 90:
+#         return "A"
+#     elif average >= 80:
+#         return "B"
+#     elif average >= 70:
+#         return "C"
+#     elif average >= 60:
+#         return "D"
+#     else:
+#         return "F"
+
+
+# def bonus_percentage(grade):
+#     if grade == "A":
+#         return 20
+#     elif grade == "B":
+#         return 15
+#     elif grade == "C":
+#         return 10
+#     elif grade == "D":
+#         return 5
+#     else:
+#         return 0
+
+
+# def calculate_bonus(basic_salary, bonus_percent):
+#     return basic_salary * (bonus_percent / 100)
+
+
+# def calculate_final_salary(basic_salary, bonus):
+#     return basic_salary + bonus
+
+
+# def process_employee_data(name, basic_salary, scores):
+#     if len(scores) == 0:
+#         return {
+#             "employee_name": name,
+#             "message": "REJECTED: no performance scores provided",
+#         }
+
+#     total = calculate_total(scores)
+#     average = calculate_average(total, len(scores))
+#     grade = determine_grade(average)
+#     bonus_percent = bonus_percentage(grade)
+#     bonus = calculate_bonus(basic_salary, bonus_percent)
+#     final_salary = calculate_final_salary(basic_salary, bonus)
+
+#     message = "PASSED" if average >= 60 else "FAILED"
+
+#     return {
+#         "employee_name": name,
+#         "basic_salary": basic_salary,
+#         "scores": scores,
+#         "total_score": total,
+#         "average": average,
+#         "grade": grade,
+#         "bonus_percentage": bonus_percent,
+#         "bonus": bonus,
+#         "final_salary": final_salary,
+#         "message": message,
+#     }
+
+
+# def display_processed_data(result):
+#     if "total_score" not in result:
+#         return f"""
+# Employee Name: {result["employee_name"]}
+# Status: {result["message"]}
+# """
+#     return f"""
+# Employee Performance Report
+
+# Employee Name: {result["employee_name"]}
+# Basic Salary: {result["basic_salary"]}
+# Performance Scores: {result["scores"]}
+# Total Score: {result["total_score"]}
+# Average Score: {result["average"]}
+# Grade: {result["grade"]}
+# Bonus Percentage: {result["bonus_percentage"]}%
+# Bonus Amount: ₦{result["bonus"]}
+# Final Salary: ₦{result["final_salary"]}
+# Performance Status: {result["message"]}
+# """
+
+
+# result = process_employee_data(employee_name, basic_salary, performance_scores)
+# print(display_processed_data(result))

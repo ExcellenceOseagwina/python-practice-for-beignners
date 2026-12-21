@@ -39,7 +39,7 @@ if choice == 1:
 =========================================================
 
 Account Name: {account_username} 
-Account Balance: ₦{account_balance}
+Account Balance: NGN {account_balance}
 
 =========================================================
 '''
@@ -52,7 +52,7 @@ elif choice == 2:
                 WELCOME TO PYTHON ATM
 ========================================================
 
-2. Withdraw Money ✅...............
+2. Withdraw Money ...............
 
 =========================================================
 '''
@@ -68,10 +68,10 @@ elif choice == 2:
                 WELCOME TO PYTHON ATM
 =========================================================
 Account Name: {account_username} 
-Amount Withdrawn: ₦{withdraw_money} 
-Current Account Balance: ₦{transaction}
+Amount Withdrawn: NGN {withdraw_money}
+Current Account Balance: NGN {transaction}
         
-        Thank you for banking with us🤝.
+        Thank you for banking with us.
 =========================================================
 '''
 # Report the specific reason the withdrawal was rejected.
@@ -83,7 +83,7 @@ Current Account Balance: ₦{transaction}
 =========================================================
 Dear {account_username}, enter a withdrawal amount greater than zero.
 Attempted Amount For Withdrawal: {withdraw_money}
-Current Account Balance: ₦{account_balance}
+Current Account Balance: NGN {account_balance}
 =========================================================
 '''
         else:
@@ -94,7 +94,7 @@ Current Account Balance: ₦{account_balance}
 Dear {account_username}, your transaction could not be completed due to insufficient funds.
 Try again or deposit money.
 Attempted Amount For Withdrawal: {withdraw_money}
-Current Account Balance: ₦{account_balance}
+Current Account Balance: NGN {account_balance}
 =========================================================
 '''
 # Ask how much to deposit. If the amount is above zero, add it to the balance;
@@ -105,23 +105,25 @@ elif choice == 3:
                 WELCOME TO PYTHON ATM
 ========================================================
 
-3. Deposit Money ✅.............
+3. Deposit Money .............
 
 =========================================================
 '''
     deposit_money = int(input("Enter amount to be deposited: "))
     if deposit_money > 0:
-            deposit_balance = deposit_money + account_balance
-            transaction_message = f'''
+        # Add the deposit to the starting balance for this receipt. This
+        # one-transaction example does not save the new balance for later.
+        deposit_balance = deposit_money + account_balance
+        transaction_message = f'''
 ========================================================
                 WELCOME TO PYTHON ATM
 =========================================================
 Name: {account_username}
 Amount Deposited: {deposit_money}
-You deposited ₦{deposit_money}
-Current Account Balance: ₦{deposit_balance}
+You deposited NGN {deposit_money}
+Current Account Balance: NGN {deposit_balance}
                         
-                Thank you for banking with us🤝.
+                Thank you for banking with us.
 =========================================================
 '''
 
@@ -131,9 +133,9 @@ Current Account Balance: ₦{deposit_balance}
 ========================================================
                 WELCOME TO PYTHON ATM
 =========================================================
-        Error⚠️, You tried depositing ₦{deposit_money}.
-        Your current account balance is ₦{account_balance}
-        Thank you for banking with us🤝.
+        Error: You tried depositing NGN {deposit_money}.
+        Your current account balance is NGN {account_balance}
+        Thank you for banking with us.
 =========================================================
 '''
 
@@ -144,7 +146,7 @@ elif choice == 4:
                         WELCOME TO PYTHON ATM
 =========================================================
 
-Thank you {account_username}, for banking with us🤝.
+Thank you {account_username}, for banking with us.
 =========================================================
 '''
 
@@ -156,7 +158,7 @@ else:
 =========================================================
 Dear {account_firstname}, Invalid selection. Try 1-4.
         
-        Thank you for banking with us🤝.
+        Thank you for banking with us.
 =========================================================
 '''
 

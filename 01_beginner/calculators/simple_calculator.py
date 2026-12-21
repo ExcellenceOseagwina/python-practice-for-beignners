@@ -1,7 +1,7 @@
-# LESSON GUIDE: Run this in a terminal and enter two numbers plus an operator.
-# input() always starts as text, so float() converts numeric answers. The
-# if/elif chain selects one operation; division has its own zero check. The
-# final else handles any operator not listed above.
+# LESSON GUIDE: Run this file and enter a number, an operator, and another
+# number. input() returns text, so float() converts each numeric answer before
+# arithmetic. The if/elif chain selects one operation; division checks for
+# zero, and the final else handles operators this program does not support.
 # LESSON: Input, numeric types, and branching
 # input() gives us text. float() changes that text into a number, including
 # numbers with decimals. The user must enter a valid number for this example.
@@ -25,23 +25,22 @@ if operation == "+":
 elif operation == "-":
     result = number1 - number2
 
-# For Division   
+# Division needs an extra check because dividing by zero is not defined.
 elif operation == "/":
     # A number cannot be divided by zero. Check for zero first so we can show
     # a helpful message instead of letting the program stop with an error.
     if number2 != 0:
         result = number1 / number2
-    # For ZeroDivision
     else:
-        result = "Error: Cannot divide by zero." 
+        result = "Error: Cannot divide by zero."
 
 # Multiplication
 elif operation == "*":
     result = number1 * number2
 
-# For Unsupported Operator  
+# This branch runs when operation did not match any supported symbol.
 else:
     result = f"Error: Unsupported operator '{operation}'."
-    
+
 # An f-string puts the value of result into the message inside the braces.
 print(f"Result: {result}")

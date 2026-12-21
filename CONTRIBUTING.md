@@ -24,6 +24,9 @@ You can contribute by:
 
 - Use Python 3 and prefer the standard library unless a dependency is necessary for the lesson.
 - Keep examples small and focused on the concepts the learner is expected to know.
+- Keep example code active and runnable. Use `#` comments for explanations,
+  assumptions, and exercise instructions rather than commenting out a complete
+  lesson solution.
 - Use descriptive filenames and consistent naming.
 - Prefer clear variable names over clever or overly compressed code.
 - Add comments when they clarify a concept; avoid comments that merely repeat the code.

@@ -1,41 +1,41 @@
 # While-loop practice
 
-This folder contains the current while-loop practice set in [counting.py](counting.py).
+[`counting.py`](counting.py) contains 25 active examples. Each example is
+labelled and has comments describing its loop condition, counter, and stopping
+point.
 
-## How to use the exercises
+## Use one exercise at a time
 
-The file contains 25 exercises arranged from basic counting to nested loops and number problems. Because the examples are currently kept in one script, running the whole file executes every exercise in order. Some exercises request keyboard input.
+Running the whole file runs every exercise in sequence. Several exercises ask
+for keyboard input, so it may look as if the program has stopped while it is
+waiting for an answer.
 
-For focused practice:
+1. Find an exercise number in `counting.py`.
+2. Read its task and comments; predict the output or input it expects.
+3. Copy only that exercise into a separate `.py` file.
+4. Run the copy and compare the result with your prediction.
+5. Try a boundary value such as 0, 1, a negative number, or the loop limit.
 
-1. Open `counting.py` in your editor.
-2. Find the exercise number using the comments (for example, `Exercise 5 of 25`).
-3. Temporarily select and run only that exercise, or copy the exercise into a separate scratch file.
-4. Predict the output before running it.
-5. Try the task yourself before looking at the example solution.
-6. Test boundary cases, such as 0, 1, negative values, and values at the loop limit where they apply.
+## Concepts in the exercises
 
-Do not run the complete file when you only want to practise one interactive exercise: later exercises may wait for additional input.
-
-## Concepts covered
-
-| Exercises | Main concepts |
+| Exercises | Concepts |
 | --- | --- |
 | 1–4 | Counters, loop conditions, countdowns, and running totals |
-| 5–10 | Multiplication tables, divisibility, validation, accumulators, and averages |
-| 11–15 | Loop termination, skipping iterations, sentinel values, and conditional totals |
-| 16–20 | Nested loops, grids, triangles, multiplication tables, and number pairs |
-| 21–25 | Factorials, prime checking, maximum values, digit counting, and nested-loop search |
+| 5–10 | Tables, divisibility, input checks, accumulators, and averages |
+| 11–15 | `break`, `continue`, sentinel values, and conditional totals |
+| 16–20 | Nested loops, grids, patterns, tables, and number pairs |
+| 21–25 | Factorials, prime checks, maximum values, and digit counting |
 
-## Important learning notes
+## Trace each loop
 
-- A `while` loop needs a condition that can eventually become false.
-- Update the loop-control variable on every path through the loop. Otherwise, an infinite loop may occur.
-- Initialize counters and accumulators before the loop.
-- In nested loops, reset the inner-loop counter each time the outer loop starts another iteration.
-- `break` exits the nearest enclosing loop; `continue` skips to its next iteration.
-- The examples are educational exercises, not production-ready input-processing utilities.
+- Check the condition before the first iteration. If it is false, the body
+  runs zero times.
+- Track the loop variable as it changes. Every path through the body should
+  update a counter or reach a `break` when the loop needs to stop.
+- A counter tracks how many times or matches occurred. An accumulator stores
+  a running result such as a sum.
+- A nested loop starts its inner counter again for each outer iteration.
+- `break` exits the nearest loop; `continue` skips to that loop's next check.
 
-## Known scope
-
-The file intentionally demonstrates several different approaches, including `break` and `continue`. If you have not studied a construct yet, skip that exercise and return to it later. The exercises do not require third-party packages.
+These are introductory exercises, not production-ready input processors. The
+examples use Python's built-in features and need no extra packages.

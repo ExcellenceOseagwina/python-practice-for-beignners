@@ -51,7 +51,7 @@ else:
         risk_level = "Low"
         risk_message = f"""
 =============================================
-        Vulnerability Assessment Report ✅
+        Vulnerability Assessment Report
 =============================================
 
 Assessment Factor         Score
@@ -68,7 +68,7 @@ Risk Classification:       {risk_level}
         risk_level = "Medium"
         risk_message = f"""
 =============================================
-        Vulnerability Assessment Report ⚠️
+        Vulnerability Assessment Report
 =============================================
 
 Assessment Factor         Score
@@ -86,7 +86,7 @@ Risk Classification:       {risk_level}
         risk_level = "High"
         risk_message = f"""
 =============================================
-        Vulnerability Assessment Report 🚨
+        Vulnerability Assessment Report
 =============================================
 
 Assessment Factor         Score
@@ -103,7 +103,7 @@ Risk Classification:       {risk_level}
         risk_level = "Critical"
         risk_message = f"""
 =============================================
-        Vulnerability Assessment Report 💀
+        Vulnerability Assessment Report
 =============================================
 
 Assessment Factor         Score
@@ -116,9 +116,7 @@ Risk Classification:       {risk_level}
 
 ===============================================
 """
-    # Note: A code can run without an else. Else is like a fallback. This is normal not only to python but to all other programming languages like Javascript and the rest.
-    # else:
-    #     print("You!")
-
-# Display the assessment report, including the validation message if needed.
+# The valid total is between 3 and 15, so the four ordered branches above
+# classify every possible score. Display either that classification or the
+# validation report created for an out-of-range answer.
 print(risk_message)

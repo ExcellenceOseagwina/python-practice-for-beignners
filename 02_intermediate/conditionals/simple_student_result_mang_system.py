@@ -37,7 +37,8 @@ else:
     # Add the scores and divide by 3 to find their average. :.2f shows the
     # average with two digits after the decimal point in the report.
     total_score = math_score + eng_score + comp_sci_score
-    avg_score = float(total_score/3)
+    # / performs division and produces a decimal-capable result.
+    avg_score = total_score / 3
     # Check grades from highest to lowest. The first matching grade is used.
     if avg_score >= 70:
         grade = "A"

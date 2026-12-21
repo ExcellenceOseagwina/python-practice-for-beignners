@@ -20,7 +20,7 @@ print("Student Age: " + str(age))
 print("Student Department: " + department)
 
 # Printing an empty string creates a blank line to separate the two sections.
-print('') #For space
+print("")
 
 print("Mathematics: " + str(math))
 print("English Language: " + str(eng))
