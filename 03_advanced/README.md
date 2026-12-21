@@ -13,9 +13,12 @@ repository root:
 python 03_advanced/functions.py
 ```
 
-Every example in the file is active Python code; comments explain the steps
-before they run. The file uses sample values and does not ask for input. Read
-it from top to bottom. It demonstrates:
+The lesson code is active Python, and comments explain each section. The file
+runs examples in order and includes interactive challenges that ask for
+keyboard input. Read one section at a time; to focus on a single challenge,
+run only that section or copy it into a separate file.
+
+The lesson demonstrates:
 
 1. Defining and calling a function.
 2. Passing values through parameters and arguments.

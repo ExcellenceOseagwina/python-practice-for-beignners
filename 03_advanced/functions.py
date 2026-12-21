@@ -1,9 +1,9 @@
-﻿# FUNCTIONS
-# COURSE GUIDE: The runnable examples below demonstrate the main ideas.
-# Comments explain what each part does. Later challenge prompts and sample
-# solutions are kept as comments so they do not all run at once. Read a
-# challenge, copy just its solution into a separate file, and run that copy.
-# Keep this lesson as your reference while you try the challenges yourself.
+# FUNCTIONS
+# COURSE GUIDE: Lesson examples and challenge solutions are active Python
+# code. Comments explain the task and important steps before the code.
+# Running this file goes through the sections in order; several examples ask
+# for input. Read one section at a time and enter the values requested.
+# To focus on one challenge, run only that section or copy it into a new file.
 #
 # LEARNING PATH
 # Work through the lessons and challenges in order. Each stage uses ideas from
@@ -162,14 +162,14 @@ print(f"Average score: {average_score}")
 # belong to the function. Use a colon after the definition line.
 # def starts a function definition. The indented print line is its body.
 # Defining a function saves the steps; calling greet() runs those steps.
-# def greet():
-#     print("Hello World!")
+def greet():
+    print("Hello World!")
 
 # Calling greet() runs the function. Each call prints the greeting again.
-# greet()
-# print("New Session")
-# greet()
-# print("Another Session")
+greet()
+print("New Session")
+greet()
+print("Another Session")
 
 # ======== LESSON 2: Parameters and arguments ========
 # GOAL: Make one function useful for different values. A parameter is a local
@@ -177,37 +177,37 @@ print(f"Average score: {average_score}")
 # parameters from left to right, so their order matters.
 # The name inside the parentheses is a parameter. It receives a value each
 # time the function is called. Here, even is the number the function checks.
-# def is_even(even):
+def is_even(even):
 #     # % gives the remainder. Even numbers have no remainder after division by 2.
-#     if even % 2 == 0:
-#         print(f"{even} is even")
-#     else:
-#         print(f"{even} is odd")
+    if even % 2 == 0:
+        print(f"{even} is even")
+    else:
+        print(f"{even} is odd")
 
 # These loops call is_even() with many different numbers. Each supplied number
 # is an argument, and it becomes the value of the even parameter for that call.
-# for i in range(1, 10):
-#     is_even(i)
-# for i in range(100, 250):
-#     is_even(i)
+for i in range(1, 10):
+    is_even(i)
+for i in range(100, 250):
+    is_even(i)
 
 # CHALLENGE 1: Make a greeting function
 # Define a function that prints a greeting, then call it to see the result.
 # Create a function that needs to greet someone.
 
-# def greet():
-#       print("Hello, Excellence!")
-# greet()
+def greet():
+      print("Hello, Excellence!")
+greet()
 
 # CHALLENGE 2: Make a goodbye function
 # A function can contain any instructions. Call this one twice to print goodbye
 # two times.
 # Create a function that say's goodbye.
 
-# def say_goodbye():
-#     print("Goodbye!")
-# say_goodbye()
-# say_goodbye()
+def say_goodbye():
+    print("Goodbye!")
+say_goodbye()
+say_goodbye()
 
 # CHALLENGE 3: Introduce yourself twice
 # Put both print instructions in the function body. Calling the function twice
@@ -228,13 +228,13 @@ print(f"Average score: {average_score}")
 # My name is Python Robot.
 # I am learning functions!
 
-# def introduce():
-#     print("My name is Python Excellence")
-#     print("I am learning functions!")
+def introduce():
+    print("My name is Python Excellence")
+    print("I am learning functions!")
 
-# introduce()
-# introduce()
-# introduce()
+introduce()
+introduce()
+introduce()
 
 # GUIDED PRACTICE: parameters and arguments
 # Do these challenges in order: begin with one parameter, call the function
@@ -253,10 +253,10 @@ print(f"Average score: {average_score}")
 # Expected output:
 # Hello, Excellence
 
-# def greet(name):
-#     print("Hello,", name)
+def greet(name):
+    print("Hello,", name)
 
-# greet("Excellence")
+greet("Excellence")
 
 # CHALLENGE 5: Try different names
 # Call the same function with a different argument each time. The function code
@@ -274,12 +274,12 @@ print(f"Average score: {average_score}")
 # My name is David
 # My name is Sarah
 
-# def intro(name):
-#     print("My name is", name)
+def intro(name):
+    print("My name is", name)
 
-# intro("Excellence")
-# intro("David")
-# intro("Sarah")
+intro("Excellence")
+intro("David")
+intro("Sarah")
 
 # CHALLENGE 6: Welcome students
 # The student_name parameter receives each name supplied by the calls below.
@@ -294,11 +294,11 @@ print(f"Average score: {average_score}")
 # Welcome to Python, Excellence
 # Welcome to Python, Michael
 
-# def student_info(student_name):
-#     print("Welcome to Python,", student_name)
+def student_info(student_name):
+    print("Welcome to Python,", student_name)
 
-# student_info("Excellence")
-# student_info("Michael")
+student_info("Excellence")
+student_info("Michael")
 
 # CHALLENGE 7: Use more than one parameter
 # A function can have several parameters. Give one matching argument for each
@@ -323,13 +323,13 @@ print(f"Average score: {average_score}")
 # Student Age: 100
 # Student Course: Cyber Security
 
-# def student_info(name, age, course):
-#     print(f'''
-# Student Name: {name}
-# Student Age: {age}
-# Student Course: {course}
-#           ''')
-# student_info("Excellence", 100, "Cyber Security")
+def student_info(name, age, course):
+    print(f'''
+Student Name: {name}
+Student Age: {age}
+Student Course: {course}
+          ''')
+student_info("Excellence", 100, "Cyber Security")
 
 # ======== LESSON 3: Returning a value ========
 # GOAL: Separate calculation from display. A returned value can be saved in a
@@ -337,11 +337,11 @@ print(f"Average score: {average_score}")
 # it does not automatically become an answer the rest of the program can use.
 # return sends a value back to the place that called the function. The caller
 # can save that value in a variable or use it in another calculation.
-# def function_name():
-#     return 100
+def function_name():
+    return 100
 
 # This call gets 100 back, then stores it in number.
-# number = function_name()
+number = function_name()
 
 # Challenge 8: Add a sequence of numbers
 # This function should add every whole number from 1 through n. The loop uses
@@ -351,19 +351,19 @@ print(f"Average score: {average_score}")
 # total. For example, sigma(5) should return 15 (1 + 2 + 3 + 4 + 5).
 
 # int() changes the text from input() into a whole number for the function.
-# get_number = int(input("Enter number: "))
+get_number = int(input("Enter number: "))
 
 # n is the parameter: it receives the last number to add. total keeps the
 # running sum, and return sends the finished sum back to the caller.
-# def sigma(n):
-#     total = 0
-#     for i in range(1, n + 1):
-#         total+=i
-#     return total # print(total)  ----> since you are getting input from user
+def sigma(n):
+    total = 0
+    for i in range(1, n + 1):
+        total+=i
+    return total # print(total)  ----> since you are getting input from user
 
 # Call the function with the number entered above. Use print() to show the
 # returned answer on the screen.
-# print(sigma(get_number))
+print(sigma(get_number))
 
 # because: 1 + 2 + 3 + 4 + 5 = 15
 
@@ -375,14 +375,14 @@ print(f"Average score: {average_score}")
 # - additional_hours: An integer representing the new hours contributed during the health campaign.
 # Add the additional hours to the initial hours and return the updated total.
 
-# initial_hours_data = int(input("Enter Number: "))
-# additional_hours_data = int(input("Enter Number: "))
+initial_hours_data = int(input("Enter Number: "))
+additional_hours_data = int(input("Enter Number: "))
 
-# def track_volunteer_hours(initial_hours, additional_hours):
+def track_volunteer_hours(initial_hours, additional_hours):
 #
-#     total = initial_hours + additional_hours
-#     return total   # print(total)
-# track_volunteer_hours(initial_hours_data, additional_hours_data)
+    total = initial_hours + additional_hours
+    return total   # print(total)
+track_volunteer_hours(initial_hours_data, additional_hours_data)
 
 # CHALLENGE 10:
 # Create a Python function named generate_login_string that accepts two parameters: username and day_of_week.
@@ -395,15 +395,15 @@ print(f"Average score: {average_score}")
 #    - username (string): The employee's username.
 #    - day_of_week (string): The current day of the week (e.g., "Monday").
 
-# get_username = str(input("Enter Username: "))
-# get_day_of_week = str(input("Enter day of the week: "))
+get_username = str(input("Enter Username: "))
+get_day_of_week = str(input("Enter day of the week: "))
 
-# def generate_login_string(username, day_of_week):
+def generate_login_string(username, day_of_week):
 #
-#     login = username + " " + day_of_week
-#     return login # print(login)
+    login = username + " " + day_of_week
+    return login # print(login)
 
-# generate_login_string(get_username, get_day_of_week)
+generate_login_string(get_username, get_day_of_week)
 
 # CHALLENGE 11:
 # You are given two numbers, num1 and num2, as input.
@@ -412,14 +412,14 @@ print(f"Average score: {average_score}")
 
 # What value should be stored in product after multiplying num1 by num2?
 
-# num1 = int(input())
-# num2 = int(input())
-# product = 0
+num1 = int(input())
+num2 = int(input())
+product = 0
 
-# def get_product(product_one, product_two):
-#     product = product_one * product_two
-#     print("product =", product)
-# get_product(num1, num2)
+def get_product(product_one, product_two):
+    product = product_one * product_two
+    print("product =", product)
+get_product(num1, num2)
 
 # Challenge 12 — Greeting Function
 
@@ -432,11 +432,11 @@ print(f"Average score: {average_score}")
 # 4. Stores the returned value in a variable called message.
 # 5. Uses print() to display the value stored in message.
 
-# def greet(name):
-#     return "Hello, " + name
+def greet(name):
+    return "Hello, " + name
 
-# message = greet("Excellence")
-# print(message)
+message = greet("Excellence")
+print(message)
 
 # Challenge 13 — Calculator Function
 
@@ -452,10 +452,10 @@ print(f"Average score: {average_score}")
 # Output
 # 40
 
-# def add_numbers(a, b):
-#     return a + b
-# total = add_numbers(15, 25)
-# print(total)
+def add_numbers(a, b):
+    return a + b
+total = add_numbers(15, 25)
+print(total)
 
 # Challenge 14 — Product Information Calculator
 
@@ -473,11 +473,11 @@ print(f"Average score: {average_score}")
 # Output
 # 10000
 
-# def calculate_total(price, quantity):
-#     return price * quantity
+def calculate_total(price, quantity):
+    return price * quantity
 
-# total_cost = calculate_total(2500, 4)
-# print(total_cost)
+total_cost = calculate_total(2500, 4)
+print(total_cost)
 
 # ======== LESSON 4: Default parameters and keyword arguments ========
 # GOAL: Let a caller leave out an optional value or name a value explicitly.
@@ -499,10 +499,10 @@ print(f"Average score: {average_score}")
 # Hello, Excellence!
 # Hello, David!
 
-# def greet(name="Excellence"):
-#     return 'Hello, ' + name + "!"
-# print(greet())
-# print(greet("David"))
+def greet(name="Excellence"):
+    return 'Hello, ' + name + "!"
+print(greet())
+print(greet("David"))
 
 # Challenge 16: Student Information Function
 
@@ -524,12 +524,12 @@ print(f"Average score: {average_score}")
 # My name is David, I am 28 years old, and I live in Nigeria.
 # My name is Michael, I am 25 years old, and I live in Ghana.
 
-# def student_info(name="Excellence", age=28, country="Nigeria"):
-#     return f"My name is {name}, I am {age} years old, and I live in {country}."
+def student_info(name="Excellence", age=28, country="Nigeria"):
+    return f"My name is {name}, I am {age} years old, and I live in {country}."
 
-# print(student_info())
-# print(student_info(name="David"))
-# print(student_info(name="Michael", age=25, country="Ghana"))
+print(student_info())
+print(student_info(name="David"))
+print(student_info(name="Michael", age=25, country="Ghana"))
 
 # Challenge 17: Product Price Calculator
 
@@ -560,26 +560,26 @@ print(f"Average score: {average_score}")
 # if omitted, Python reports an error. `quantity` and `discount` are optional
 # because they have defaults. The example is commented like the others, so
 # copy and uncomment it in a scratch file before running it.
-# def calculate_price(price, quantity=1, discount=0):
+def calculate_price(price, quantity=1, discount=0):
 #     # Multiply the price of one item by the number of items bought.
-#     total = price * quantity
+    total = price * quantity
 #     # Reduce the amount due by the discount, which is a fixed amount here.
-#     total -= discount
+    total -= discount
 #     # return sends the answer back to the caller; it does not display it.
-#     return total
+    return total
 # These calls use the default values, then override quantity, then override
 # both optional values. print() displays each returned answer.
-# def calculate_price(price, quantity=1, discount=0):
+def calculate_price(price, quantity=1, discount=0):
 #     # Multiply the price of one item by the number of items bought.
-#     total = price * quantity
+    total = price * quantity
 #     # Subtract the fixed discount, then return the amount due.
-#     total -= discount
-#     return total
+    total -= discount
+    return total
 
 
-# print(calculate_price(5000))
-# print(calculate_price(5000, 3))
-# print(calculate_price(5000, 3, 2000))
+print(calculate_price(5000))
+print(calculate_price(5000, 3))
+print(calculate_price(5000, 3, 2000))
 
 # ======== LESSON 5: Applying functions — FizzBuzz ========
 # GOAL: Put a small rule in a function, return its answer, and then reuse that
@@ -607,7 +607,7 @@ print(f"Average score: {average_score}")
 
 # Output:
 # Welcome to FizzBuzz!
-# print('Welcome to FizzBuzz!')
+print('Welcome to FizzBuzz!')
 
 # Second Task
 # Create a Python function named fizzbuzz that accepts one integer (int) as an argument and checks whether the number is divisible by 3, 7, or both.
@@ -625,21 +625,21 @@ print(f"Average score: {average_score}")
 # 3. Call the fizzbuzz() function, passing the input number as its argument.
 # 4. Print the function's returned value using print().
 
-# print('Welcome to FizzBuzz!')
-# get_number = int(input())
+print('Welcome to FizzBuzz!')
+get_number = int(input())
 
-# def fizzbuzz(num):
-#     if num % 3 == 0 and num % 7 == 0:
-#         return "FizzBuzz"
-#     if num % 3 == 0:
-#         return "Fizz"
-#     if num % 7 == 0:
-#         return "Buzz"
-#     else:
-#         return f"{num}"
+def fizzbuzz(num):
+    if num % 3 == 0 and num % 7 == 0:
+        return "FizzBuzz"
+    if num % 3 == 0:
+        return "Fizz"
+    if num % 7 == 0:
+        return "Buzz"
+    else:
+        return f"{num}"
 
-# fizz_buzz = fizzbuzz(get_number)
-# print(fizz_buzz)
+fizz_buzz = fizzbuzz(get_number)
+print(fizz_buzz)
 
 # Third Task
 # Extend your existing FizzBuzz program by introducing a loop that iterates through numbers starting from 1 up to the number entered by the user.
@@ -665,22 +665,22 @@ print(f"Average score: {average_score}")
 # Buzz
 
 
-# print('Welcome to FizzBuzz!')
-# get_number = int(input())
+print('Welcome to FizzBuzz!')
+get_number = int(input())
 
-# for i in range(1, get_number + 1):
-#     def fizzbuzz(num):
-#         if num % 3 == 0 and num % 7 == 0:
-#             return "FizzBuzz"
-#         if num % 3 == 0:
-#             return "Fizz"
-#         if num % 7 == 0:
-#             return "Buzz"
-#         else:
-#             return f"{num}"
+for i in range(1, get_number + 1):
+    def fizzbuzz(num):
+        if num % 3 == 0 and num % 7 == 0:
+            return "FizzBuzz"
+        if num % 3 == 0:
+            return "Fizz"
+        if num % 7 == 0:
+            return "Buzz"
+        else:
+            return f"{num}"
 
-#     fizz_buzz = fizzbuzz(i)
-#     print(fizz_buzz)
+    fizz_buzz = fizzbuzz(i)
+    print(fizz_buzz)
 
 # Final Task
 # Extend your existing FizzBuzz program by introducing a new condition called "Almost Fizz".
@@ -714,47 +714,47 @@ print(f"Average score: {average_score}")
 # Your Goal: Practice Python conditional statements, the membership operator (in), string conversion (str()), and combining multiple conditions within a function.
 
 
-# print('Welcome to FizzBuzz!')
-# get_number = int(input())
+print('Welcome to FizzBuzz!')
+get_number = int(input())
 
-# for i in range(1, get_number + 1):
-#     def fizzbuzz(num):
-#         if num % 3 == 0 and num % 7 == 0:
-#             return "FizzBuzz"
-#         if num % 3 == 0:
-#             return "Fizz"
-#         if num % 7 == 0:
-#             return "Buzz"
-#         if "3" in str(num):
-#             return "Almost Fizz"
-#         else:
-#             return f"{num}"
+for i in range(1, get_number + 1):
+    def fizzbuzz(num):
+        if num % 3 == 0 and num % 7 == 0:
+            return "FizzBuzz"
+        if num % 3 == 0:
+            return "Fizz"
+        if num % 7 == 0:
+            return "Buzz"
+        if "3" in str(num):
+            return "Almost Fizz"
+        else:
+            return f"{num}"
 
-#     fizz_buzz = fizzbuzz(i)
-#     print(fizz_buzz)
+    fizz_buzz = fizzbuzz(i)
+    print(fizz_buzz)
 
 
 #     # or
 
-# print('Welcome to FizzBuzz!')
+print('Welcome to FizzBuzz!')
 
-# def fizzbuzz(num):
-#     if num % 3 == 0 and num % 7 == 0:
-#         return "FizzBuzz"
-#     if num % 3 == 0:
-#         return "Fizz"
-#     if num % 7 == 0:
-#         return "Buzz"
-#     if "3" in str(num):
-#         return "Almost Fizz"
-#     else:
-#         return f"{num}"
+def fizzbuzz(num):
+    if num % 3 == 0 and num % 7 == 0:
+        return "FizzBuzz"
+    if num % 3 == 0:
+        return "Fizz"
+    if num % 7 == 0:
+        return "Buzz"
+    if "3" in str(num):
+        return "Almost Fizz"
+    else:
+        return f"{num}"
 
-# get_number = int(input())
+get_number = int(input())
 
-# for i in range(1, get_number + 1):
-#     fizz_buzz = fizzbuzz(i)
-#     print(fizz_buzz)
+for i in range(1, get_number + 1):
+    fizz_buzz = fizzbuzz(i)
+    print(fizz_buzz)
 
 # ======== LESSON 6: Flexible arguments — *args and **kwargs ========
 # GOAL: Accept a varying number of values. In a definition, *args collects
@@ -791,13 +791,13 @@ print(f"Average score: {average_score}")
 # 3500
 # 6000
 
-# def calculate_total(*args):
-#     total = sum(args)
-#     return total
+def calculate_total(*args):
+    total = sum(args)
+    return total
 
-# print(calculate_total(100, 200, 300))
-# print(calculate_total(500, 200, 900))
-# print(calculate_total(100, 700, 800))
+print(calculate_total(100, 200, 300))
+print(calculate_total(500, 200, 900))
+print(calculate_total(100, 700, 800))
 
 
 # Challenge 20: — Student Information Manager
@@ -825,24 +825,24 @@ print(f"Average score: {average_score}")
 # Country: Nigeria
 # University: Wellspring University
 
-# def student_info(name, *args, **kwargs):
-#     print(f"Student Name: {name}")
-#     print("Subjects:")
-#     for subject in args:
-#         print(subject)
-#     print("Additional Information:")
-#     for key, value in kwargs.items():
-#         print(f"{key.capitalize()}: {value}")
+def student_info(name, *args, **kwargs):
+    print(f"Student Name: {name}")
+    print("Subjects:")
+    for subject in args:
+        print(subject)
+    print("Additional Information:")
+    for key, value in kwargs.items():
+        print(f"{key.capitalize()}: {value}")
 
-# student_info(
-#     "Excellence",
-#     "Python",
-#     "Cyber Security",
-#     "Software Engineering",
-#     age=40,
-#     country="Nigeria",
-#     university="Wellspring University",
-# )
+student_info(
+    "Excellence",
+    "Python",
+    "Cyber Security",
+    "Software Engineering",
+    age=40,
+    country="Nigeria",
+    university="Wellspring University",
+)
 
 
 # Challenge 21: — Student Performance Calculator
@@ -872,17 +872,17 @@ print(f"Average score: {average_score}")
 # Country: Nigeria
 # Course: Cyber Security
 
-# def calculate_student_result(student_name, *scores, **details):
-#     total = sum(scores)
-#     avg = total / len(scores)
-#     print(f'''
-# Student: {student_name}
-# Average Score: {avg}
-# ''')
-#     for key, value in details.items():
-#         print(f"{key.capitalize()}: {value}")
-#     return avg
-# calculate_student_result("Excellence", 80, 90, 100, country="Nigeria", course="Cyber Security")
+def calculate_student_result(student_name, *scores, **details):
+    total = sum(scores)
+    avg = total / len(scores)
+    print(f'''
+Student: {student_name}
+Average Score: {avg}
+''')
+    for key, value in details.items():
+        print(f"{key.capitalize()}: {value}")
+    return avg
+calculate_student_result("Excellence", 80, 90, 100, country="Nigeria", course="Cyber Security")
 
 # ======== LESSON 7: Variable scope ========
 # GOAL: Understand where a name can be read or changed. A local variable is
@@ -908,21 +908,21 @@ print(f"Average score: {average_score}")
 # Output:
 # David
 # Excellence
-# student_name = "Excellence"
+student_name = "Excellence"
 
-# def student_display():
-#     student_name = "David"
-#     print(student_name)
+def student_display():
+    student_name = "David"
+    print(student_name)
 
-# student_display()
-# print(student_name)
+student_display()
+print(student_name)
 
 # Challenge 23: - Global Counter System
 
 # Create a Python function that modifies a global variable using the global keyword.
 # Requirements
 # 1. Create a global variable:
-# counter = 10
+counter = 10
 
 # 2. Create a function named increase_counter().
 
@@ -937,16 +937,16 @@ print(f"Average score: {average_score}")
 # 15
 # 20
 # 20
-# counter = 10
+counter = 10
 
-# def increase_counter():
-#     global counter
-#     counter += 5
-#     print(counter)
+def increase_counter():
+    global counter
+    counter += 5
+    print(counter)
 
-# increase_counter()
-# increase_counter()
-# print(counter)
+increase_counter()
+increase_counter()
+print(counter)
 
 # Challenge 24: — Student Performance Calculator
 
@@ -958,7 +958,7 @@ print(f"Average score: {average_score}")
 # - Return values.
 # Requirements
 # 1. Create a global variable:
-# total_students = 0
+total_students = 0
 
 # 2. Create a function named calculate_student_average(student_name, *scores).
 
@@ -985,32 +985,32 @@ print(f"Average score: {average_score}")
 # Total Students: 2
 
 
-# total_students = 0
+total_students = 0
 
 
-# def calculate_student_average(student_name, *scores):
-#     global total_students
+def calculate_student_average(student_name, *scores):
+    global total_students
 
-#     total_students += 1
+    total_students += 1
 
-#     total_score = sum(scores)
-#     average = total_score / len(scores)
+    total_score = sum(scores)
+    average = total_score / len(scores)
 
-#     print(f"Student: {student_name}")
-#     print(f"Average: {average}")
-#     print()
+    print(f"Student: {student_name}")
+    print(f"Average: {average}")
+    print()
 
-#     return average
+    return average
 
 
-# result1 = calculate_student_average("Excellence", 80, 90, 100)
+result1 = calculate_student_average("Excellence", 80, 90, 100)
 
-# result2 = calculate_student_average("David", 70, 85, 95)
+result2 = calculate_student_average("David", 70, 85, 95)
 
-# print(f"Returned Average 1: {result1}")
-# print(f"Returned Average 2: {result2}")
+print(f"Returned Average 1: {result1}")
+print(f"Returned Average 2: {result2}")
 
-# print(f"Total Students: {total_students}")
+print(f"Total Students: {total_students}")
 
 
 # Challenge 25: — Personal Information Function
@@ -1031,13 +1031,13 @@ print(f"Average score: {average_score}")
 # Country: Nigeria
 
 
-# def personal_info(name, age, country):
-#     print(f"""
-# Name: {name}
-# Age: {age}
-# Country: {country}
-# """)
-# personal_info("Excellence", 14, "Nigeria")
+def personal_info(name, age, country):
+    print(f"""
+Name: {name}
+Age: {age}
+Country: {country}
+""")
+personal_info("Excellence", 14, "Nigeria")
 
 
 # Challenge 26: Student Average Calculator
@@ -1051,7 +1051,7 @@ print(f"Average score: {average_score}")
 # 4. Calculate the average using len().
 # 5. Return the average using return.
 # 6. Call the function with these values:
-# calculate_average("Excellence", 80, 90, 100)
+calculate_average("Excellence", 80, 90, 100)
 
 # 7. Store the returned value in a variable named average.
 # 8. Print the student's name and average.
@@ -1060,15 +1060,15 @@ print(f"Average score: {average_score}")
 # Student: Excellence
 # Average: 90.0
 
-# def calculate_average(student_name, *scores):
-#     total = sum(scores)
-#     average_score = total / len(scores)
-#     return average_score
+def calculate_average(student_name, *scores):
+    total = sum(scores)
+    average_score = total / len(scores)
+    return average_score
 
-# average = calculate_average("Excellence", 80, 90, 100)
+average = calculate_average("Excellence", 80, 90, 100)
 
-# print(f"Student: Excellence")
-# print(f"Average: {average}")
+print(f"Student: Excellence")
+print(f"Average: {average}")
 
 
 # Challenge 27: Flexible Student Information Manager
@@ -1083,7 +1083,7 @@ print(f"Average score: {average_score}")
 # 5. Uses a for loop to display all subjects.
 # 6. Uses another for loop with .items() to display the additional information.
 # Call your function with:
-# student_manager(    "Excellence",    "Python",    "Cyber Security",    "Software Engineering",    age=56,    country="Nigeria",    university="Wellspring University")
+student_manager(    "Excellence",    "Python",    "Cyber Security",    "Software Engineering",    age=56,    country="Nigeria",    university="Wellspring University")
 
 
 # Expected output:
@@ -1099,17 +1099,17 @@ print(f"Average score: {average_score}")
 # Country: Nigeria
 # University: Wellspring University
 
-# def student_manager(student_name, *subjects, **kwargs):
-#     print(f"Student: {student_name}")
-#     print()
-#     print("Subjects:")
-#     for subject in subjects:
-#         print(subject)
-#     print()
-#     print("Additional Information:")
-#     for key, value in kwargs.items():
-#         print(f"{key.capitalize()}: {value}")
-# student_manager("Excellence", "Python", "Cyber Security", "Software Engineering", age=56, country="Nigeria", university="Wellspring University")
+def student_manager(student_name, *subjects, **kwargs):
+    print(f"Student: {student_name}")
+    print()
+    print("Subjects:")
+    for subject in subjects:
+        print(subject)
+    print()
+    print("Additional Information:")
+    for key, value in kwargs.items():
+        print(f"{key.capitalize()}: {value}")
+student_manager("Excellence", "Python", "Cyber Security", "Software Engineering", age=56, country="Nigeria", university="Wellspring University")
 
 # Challenge 28 — Flexible Shopping Calculator
 
@@ -1137,29 +1137,29 @@ print(f"Average score: {average_score}")
 # Customer: Sarah
 # Final Amount: 15000
 
-# def shopping_calculator(customer_name, *prices, discount=0):
-#     total = sum(prices)
-#     final_amount = total - discount
-#     return final_amount
+def shopping_calculator(customer_name, *prices, discount=0):
+    total = sum(prices)
+    final_amount = total - discount
+    return final_amount
 
-# final_result_1 = shopping_calculator("Excellence", 1000, 2000, 3000)
-# final_result_2 = shopping_calculator("David", 5000, 3000, discount=1000)
-# final_result_3 = shopping_calculator("Sarah", 10000, 5000, 2000, discount=2000)
+final_result_1 = shopping_calculator("Excellence", 1000, 2000, 3000)
+final_result_2 = shopping_calculator("David", 5000, 3000, discount=1000)
+final_result_3 = shopping_calculator("Sarah", 10000, 5000, 2000, discount=2000)
 
-# print(f'''
-# Customer: Excellence
-# Final Amount: {final_result_1}
-# ''')
+print(f'''
+Customer: Excellence
+Final Amount: {final_result_1}
+''')
 
-# print(f'''
-# Customer: David
-# Final Amount: {final_result_2}
-# ''')
+print(f'''
+Customer: David
+Final Amount: {final_result_2}
+''')
 
-# print(f'''
-# Customer: Sarah
-# Final Amount: {final_result_3}
-# ''')
+print(f'''
+Customer: Sarah
+Final Amount: {final_result_3}
+''')
 
 # Challenge 29 — Flexible Employee Information Manager
 # Build a function that manages employee information using normal parameters, default parameters, and **kwargs.
@@ -1173,7 +1173,25 @@ print(f"Average score: {average_score}")
 # 6. Uses a for loop and .items() to display all additional information.
 # 7. Calls the function three times with different employee information.
 # Example function calls
-# employee_manager(    "Excellence",    department="Cyber Security",    age=29,    country="Nigeria",    experience="Penetration Testing")employee_manager(    "David",    age=30,    country="Ghana",    experience="Software Engineering")employee_manager(    "Sarah",    department="Human Resources",    age=27,    country="Canada")
+employee_manager(
+    "Excellence",
+    department="Cyber Security",
+    age=29,
+    country="Nigeria",
+    experience="Penetration Testing",
+)
+employee_manager(
+    "David",
+    age=30,
+    country="Ghana",
+    experience="Software Engineering",
+)
+employee_manager(
+    "Sarah",
+    department="Human Resources",
+    age=27,
+    country="Canada",
+)
 
 # Expected output
 # Employee: Excellence
@@ -1200,26 +1218,26 @@ print(f"Average score: {average_score}")
 # Country: Canada
 
 
-# def employee_manager(employee_name, department="IT", **additional_info):
-#     print(f"""
-# Employee: {employee_name}
-# Department: {department}
-# """)
+def employee_manager(employee_name, department="IT", **additional_info):
+    print(f"""
+Employee: {employee_name}
+Department: {department}
+""")
 
-#     print(f"Additional Information")
-#     for key, value in additional_info.items():
-#         print(f"{key.capitalize()}: {value}")
+    print(f"Additional Information")
+    for key, value in additional_info.items():
+        print(f"{key.capitalize()}: {value}")
 
 
-# employee_manager(
-#     "Excellence",
-#     department="Cyber Security",
-#     age=29,
-#     country="Nigeria",
-#     experience="Penetration Testing",
-# )
-# employee_manager("David", age=30, country="Ghana", experience="Software Engineering")
-# employee_manager("Sarah", department="Human Resources", age=27, country="Canada")
+employee_manager(
+    "Excellence",
+    department="Cyber Security",
+    age=29,
+    country="Nigeria",
+    experience="Penetration Testing",
+)
+employee_manager("David", age=30, country="Ghana", experience="Software Engineering")
+employee_manager("Sarah", department="Human Resources", age=27, country="Canada")
 
 
 # Challenge 30 — Student Performance Management System
@@ -1260,35 +1278,35 @@ print(f"Average score: {average_score}")
 
 # Total Students: 2
 
-# total_student = 0
+total_student = 0
 
 
-# def student_performance(student_name, *scores, **more_info):
-#     global total_student
-#     total_student += 1
-#     total_score = sum(scores)
-#     avg = total_score / len(scores)
-#     print(f"""
-# Student: {student_name}
-# Total Score: {total_score}
-# Average Score: {avg}
-# """)
-#     for key, value in more_info.items():
-#         print(f"{key.capitalize()}: {value}")
-#     return avg
+def student_performance(student_name, *scores, **more_info):
+    global total_student
+    total_student += 1
+    total_score = sum(scores)
+    avg = total_score / len(scores)
+    print(f"""
+Student: {student_name}
+Total Score: {total_score}
+Average Score: {avg}
+""")
+    for key, value in more_info.items():
+        print(f"{key.capitalize()}: {value}")
+    return avg
 
 
-# result_1 = student_performance(
-#     "Excellence", 80, 90, 100, country="Nigeria", course="Cyber Security"
-# )
-# result_2 = student_performance(
-#     "David", 70, 85, 95, country="Ghana", course="Software Engineering"
-# )
+result_1 = student_performance(
+    "Excellence", 80, 90, 100, country="Nigeria", course="Cyber Security"
+)
+result_2 = student_performance(
+    "David", 70, 85, 95, country="Ghana", course="Software Engineering"
+)
 
-# print(f"Returned Average 1: {result_1}")
-# print(f"Returned Average 2: {result_2}")
-# print()
-# print(f"Total Students: {total_student}")
+print(f"Returned Average 1: {result_1}")
+print(f"Returned Average 2: {result_2}")
+print()
+print(f"Total Students: {total_student}")
 
 
 # Challenge 31 — Function-Based Inventory Management
@@ -1296,7 +1314,7 @@ print(f"Average score: {average_score}")
 # Build a simple inventory management system using Python functions.
 # Requirements
 # Create a global variable:
-# total_products = 0
+total_products = 0
 
 # Create a function that:
 # 1. Accepts a product name as a normal parameter.
@@ -1322,35 +1340,35 @@ print(f"Average score: {average_score}")
 # Dell Monitor	330,000	165,000
 # Samsung Phone	1,050,000	350,000
 
-# total_products = 0
+total_products = 0
 
 
-# def inventory(product_name, *prices, **additional_info):
-#     global total_products
-#     total_products += 1
-#     total_price = sum(prices)
-#     avg_price = total_price / len(prices)
+def inventory(product_name, *prices, **additional_info):
+    global total_products
+    total_products += 1
+    total_price = sum(prices)
+    avg_price = total_price / len(prices)
 
-#     print()
-#     print(f"Product Name: {product_name}")
-#     print(f"Total Price: {total_price}")
-#     print(f"Average Price: {avg_price}")
+    print()
+    print(f"Product Name: {product_name}")
+    print(f"Total Price: {total_price}")
+    print(f"Average Price: {avg_price}")
 
-#     for key, value in additional_info.items():
-#         print(f"{key.capitalize()}: {value}")
-#     print()
-#     return avg_price
+    for key, value in additional_info.items():
+        print(f"{key.capitalize()}: {value}")
+    print()
+    return avg_price
 
 
-# inventory("HP Laptop", 500000, 550000, 600000, brand="HP", category="Electronics")
+inventory("HP Laptop", 500000, 550000, 600000, brand="HP", category="Electronics")
 
-# inventory("Dell Monitor", 150000, 180000, brand="Dell", category="Computer Accessories")
+inventory("Dell Monitor", 150000, 180000, brand="Dell", category="Computer Accessories")
 
-# inventory(
-#     "Samsung Phone", 300000, 350000, 400000, brand="Samsung", category="Mobile Devices"
-# )
+inventory(
+    "Samsung Phone", 300000, 350000, 400000, brand="Samsung", category="Mobile Devices"
+)
 
-# print(f"Total products registered: {total_products}")
+print(f"Total products registered: {total_products}")
 
 
 # Challenge 32: — Advanced Student Management System
@@ -1373,7 +1391,8 @@ print(f"Average score: {average_score}")
 # Part 1 — Global variables
 
 # Create two global variables:
-# total_students = 0total_scores = 0
+total_students = 0
+total_scores = 0
 
 # Part 2 — Function definition
 
@@ -1432,64 +1451,64 @@ print(f"Average score: {average_score}")
 # David	210	70.0	A
 # Sarah	135	45.0	D
 
-# total_students = 0
-# total_scores = 0
+total_students = 0
+total_scores = 0
 
 
-# def student_management(student_name, *scores, country="Nigeria", **add_info):
-#     global total_students
-#     total_students += 1
-#     student_score = sum(scores)
-#     student_avg_score = student_score / len(scores)
-#     grade = None
-#     global total_scores
-#     total_scores += student_score
-#     if student_avg_score >= 70:
-#         grade = "A"
-#     elif student_avg_score >= 60:
-#         grade = "B"
-#     elif student_avg_score >= 50:
-#         grade = "C"
-#     elif student_avg_score >= 45:
-#         grade = "D"
-#     else:
-#         grade = "F"
-#     print(f"Student Name: {student_name}")
-#     print(f"Country: {country}")
-#     for key, value in add_info.items():
-#         print(f"{key.capitalize()}: {value}")
+def student_management(student_name, *scores, country="Nigeria", **add_info):
+    global total_students
+    total_students += 1
+    student_score = sum(scores)
+    student_avg_score = student_score / len(scores)
+    grade = None
+    global total_scores
+    total_scores += student_score
+    if student_avg_score >= 70:
+        grade = "A"
+    elif student_avg_score >= 60:
+        grade = "B"
+    elif student_avg_score >= 50:
+        grade = "C"
+    elif student_avg_score >= 45:
+        grade = "D"
+    else:
+        grade = "F"
+    print(f"Student Name: {student_name}")
+    print(f"Country: {country}")
+    for key, value in add_info.items():
+        print(f"{key.capitalize()}: {value}")
 
-#     print(f"Student Score: {student_score}")
-#     print(f"Student Average Score: {student_avg_score}")
-#     print(f"Grade: {grade}")
-#     print()
-#     return student_avg_score
+    print(f"Student Score: {student_score}")
+    print(f"Student Average Score: {student_avg_score}")
+    print(f"Grade: {grade}")
+    print()
+    return student_avg_score
 
-#     return student_avg_score
-
-
-# result_1 = student_management(
-#     "Excellence", 80, 90, 100,
-#     age=40, university="Wellspring University"
-# )
-
-# result_2 = student_management(
-#     "David", 60, 70, 80,
-#     country="Ghana", age=90, university="UNIBEN"
-# )
-
-# result_3 = student_management(
-#     "Sarah", 40, 50, 45,
-#     country="Italy", age=50, university="UNIBEN"
-# )
+    return student_avg_score
 
 
-# print(f"Returned Average 1: {result_1}")
-# print(f"Returned Average 2: {result_2}")
-# print(f"Returned Average 3: {result_3}")
+result_1 = student_management(
+    "Excellence", 80, 90, 100,
+    age=40, university="Wellspring University"
+)
 
-# print(f"Total Score: {total_scores}")
-# print(f"Total Students: {total_students}")
+result_2 = student_management(
+    "David", 60, 70, 80,
+    country="Ghana", age=90, university="UNIBEN"
+)
+
+result_3 = student_management(
+    "Sarah", 40, 50, 45,
+    country="Italy", age=50, university="UNIBEN"
+)
+
+
+print(f"Returned Average 1: {result_1}")
+print(f"Returned Average 2: {result_2}")
+print(f"Returned Average 3: {result_3}")
+
+print(f"Total Score: {total_scores}")
+print(f"Total Students: {total_students}")
 
 # ======== LESSON 8: Breaking a program into multiple functions ========
 # GOAL: Give each function one clear job. One function can calculate a total,
@@ -1525,7 +1544,7 @@ print(f"Average score: {average_score}")
 
 # Test your functions
 # Use these scores:
-# scores = [80, 90, 100]
+scores = [80, 90, 100]
 
 
 # Your program should:
@@ -1539,39 +1558,39 @@ print(f"Average score: {average_score}")
 # Grade: A
 
 
-# scores = [80, 90, 100]
+scores = [80, 90, 100]
 
-# def calculate_total(scores):
-#     total = sum(scores)
-#     return total
-
-
-# def calculate_avg(total, number_of_scores):
-#     avg = total / number_of_scores
-#     return avg
+def calculate_total(scores):
+    total = sum(scores)
+    return total
 
 
-# def determine_grade(avg):
-#     if avg >= 70:
-#         grade = "A"
-#     elif avg >= 60:
-#         grade = "B"
-#     elif avg >= 50:
-#         grade = "C"
-#     elif avg >= 45:
-#         grade = "D"
-#     else:
-#         grade = "F"
+def calculate_avg(total, number_of_scores):
+    avg = total / number_of_scores
+    return avg
 
-#     return grade
 
-# total = calculate_total(scores)
-# avg = calculate_avg(total, len(scores))
-# grade = determine_grade(avg)
+def determine_grade(avg):
+    if avg >= 70:
+        grade = "A"
+    elif avg >= 60:
+        grade = "B"
+    elif avg >= 50:
+        grade = "C"
+    elif avg >= 45:
+        grade = "D"
+    else:
+        grade = "F"
 
-# print(f"Total Score: {total}")
-# print(f"Average Score: {avg}")
-# print(f"Grade: {grade}")
+    return grade
+
+total = calculate_total(scores)
+avg = calculate_avg(total, len(scores))
+grade = determine_grade(avg)
+
+print(f"Total Score: {total}")
+print(f"Average Score: {avg}")
+print(f"Grade: {grade}")
 
 # Challenge 34: — Multiple Functions Working Together
 
@@ -1581,7 +1600,9 @@ print(f"Average score: {average_score}")
 # 3. calculate_net_salary(salary, bonus, tax) — calculates and returns the final salary.
 
 # Use these values:
-# salary = 400000bonus_percentage = 15tax_percentage = 10
+salary = 400000
+bonus_percentage = 15
+tax_percentage = 10
 
 
 # Your program should display:
@@ -1590,35 +1611,35 @@ print(f"Average score: {average_score}")
 # Tax: ₦46000.0
 # Net Salary: ₦414000.0
 
-# salary = 400000
-# bonus_percentage = 15
-# tax_percentage = 10
+salary = 400000
+bonus_percentage = 15
+tax_percentage = 10
 
 
-# def calculate_bonus(salary, bonus_percent):
-#     bonus = salary * (bonus_percent / 100)
-#     return bonus
+def calculate_bonus(salary, bonus_percent):
+    bonus = salary * (bonus_percent / 100)
+    return bonus
 
 
-# def calculate_tax(amount, tax_percent):
-#     tax = amount * (tax_percent / 100)
-#     return tax
+def calculate_tax(amount, tax_percent):
+    tax = amount * (tax_percent / 100)
+    return tax
 
 
-# def calculate_net_salary(salary, bonus, tax):
-#     net_salary = salary + bonus - tax
-#     return net_salary
+def calculate_net_salary(salary, bonus, tax):
+    net_salary = salary + bonus - tax
+    return net_salary
 
 
-# bonus = calculate_bonus(salary, bonus_percentage)
-# taxable_amount = salary + bonus
-# tax = calculate_tax(taxable_amount, tax_percentage)
-# net_salary = calculate_net_salary(salary, bonus, tax)
+bonus = calculate_bonus(salary, bonus_percentage)
+taxable_amount = salary + bonus
+tax = calculate_tax(taxable_amount, tax_percentage)
+net_salary = calculate_net_salary(salary, bonus, tax)
 
-# print(f"Basic Salary: {salary}")
-# print(f"Bonus: {bonus}")
-# print(f"Tax: {tax}")
-# print(f"Net Salary: {net_salary}")
+print(f"Basic Salary: {salary}")
+print(f"Bonus: {bonus}")
+print(f"Tax: {tax}")
+print(f"Net Salary: {net_salary}")
 
 
 # Challenge 35: Create these four functions:
@@ -1627,7 +1648,10 @@ print(f"Average score: {average_score}")
 # 3. calculate_tax(gross_salary, tax_percentage)
 # 4. calculate_net_salary(gross_salary, tax)
 # Use these values:
-# basic_salary = 400000housing_allowance = 40000transport_allowance = 20000tax_percentage = 5
+basic_salary = 400000
+housing_allowance = 40000
+transport_allowance = 20000
+tax_percentage = 5
 
 # Your expected output:
 # Basic Salary: ₦400000
@@ -1636,40 +1660,40 @@ print(f"Average score: {average_score}")
 # Tax: ₦23000.0
 # Net Salary: ₦437000.0
 
-# basic_salary = 400000
-# housing_allowance = 40000
-# transport_allowance = 20000
-# tax_percentage = 5
+basic_salary = 400000
+housing_allowance = 40000
+transport_allowance = 20000
+tax_percentage = 5
 
-# def calculate_allowance(housing, transportation):
-#     total_allowance = housing + transportation
-#     return total_allowance
+def calculate_allowance(housing, transportation):
+    total_allowance = housing + transportation
+    return total_allowance
 
-# def calculate_gross_salary(basic_salary, allowances):
-#     gross_salary = basic_salary + allowances
-#     return gross_salary
+def calculate_gross_salary(basic_salary, allowances):
+    gross_salary = basic_salary + allowances
+    return gross_salary
 
-# def calculate_tax(gross_salary, tax_percentage):
-#     tax = gross_salary * (tax_percentage / 100)
-#     return tax
+def calculate_tax(gross_salary, tax_percentage):
+    tax = gross_salary * (tax_percentage / 100)
+    return tax
 
-# def calculate_net_salary(gross_salary ,tax):
-#     net_salary = gross_salary - tax
-#     return net_salary
+def calculate_net_salary(gross_salary ,tax):
+    net_salary = gross_salary - tax
+    return net_salary
 
 
-# allowance = calculate_allowance(housing_allowance, transport_allowance)
-# gross_salary = calculate_gross_salary(basic_salary, allowance)
-# tax = calculate_tax(gross_salary, tax_percentage)
-# net_salary = calculate_net_salary(gross_salary, tax)
+allowance = calculate_allowance(housing_allowance, transport_allowance)
+gross_salary = calculate_gross_salary(basic_salary, allowance)
+tax = calculate_tax(gross_salary, tax_percentage)
+net_salary = calculate_net_salary(gross_salary, tax)
 
-# print(f'''
-# Basic Salary: {basic_salary}
-# Total Allowances: {allowance}
-# Gross Salary: {gross_salary}
-# Tax: {tax}
-# Net Salary: {net_salary}
-# ''')
+print(f'''
+Basic Salary: {basic_salary}
+Total Allowances: {allowance}
+Gross Salary: {gross_salary}
+Tax: {tax}
+Net Salary: {net_salary}
+''')
 
 
 # ======== Calling functions inside other functions ==========
@@ -1689,20 +1713,21 @@ print(f"Average score: {average_score}")
 # - Return the average.
 # Expected behaviour
 # When you call:
-# result = calculate_average(80, 100)print(result)
+result = calculate_average(80, 100)
+print(result)
 
 # Output:
 # 90.0
 
-# def calculate_total(s, t):
-#   return s + t
+def calculate_total(s, t):
+  return s + t
 
-# def calculate_average(u, v):
-#   total =  calculate_total(u, v)
-#   avg = total / 2
-#   return avg
+def calculate_average(u, v):
+  total =  calculate_total(u, v)
+  avg = total / 2
+  return avg
 
-# print(calculate_average(80, 100))
+print(calculate_average(80, 100))
 
 
 #  Challenge 37 - — Employee Salary Calculator
@@ -1723,9 +1748,9 @@ print(f"Average score: {average_score}")
 # - Return the net salary.
 
 # Test values
-# salary = 500000
-# bonus_percentage = 10
-# tax_percentage = 5
+salary = 500000
+bonus_percentage = 10
+tax_percentage = 5
 
 # Calculations
 # Calculation	Result
@@ -1737,28 +1762,28 @@ print(f"Average score: {average_score}")
 # Expected output:
 # 522500.0
 
-# salary = 500000
-# bonus_percentage = 10
-# tax_percentage = 5
+salary = 500000
+bonus_percentage = 10
+tax_percentage = 5
 
 
-# def calculate_bonus(salary, bonus_percent):
-#     return salary * (bonus_percent / 100)
+def calculate_bonus(salary, bonus_percent):
+    return salary * (bonus_percent / 100)
 
 
-# def calculate_gross_salary(salary, bonus_percentage):
-#     bonus = calculate_bonus(salary, bonus_percentage)
-#     gross_salary = bonus + salary
-#     return gross_salary
+def calculate_gross_salary(salary, bonus_percentage):
+    bonus = calculate_bonus(salary, bonus_percentage)
+    gross_salary = bonus + salary
+    return gross_salary
 
 
-# def calculate_net_salary(salary, bonus_percentage, tax_percent):
-#     gross_salary = calculate_gross_salary(salary, bonus_percentage)
-#     tax = gross_salary * tax_percent / 100
-#     net = gross_salary - tax
-#     return net
+def calculate_net_salary(salary, bonus_percentage, tax_percent):
+    gross_salary = calculate_gross_salary(salary, bonus_percentage)
+    tax = gross_salary * tax_percent / 100
+    net = gross_salary - tax
+    return net
 
-# print(calculate_net_salary(salary, bonus_percentage, tax_percentage))
+print(calculate_net_salary(salary, bonus_percentage, tax_percentage))
 
 
 #  Challenge 38 — Student Performance Management System
@@ -1787,7 +1812,10 @@ print(f"Average score: {average_score}")
 # - Call determine_grade() using the returned average.
 # - Display the student's name, total score, average score, and grade.
 # Test data
-# student_name = "Excellence"score1 = 85score2 = 90score3 = 95
+student_name = "Excellence"
+score1 = 85
+score2 = 90
+score3 = 95
 
 # Expected output
 # Student Name: Excellence
@@ -1796,95 +1824,95 @@ print(f"Average score: {average_score}")
 # Grade: A
 
 
-# student_name = "Excellence"
-# score_1 = 85
-# score_2 = 90
-# score_3 = 95
+student_name = "Excellence"
+score_1 = 85
+score_2 = 90
+score_3 = 95
 
 
-# def calculate_total(score1, score2, score3):
-#     return score1 + score2 + score3
+def calculate_total(score1, score2, score3):
+    return score1 + score2 + score3
 
 
-# def calculate_average(score1, score2, score3):
-#     total = calculate_total(score1, score2, score3)
-#     return total / 3
+def calculate_average(score1, score2, score3):
+    total = calculate_total(score1, score2, score3)
+    return total / 3
 
 
-# def determine_grade(average):
-#     if average >= 70:
-#         return "A"
-#     elif average >= 60:
-#         return "B"
-#     elif average >= 50:
-#         return "C"
-#     elif average >= 45:
-#         return "D"
-#     else:
-#         return "F"
+def determine_grade(average):
+    if average >= 70:
+        return "A"
+    elif average >= 60:
+        return "B"
+    elif average >= 50:
+        return "C"
+    elif average >= 45:
+        return "D"
+    else:
+        return "F"
 
 
-# def display_result(name, score1, score2, score3):
-#     total = calculate_total(score1, score2, score3)
-#     avg = calculate_average(score1, score2, score3)
-#     grade = determine_grade(avg)
-#     message = f"""
-# Student Name: {name}
-# Total Score: {total}
-# Average Score: {avg}
-# Grade: {grade}
-# """
-#     print(message)
+def display_result(name, score1, score2, score3):
+    total = calculate_total(score1, score2, score3)
+    avg = calculate_average(score1, score2, score3)
+    grade = determine_grade(avg)
+    message = f"""
+Student Name: {name}
+Total Score: {total}
+Average Score: {avg}
+Grade: {grade}
+"""
+    print(message)
 
 
-# display_result(student_name, score_1, score_2, score_3)
+display_result(student_name, score_1, score_2, score_3)
 
 
 # or using *args
 
 
-# student_name = "Excellence"
-# score_1 = 85
-# score_2 = 90
-# score_3 = 95
+student_name = "Excellence"
+score_1 = 85
+score_2 = 90
+score_3 = 95
 
 
-# def calculate_total(*scores):
-#     return sum(scores)
+def calculate_total(*scores):
+    return sum(scores)
 
 
-# def calculate_average(*scores):
-#     total = calculate_total(*scores)
-#     return total / len(scores)
+def calculate_average(*scores):
+    total = calculate_total(*scores)
+    return total / len(scores)
 
 
-# def determine_grade(average):
-#     if average >= 70:
-#         return "A"
-#     elif average >= 60:
-#         return "B"
-#     elif average >= 50:
-#         return "C"
-#     elif average >= 45:
-#         return "D"
-#     else:
-#         return "F"
+def determine_grade(average):
+    if average >= 70:
+        return "A"
+    elif average >= 60:
+        return "B"
+    elif average >= 50:
+        return "C"
+    elif average >= 45:
+        return "D"
+    else:
+        return "F"
 
 
-# def display_result(name, *scores):
-#     total = calculate_total(*scores)
-#     avg = calculate_average(*scores)
-#     grade = determine_grade(avg)
-#     message = f"""
-# Student Name: {name}
-# Total Score: {total}
-# Average Score: {avg}
-# Grade: {grade}
-# """
-#     print(message)
+def display_result(name, *scores):
+    total = calculate_total(*scores)
+    avg = calculate_average(*scores)
+    grade = determine_grade(avg)
+    message = f"""
+Student Name: {name}
+Total Score: {total}
+Average Score: {avg}
+Grade: {grade}
+"""
+    print(message)
 
 
-# display_result(student_name, score_1, score_2, score_3)
+display_result(student_name, score_1, score_2, score_3)
 
 
 #  Challenge 39 - — Student Score Calculator
@@ -1914,7 +1942,10 @@ print(f"Average score: {average_score}")
 # - Pass the returned average into determine_grade().
 # - Display all the results.
 # Test data
-# student_name = "Excellence"score1 = 85score2 = 90score3 = 95
+student_name = "Excellence"
+score1 = 85
+score2 = 90
+score3 = 95
 
 
 # Expected output
@@ -1924,47 +1955,47 @@ print(f"Average score: {average_score}")
 # Grade: A
 
 
-# student_name = "Excellence"
+student_name = "Excellence"
 
-# score1 = 85
-# score2 = 90
-# score3 = 95
-
-
-# def calculate_score(*scores):
-#     return sum(scores)
+score1 = 85
+score2 = 90
+score3 = 95
 
 
-# def calculate_average(total, number_of_scores):
-#     return total / number_of_scores
+def calculate_score(*scores):
+    return sum(scores)
 
 
-# def determine_grade(average):
-#     if average >= 70:
-#         return "A"
-#     elif average >= 60:
-#         return "B"
-#     elif average >= 50:
-#         return "C"
-#     elif average >= 45:
-#         return "D"
-#     else:
-#         return "F"
+def calculate_average(total, number_of_scores):
+    return total / number_of_scores
 
 
-# def display_result(student_name, number_of_scores, *scores):
-#     total = calculate_score(*scores)
-#     average = calculate_average(total, number_of_scores)
-#     grade = determine_grade(average)
-#     print(f"""
-# Student Name: {student_name}
-# Total Score: {total}
-# Average Score: {average}
-# Grade: {grade}
-# """)
+def determine_grade(average):
+    if average >= 70:
+        return "A"
+    elif average >= 60:
+        return "B"
+    elif average >= 50:
+        return "C"
+    elif average >= 45:
+        return "D"
+    else:
+        return "F"
 
 
-# display_result(student_name, 3, score1, score2, score3)
+def display_result(student_name, number_of_scores, *scores):
+    total = calculate_score(*scores)
+    average = calculate_average(total, number_of_scores)
+    grade = determine_grade(average)
+    print(f"""
+Student Name: {student_name}
+Total Score: {total}
+Average Score: {average}
+Grade: {grade}
+""")
+
+
+display_result(student_name, 3, score1, score2, score3)
 
 
 # ==============Combining Multiple Functions=======================
@@ -2002,7 +2033,8 @@ print(f"Average score: {average_score}")
 # 5. Display the student's name, total, average, grade, and status.
 # Test data
 # Use these values:
-# student_name = "Excellence"student_scores = [85, 90, 75, 80, 70]
+student_name = "Excellence"
+student_scores = [85, 90, 75, 80, 70]
 
 # Expected output
 # Student Name: Excellence
@@ -2011,52 +2043,52 @@ print(f"Average score: {average_score}")
 # Grade: A
 # Status: Passed
 
-# student_name = "Excellence"
-# student_scores = [85, 90, 75, 80, 70]
+student_name = "Excellence"
+student_scores = [85, 90, 75, 80, 70]
 
 
-# def calculate_scores_total(scores):
-#     return sum(scores)
+def calculate_scores_total(scores):
+    return sum(scores)
 
 
-# def calculate_average(total, number_of_scores):
-#     return total / number_of_scores
+def calculate_average(total, number_of_scores):
+    return total / number_of_scores
 
 
-# def determine_grade(average):
-#     if average >= 70:
-#         return "A"
-#     elif average >= 60:
-#         return "B"
-#     elif average >= 50:
-#         return "C"
-#     elif average >= 45:
-#         return "D"
-#     else:
-#         return "F"
+def determine_grade(average):
+    if average >= 70:
+        return "A"
+    elif average >= 60:
+        return "B"
+    elif average >= 50:
+        return "C"
+    elif average >= 45:
+        return "D"
+    else:
+        return "F"
 
 
-# def grade_status(grade):
-#     if grade == "A" or grade == "B" or grade == "C":
-#         return "PASSED"
-#     else:
-#         return "FAILED"
+def grade_status(grade):
+    if grade == "A" or grade == "B" or grade == "C":
+        return "PASSED"
+    else:
+        return "FAILED"
 
-# def display_student_results(student_name, scores):
-#     total = calculate_scores_total(scores)
-#     average = calculate_average(total, len(scores))
-#     grade = determine_grade(average)
-#     status = grade_status(grade)
-#     return student_name, total, average, grade, status
+def display_student_results(student_name, scores):
+    total = calculate_scores_total(scores)
+    average = calculate_average(total, len(scores))
+    grade = determine_grade(average)
+    status = grade_status(grade)
+    return student_name, total, average, grade, status
 
 # name, total, average, grade, status = display_student_results(student_name, student_scores)
-# print(f"""
-# Student Name: {name}
-# Total Score: {total}
-# Average Score: {average}
-# Grade: {grade}
-# Status: {status}
-# """)
+print(f"""
+Student Name: {name}
+Total Score: {total}
+Average Score: {average}
+Grade: {grade}
+Status: {status}
+""")
 
 # #  Challenge 41 — Employee Payroll Management System
 
@@ -2087,7 +2119,11 @@ print(f"Average score: {average_score}")
 # - Calculate the employee's final net salary.
 # - Display all payroll information.
 # Test data
-# employee_name = "Excellence"basic_salary = 500000housing_allowance = 50000transport_allowance = 30000tax_percentage = 10
+employee_name = "Excellence"
+basic_salary = 500000
+housing_allowance = 50000
+transport_allowance = 30000
+tax_percentage = 10
 
 
 # Expected output
@@ -2101,66 +2137,66 @@ print(f"Average score: {average_score}")
 # Net Salary: ₦522000.0
 
 
-# employee_name = "Excellence"
-# basic_salary = 500000
-# housing_allowance = 50000
-# transport_allowance = 30000
-# tax_percentage = 10
+employee_name = "Excellence"
+basic_salary = 500000
+housing_allowance = 50000
+transport_allowance = 30000
+tax_percentage = 10
 
 
-# def calculate_allowance(housing, transport):
-#     return housing + transport
+def calculate_allowance(housing, transport):
+    return housing + transport
 
 
-# def gross_salary(basic_salary, allowance):
-#     return basic_salary + allowance
+def gross_salary(basic_salary, allowance):
+    return basic_salary + allowance
 
 
-# def calculate_tax(gross_salary, tax_percent):
-#     return gross_salary * (tax_percent / 100)
+def calculate_tax(gross_salary, tax_percent):
+    return gross_salary * (tax_percent / 100)
 
 
-# def calculate_net_salary(gross_salary, tax):
-#     return gross_salary - tax
+def calculate_net_salary(gross_salary, tax):
+    return gross_salary - tax
 
 
-# def process_employee(name, basic_salary, housing, transportation, tax_percentage):
-#     allowance = calculate_allowance(housing, transportation)
-#     gross = gross_salary(basic_salary, allowance)
-#     tax = calculate_tax(gross, tax_percentage)
-#     net_salary = calculate_net_salary(gross, tax)
-#     return (
-#         name,
-#         basic_salary,
-#         housing,
-#         transportation,
-#         allowance,
-#         gross,
-#         tax,
-#         net_salary,
-#     )
+def process_employee(name, basic_salary, housing, transportation, tax_percentage):
+    allowance = calculate_allowance(housing, transportation)
+    gross = gross_salary(basic_salary, allowance)
+    tax = calculate_tax(gross, tax_percentage)
+    net_salary = calculate_net_salary(gross, tax)
+    return (
+        name,
+        basic_salary,
+        housing,
+        transportation,
+        allowance,
+        gross,
+        tax,
+        net_salary,
+    )
 
 
 # name, basic_salary, housing, transportation, allowance, gross, tax, net_salary = (
-#     process_employee(
-#         employee_name,
-#         basic_salary,
-#         housing_allowance,
-#         transport_allowance,
-#         tax_percentage,
-#     )
+    process_employee(
+        employee_name,
+        basic_salary,
+        housing_allowance,
+        transport_allowance,
+        tax_percentage,
+    )
 # )
 
-# print(f"""
-# Employee Name: {name}
-# Basic Salary: ₦{basic_salary}
-# Housing Allowance: ₦{housing}
-# Transport Allowance: ₦{transportation}
-# Total Allowances: ₦{allowance}
-# Gross Salary: ₦{gross}
-# Tax: ₦{tax}
-# Net Salary: ₦{net_salary}
-# """)
+print(f"""
+Employee Name: {name}
+Basic Salary: ₦{basic_salary}
+Housing Allowance: ₦{housing}
+Transport Allowance: ₦{transportation}
+Total Allowances: ₦{allowance}
+Gross Salary: ₦{gross}
+Tax: ₦{tax}
+Net Salary: ₦{net_salary}
+""")
 
 
 # Challenge 42 — Product Order and Inventory Management System
@@ -2207,7 +2243,11 @@ print(f"Average score: {average_score}")
 # - Update the inventory.
 # - Display the complete order summary.
 # Test data
-# product_name = "Laptop"price = 450000quantity = 2stock = 10discount_percentage = 10
+product_name = "Laptop"
+price = 450000
+quantity = 2
+stock = 10
+discount_percentage = 10
 
 
 # Expected output
@@ -2221,53 +2261,53 @@ print(f"Average score: {average_score}")
 # Remaining Stock: 8
 # Order Status: Successful
 
-# product_name = "Laptop"
-# price = 450000
-# quantity = 2
-# stock = 10
-# discount_percentage = 10
+product_name = "Laptop"
+price = 450000
+quantity = 2
+stock = 10
+discount_percentage = 10
 
-# def calculate_subtotal(price, quantity):
-#     return price * quantity
+def calculate_subtotal(price, quantity):
+    return price * quantity
 
-# def calculate_discount(subtotal, discount_percentage):
-#     return subtotal * discount_percentage / 100
+def calculate_discount(subtotal, discount_percentage):
+    return subtotal * discount_percentage / 100
 
-# def calculate_delivery_fee(subtotal):
-#     if subtotal < 50000:
-#         return 3000
-#     return 0
+def calculate_delivery_fee(subtotal):
+    if subtotal < 50000:
+        return 3000
+    return 0
 
-# def calculate_final_payment(subtotal, discount, delivery_fee):
-#     return subtotal - discount + delivery_fee
+def calculate_final_payment(subtotal, discount, delivery_fee):
+    return subtotal - discount + delivery_fee
 
-# def update_inventory(stock, quantity):
-#     return stock - quantity
+def update_inventory(stock, quantity):
+    return stock - quantity
 
-# def process_order(product_name, price, quantity, stock, discount_percentage):
-#     if quantity > stock:
-#         print("Insufficient stock")
+def process_order(product_name, price, quantity, stock, discount_percentage):
+    if quantity > stock:
+        print("Insufficient stock")
 #         return
-#     subtotal = calculate_subtotal(price, quantity)
-#     discount = calculate_discount(subtotal, discount_percentage)
-#     delivery_fee = calculate_delivery_fee(subtotal)
-#     final_payment = calculate_final_payment(subtotal, discount, delivery_fee)
-#     remaining_stock = update_inventory(stock, quantity)
-#     return (product_name, quantity, stock, subtotal, discount, delivery_fee, final_payment, remaining_stock, "Order Status: Successful")
+    subtotal = calculate_subtotal(price, quantity)
+    discount = calculate_discount(subtotal, discount_percentage)
+    delivery_fee = calculate_delivery_fee(subtotal)
+    final_payment = calculate_final_payment(subtotal, discount, delivery_fee)
+    remaining_stock = update_inventory(stock, quantity)
+    return (product_name, quantity, stock, subtotal, discount, delivery_fee, final_payment, remaining_stock, "Order Status: Successful")
 
 # name, quantity, stock, subtotal, discount, delivery_fee, final_payment, remaining_stock, message = process_order(product_name, price, quantity, stock, discount_percentage)
 
-# print(f"""
-# Product: {name}
-# Quantity Ordered: {quantity}
-# Original Stock: {stock}
-# Subtotal: ₦{subtotal}
-# Discount: ₦{discount}
-# Delivery Fee: ₦{delivery_fee}
-# Final Payment: ₦{final_payment}
-# Remaining Stock: {remaining_stock}
-# {message}
-# """)
+print(f"""
+Product: {name}
+Quantity Ordered: {quantity}
+Original Stock: {stock}
+Subtotal: ₦{subtotal}
+Discount: ₦{discount}
+Delivery Fee: ₦{delivery_fee}
+Final Payment: ₦{final_payment}
+Remaining Stock: {remaining_stock}
+{message}
+""")
 
 
 # Challenge 43: — Practical Function Challenges
@@ -2287,7 +2327,8 @@ print(f"Average score: {average_score}")
 # 5. process_student(name, scores) — calls the other functions, collects their returned values, and returns the student's complete result.
 # 6. display_result(result) — receives the returned result and displays it.
 # Test data
-# student_name = "Excellence"scores = [85, 90, 75, 80, 70]
+student_name = "Excellence"
+scores = [85, 90, 75, 80, 70]
 
 # Expected output
 # Student Name: Excellence
@@ -2296,125 +2337,125 @@ print(f"Average score: {average_score}")
 # Grade: A
 # Status: Passed
 
-# student_name = "Excellence"
-# scores = [85, 90, 75, 80, 70]
+student_name = "Excellence"
+scores = [85, 90, 75, 80, 70]
 
 
-# def calculate_total(scores):
-#   return sum(scores)
+def calculate_total(scores):
+  return sum(scores)
 
 
-# def calculate_average(total, number_of_scores):
-#     return total / number_of_scores
+def calculate_average(total, number_of_scores):
+    return total / number_of_scores
 
 
-# def determine_grade(average):
-#     if average >= 70:
-#         return "A"
-#     elif average >= 60:
-#         return "B"
-#     elif average >= 50:
-#         return "C"
-#     elif average >= 45:
-#         return "D"
-#     else:
-#         return "F"
+def determine_grade(average):
+    if average >= 70:
+        return "A"
+    elif average >= 60:
+        return "B"
+    elif average >= 50:
+        return "C"
+    elif average >= 45:
+        return "D"
+    else:
+        return "F"
 
 
-# def determine_grade_status(grade):
-#     if grade in ("A", "B", "C"):
-#         return "PASSED"
-#     return "FAILED"
+def determine_grade_status(grade):
+    if grade in ("A", "B", "C"):
+        return "PASSED"
+    return "FAILED"
 
 
-# def process_student_data(name, scores):
-#     total = calculate_total(scores)
-#     average = calculate_average(total, len(scores))
-#     grade = determine_grade(average)
-#     status = determine_grade_status(grade)
-#     return {
-#         "name": name,
-#         "total": total,
-#         "average": average,
-#         "grade": grade,
-#         "status": status,
-#     }
+def process_student_data(name, scores):
+    total = calculate_total(scores)
+    average = calculate_average(total, len(scores))
+    grade = determine_grade(average)
+    status = determine_grade_status(grade)
+    return {
+        "name": name,
+        "total": total,
+        "average": average,
+        "grade": grade,
+        "status": status,
+    }
 
 
-# def display_student_data(result):
-#     message = f"""
-# Student Name: {result['name']}
-# Total Score: {result['total']}
-# Average Score: {result['average']}
-# Grade: {result['grade']}
-# Status: {result['status']}
-# """
-#     print(message)
+def display_student_data(result):
+    message = f"""
+Student Name: {result['name']}
+Total Score: {result['total']}
+Average Score: {result['average']}
+Grade: {result['grade']}
+Status: {result['status']}
+"""
+    print(message)
 
-# result = process_student_data(student_name, scores)
-# display_student_data(result)
+result = process_student_data(student_name, scores)
+display_student_data(result)
 
 
 # or using for loops and returning a tuple
 
-# student_name = "Excellence"
-# scores = [85, 90, 75, 80, 70]
+student_name = "Excellence"
+scores = [85, 90, 75, 80, 70]
 
 
-# def calculate_total(scores):
+def calculate_total(scores):
 #     """ Using for loops."""
-#     total = 0
-#     for score in scores:
-#         total += score
-#     return total
+    total = 0
+    for score in scores:
+        total += score
+    return total
 
 
-# def calculate_average(total, number_of_scores):
-#     return total / number_of_scores
+def calculate_average(total, number_of_scores):
+    return total / number_of_scores
 
 
-# def determine_grade(average):
-#     if average >= 70:
-#         return "A"
-#     elif average >= 60:
-#         return "B"
-#     elif average >= 50:
-#         return "C"
-#     elif average >= 45:
-#         return "D"
-#     else:
-#         return "F"
+def determine_grade(average):
+    if average >= 70:
+        return "A"
+    elif average >= 60:
+        return "B"
+    elif average >= 50:
+        return "C"
+    elif average >= 45:
+        return "D"
+    else:
+        return "F"
 
 
-# def determine_grade_status(grade):
-#     if grade in ("A", "B", "C"):
-#         return "PASSED"
-#     return "FAILED"
+def determine_grade_status(grade):
+    if grade in ("A", "B", "C"):
+        return "PASSED"
+    return "FAILED"
 
 
-# def process_student_data(name, scores):
-#     total = calculate_total(scores)
-#     average = calculate_average(total, len(scores))
-#     grade = determine_grade(average)
-#     status = determine_grade_status(grade)
-#     return name, total, average, grade, status
+def process_student_data(name, scores):
+    total = calculate_total(scores)
+    average = calculate_average(total, len(scores))
+    grade = determine_grade(average)
+    status = determine_grade_status(grade)
+    return name, total, average, grade, status
 
 
-# def display_student_data(result):
+def display_student_data(result):
 #     name, total, average, grade, status = result
-#     print(f"""
-# =====================STUDENT RESULT================
-# Student Name: {name}
-# Total Score: {total}
-# Average Score: {average}
-# Grade: {grade}
-# Status: {status}
-# ===================================================
-# """)
+    print(f"""
+=====================STUDENT RESULT================
+Student Name: {name}
+Total Score: {total}
+Average Score: {average}
+Grade: {grade}
+Status: {status}
+===================================================
+""")
 
 
-# result = process_student_data(student_name, scores)
-# display_student_data(result)
+result = process_student_data(student_name, scores)
+display_student_data(result)
 
 
 # Challenge 44 — Challenge 2: Employee Payroll Management System
@@ -2445,7 +2486,11 @@ print(f"Average score: {average_score}")
 # - Displays the employee's payroll summary.
 # 2. Test data
 # Use these values:
-# employee_name = "Excellence"basic_salary = 500000housing_allowance = 50000transport_allowance = 30000tax_percentage = 10
+employee_name = "Excellence"
+basic_salary = 500000
+housing_allowance = 50000
+transport_allowance = 30000
+tax_percentage = 10
 
 
 # 3. Expected output
@@ -2459,69 +2504,69 @@ print(f"Average score: {average_score}")
 # Net Salary: ₦522000
 
 
-# employee_name = "Excellence"
-# basic_salary = 500000
-# housing_allowance = 50000
-# transport_allowance = 30000
-# tax_percentage = 10
+employee_name = "Excellence"
+basic_salary = 500000
+housing_allowance = 50000
+transport_allowance = 30000
+tax_percentage = 10
 
 
-# def calculate_allowance(housing, transportation):
-#     return housing + transportation
+def calculate_allowance(housing, transportation):
+    return housing + transportation
 
 
-# def calculate_gross_salary(basic_salary, allowance):
-#     return basic_salary + allowance
+def calculate_gross_salary(basic_salary, allowance):
+    return basic_salary + allowance
 
 
-# def calculate_tax(gross, tax_percent):
-#     return gross * (tax_percent / 100)
+def calculate_tax(gross, tax_percent):
+    return gross * (tax_percent / 100)
 
 
-# def calculate_net_salary(gross, tax):
-#     return gross - tax
+def calculate_net_salary(gross, tax):
+    return gross - tax
 
 
-# def process_employee_data(name, basic_salary, housing, transportation, tax_percentage):
-#     allowance = calculate_allowance(housing, transportation)
-#     gross = calculate_gross_salary(basic_salary, allowance)
-#     tax = calculate_tax(gross, tax_percentage)
-#     net_salary = calculate_net_salary(gross, tax)
+def process_employee_data(name, basic_salary, housing, transportation, tax_percentage):
+    allowance = calculate_allowance(housing, transportation)
+    gross = calculate_gross_salary(basic_salary, allowance)
+    tax = calculate_tax(gross, tax_percentage)
+    net_salary = calculate_net_salary(gross, tax)
 #     """ "==========Using Tuple method==========="""
-#     return (
-#         name,
-#         basic_salary,
-#         housing,
-#         transportation,
-#         allowance,
-#         gross,
-#         tax,
-#         net_salary,
-#     )
+    return (
+        name,
+        basic_salary,
+        housing,
+        transportation,
+        allowance,
+        gross,
+        tax,
+        net_salary,
+    )
 
 
-# def display_data(result):
+def display_data(result):
 #     name, basic_salary, housing, transportation, allowance, gross, tax, net_salary = (
 #         result
 #     )
-#     print(f"""
-# =========EMPLOYEE PAYROLL====================
-# Employee Name: {name}
-# Basic Salary: ₦{basic_salary}
-# Housing Allowance: ₦{housing}
-# Transport Allowance: ₦{transportation}
-# Total Allowances: ₦{allowance}
-# Gross Salary: ₦{gross}
-# Tax Deduction: ₦{tax}
-# Net Salary: ₦{net_salary}
-# =====================================================
-# """)
+    print(f"""
+=========EMPLOYEE PAYROLL====================
+Employee Name: {name}
+Basic Salary: ₦{basic_salary}
+Housing Allowance: ₦{housing}
+Transport Allowance: ₦{transportation}
+Total Allowances: ₦{allowance}
+Gross Salary: ₦{gross}
+Tax Deduction: ₦{tax}
+Net Salary: ₦{net_salary}
+=====================================================
+""")
 
 
-# result = process_employee_data(
-#     employee_name, basic_salary, housing_allowance, transport_allowance, tax_percentage
-# )
-# display_data(result)
+result = process_employee_data(
+    employee_name, basic_salary, housing_allowance, transport_allowance, tax_percentage
+)
+display_data(result)
 
 
 # Challenge 45 — Challenge 3: Product Order Management System
@@ -2563,7 +2608,11 @@ print(f"Average score: {average_score}")
 # - Displays the complete order summary.
 # 3. Test data
 # Use these values:
-# product_name = "Laptop"price = 450000quantity = 2stock = 10discount_percentage = 10
+product_name = "Laptop"
+price = 450000
+quantity = 2
+stock = 10
+discount_percentage = 10
 
 
 # 4. Expected output
@@ -2583,94 +2632,95 @@ print(f"Average score: {average_score}")
 # Your program must also handle insufficient stock.
 
 # Try these values separately:
-# quantity = 15stock = 10
+quantity = 15
+stock = 10
 
 # Expected result:
 # Insufficient stock
 
 
-# product_name = "Laptop"
-# price = 450000
-# quantity = 2
-# stock = 10
-# discount_percentage = 10
+product_name = "Laptop"
+price = 450000
+quantity = 2
+stock = 10
+discount_percentage = 10
 
 
-# def calculate_subtotal(price, quantity):
-#     return price * quantity
+def calculate_subtotal(price, quantity):
+    return price * quantity
 
 
-# def calculate_discount(subtotal, discount_percentage):
-#     return subtotal * (discount_percentage / 100)
+def calculate_discount(subtotal, discount_percentage):
+    return subtotal * (discount_percentage / 100)
 
 
-# def calculate_delivery_fee(subtotal):
-#     if subtotal < 50000:
-#         return 3000
-#     return 0
+def calculate_delivery_fee(subtotal):
+    if subtotal < 50000:
+        return 3000
+    return 0
 
 
-# def calculate_final_payment(subtotal, discount, delivery_fee):
-#     return subtotal - discount + delivery_fee
+def calculate_final_payment(subtotal, discount, delivery_fee):
+    return subtotal - discount + delivery_fee
 
 
-# def update_inventory(stock, quantity):
-#     return stock - quantity
+def update_inventory(stock, quantity):
+    return stock - quantity
 
 
-# def processing_order(name, price, quantity, stock, discount_percentage):
-#     if quantity > stock:
-#         return {
+def processing_order(name, price, quantity, stock, discount_percentage):
+    if quantity > stock:
+        return {
 
-#             "status": "FAILED",
-#             "payment_message": "Insufficient Stock",
-#         }
+            "status": "FAILED",
+            "payment_message": "Insufficient Stock",
+        }
 
-#     subtotal = calculate_subtotal(price, quantity)
-#     discount = calculate_discount(subtotal, discount_percentage)
-#     delivery_fee = calculate_delivery_fee(subtotal)
-#     updated_inventory = update_inventory(stock, quantity)
-#     final_payment = calculate_final_payment(subtotal, discount, delivery_fee)
+    subtotal = calculate_subtotal(price, quantity)
+    discount = calculate_discount(subtotal, discount_percentage)
+    delivery_fee = calculate_delivery_fee(subtotal)
+    updated_inventory = update_inventory(stock, quantity)
+    final_payment = calculate_final_payment(subtotal, discount, delivery_fee)
 
-#     return {
-#         "prod_name": name,
-#         "price": price,
-#         "quantity": quantity,
-#         "stock": stock,
-#         "subtotal": subtotal,
-#         "discount": discount,
-#         "delivery_fee": delivery_fee,
-#         "final_payment": final_payment,
-#         "updated_inventory": updated_inventory,
-#         "payment_message": "Successful",
-#         "status":"Done"
-#     }
-
-
-# def display_data(result):
-#     if result["status"] == "FAILED":
-#         return f"""
-# Order: {result["status"]}
-# Message: {result["payment_message"]}
-# """
-#     message = f"""
-# Product: {result["prod_name"]}
-# Price Per Unit: ₦{result["price"]}
-# Quantity Ordered: {result["quantity"]}
-# Original Stock: {result["stock"]}
-# Subtotal: ₦{result["subtotal"]}
-# Discount: ₦{result["discount"]}
-# Delivery Fee: ₦{result["delivery_fee"]}
-# Final Payment: ₦{result["final_payment"]}
-# Remaining Stock: {result["updated_inventory"]}
-# Order Status: {result["payment_message"]}
-# Transaction: {result["status"]}
-# """
-#     return message
+    return {
+        "prod_name": name,
+        "price": price,
+        "quantity": quantity,
+        "stock": stock,
+        "subtotal": subtotal,
+        "discount": discount,
+        "delivery_fee": delivery_fee,
+        "final_payment": final_payment,
+        "updated_inventory": updated_inventory,
+        "payment_message": "Successful",
+        "status":"Done"
+    }
 
 
-# result = processing_order(product_name, price, quantity, stock, discount_percentage)
-# print(display_data(result))
+def display_data(result):
+    if result["status"] == "FAILED":
+        return f"""
+Order: {result["status"]}
+Message: {result["payment_message"]}
+"""
+    message = f"""
+Product: {result["prod_name"]}
+Price Per Unit: ₦{result["price"]}
+Quantity Ordered: {result["quantity"]}
+Original Stock: {result["stock"]}
+Subtotal: ₦{result["subtotal"]}
+Discount: ₦{result["discount"]}
+Delivery Fee: ₦{result["delivery_fee"]}
+Final Payment: ₦{result["final_payment"]}
+Remaining Stock: {result["updated_inventory"]}
+Order Status: {result["payment_message"]}
+Transaction: {result["status"]}
+"""
+    return message
+
+
+result = processing_order(product_name, price, quantity, stock, discount_percentage)
+print(display_data(result))
 
 
 # Challenge 46 — Advanced Integrated Management System
@@ -2753,7 +2803,9 @@ print(f"Average score: {average_score}")
 # - Handles rejected processing appropriately.
 # 4. Test data
 # Use these values:
-# employee_name = "Excellence"basic_salary = 500000performance_scores = [90, 85, 95, 80, 90]
+employee_name = "Excellence"
+basic_salary = 500000
+performance_scores = [90, 85, 95, 80, 90]
 
 
 # 5. Expected output
@@ -2775,13 +2827,15 @@ print(f"Average score: {average_score}")
 # Your program should also handle these situations:
 
 # Test A — Empty performance scores
-# performance_scores = []
+performance_scores = []
 
 
 # Expected: Reject processing with an appropriate message.
 
 # Test B — Failing performance
-# employee_name = "David"basic_salary = 300000performance_scores = [40, 50, 45, 55, 50]
+employee_name = "David"
+basic_salary = 300000
+performance_scores = [40, 50, 45, 55, 50]
 
 
 # Expected calculations:
@@ -2791,110 +2845,110 @@ print(f"Average score: {average_score}")
 # - Final salary: ₦300,000
 # - Performance status: FAILED
 
-# employee_name = "Excellence"
-# basic_salary = 500000
-# performance_scores = [60, 70, 80, 90]
+employee_name = "Excellence"
+basic_salary = 500000
+performance_scores = [60, 70, 80, 90]
 
 
-# def calculate_total(scores):
+def calculate_total(scores):
 #     """using the in-built sun()"""
-#     return sum(scores)
+    return sum(scores)
 
-#     """or using for loops"""
-#     """total = 0
-#     for score in scores:
-#         total+=score
-#     return total"""
+#     # Another way to calculate a total is to loop over each score:
+#     # total = 0
+#     # for score in scores:
+#     #     total += score
+#     # return total
 
-# def calculate_average(total, number_of_scores):
-#     return total / number_of_scores
-
-
-# def determine_grade(average):
-#     if average >= 90:
-#         return "A"
-#     elif average >= 80:
-#         return "B"
-#     elif average >= 70:
-#         return "C"
-#     elif average >= 60:
-#         return "D"
-#     else:
-#         return "F"
+def calculate_average(total, number_of_scores):
+    return total / number_of_scores
 
 
-# def bonus_percentage(grade):
-#     if grade == "A":
-#         return 20
-#     elif grade == "B":
-#         return 15
-#     elif grade == "C":
-#         return 10
-#     elif grade == "D":
-#         return 5
-#     else:
-#         return 0
+def determine_grade(average):
+    if average >= 90:
+        return "A"
+    elif average >= 80:
+        return "B"
+    elif average >= 70:
+        return "C"
+    elif average >= 60:
+        return "D"
+    else:
+        return "F"
 
 
-# def calculate_bonus(basic_salary, bonus_percent):
-#     return basic_salary * (bonus_percent / 100)
+def bonus_percentage(grade):
+    if grade == "A":
+        return 20
+    elif grade == "B":
+        return 15
+    elif grade == "C":
+        return 10
+    elif grade == "D":
+        return 5
+    else:
+        return 0
 
 
-# def calculate_final_salary(basic_salary, bonus):
-#     return basic_salary + bonus
+def calculate_bonus(basic_salary, bonus_percent):
+    return basic_salary * (bonus_percent / 100)
 
 
-# def process_employee_data(name, basic_salary, scores):
-#     if len(scores) == 0:
-#         return {
-#             "employee_name": name,
-#             "message": "REJECTED: no performance scores provided",
-#         }
-
-#     total = calculate_total(scores)
-#     average = calculate_average(total, len(scores))
-#     grade = determine_grade(average)
-#     bonus_percent = bonus_percentage(grade)
-#     bonus = calculate_bonus(basic_salary, bonus_percent)
-#     final_salary = calculate_final_salary(basic_salary, bonus)
-
-#     message = "PASSED" if average >= 60 else "FAILED"
-
-#     return {
-#         "employee_name": name,
-#         "basic_salary": basic_salary,
-#         "scores": scores,
-#         "total_score": total,
-#         "average": average,
-#         "grade": grade,
-#         "bonus_percentage": bonus_percent,
-#         "bonus": bonus,
-#         "final_salary": final_salary,
-#         "message": message,
-#     }
+def calculate_final_salary(basic_salary, bonus):
+    return basic_salary + bonus
 
 
-# def display_processed_data(result):
-#     if "total_score" not in result:
-#         return f"""
-# Employee Name: {result["employee_name"]}
-# Status: {result["message"]}
-# """
-#     return f"""
-# Employee Performance Report
+def process_employee_data(name, basic_salary, scores):
+    if len(scores) == 0:
+        return {
+            "employee_name": name,
+            "message": "REJECTED: no performance scores provided",
+        }
 
-# Employee Name: {result["employee_name"]}
-# Basic Salary: {result["basic_salary"]}
-# Performance Scores: {result["scores"]}
-# Total Score: {result["total_score"]}
-# Average Score: {result["average"]}
-# Grade: {result["grade"]}
-# Bonus Percentage: {result["bonus_percentage"]}%
-# Bonus Amount: ₦{result["bonus"]}
-# Final Salary: ₦{result["final_salary"]}
-# Performance Status: {result["message"]}
-# """
+    total = calculate_total(scores)
+    average = calculate_average(total, len(scores))
+    grade = determine_grade(average)
+    bonus_percent = bonus_percentage(grade)
+    bonus = calculate_bonus(basic_salary, bonus_percent)
+    final_salary = calculate_final_salary(basic_salary, bonus)
+
+    message = "PASSED" if average >= 60 else "FAILED"
+
+    return {
+        "employee_name": name,
+        "basic_salary": basic_salary,
+        "scores": scores,
+        "total_score": total,
+        "average": average,
+        "grade": grade,
+        "bonus_percentage": bonus_percent,
+        "bonus": bonus,
+        "final_salary": final_salary,
+        "message": message,
+    }
 
 
-# result = process_employee_data(employee_name, basic_salary, performance_scores)
-# print(display_processed_data(result))
+def display_processed_data(result):
+    if "total_score" not in result:
+        return f"""
+Employee Name: {result["employee_name"]}
+Status: {result["message"]}
+"""
+    return f"""
+Employee Performance Report
+
+Employee Name: {result["employee_name"]}
+Basic Salary: {result["basic_salary"]}
+Performance Scores: {result["scores"]}
+Total Score: {result["total_score"]}
+Average Score: {result["average"]}
+Grade: {result["grade"]}
+Bonus Percentage: {result["bonus_percentage"]}%
+Bonus Amount: ₦{result["bonus"]}
+Final Salary: ₦{result["final_salary"]}
+Performance Status: {result["message"]}
+"""
+
+
+result = process_employee_data(employee_name, basic_salary, performance_scores)
+print(display_processed_data(result))
