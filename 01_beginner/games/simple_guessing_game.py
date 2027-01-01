@@ -13,6 +13,7 @@ user_guess = int(input("Enter Guess The Number (1-10): "))
 
 # Check the allowed range first so an invalid guess cannot be mistaken for an
 # ordinary high or low guess. Each elif is checked only if earlier checks fail.
+# "or" is a logical operator which means "either this or that".
 if user_guess > 10 or user_guess < 1:
     message = "Invalid! Try a number from 1 to 10."
 elif user_guess > secret_number:
